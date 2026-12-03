@@ -1,0 +1,134 @@
+# Chuva e efeitos urbanos na Região Metropolitana de Belém
+
+> **Projeto em construção.** Seções marcadas com *(a definir)* ou *(em andamento)* ainda estão sendo desenvolvidas.
+
+Projeto de Ciência de Dados: pesquisa orientada a dados paraenses, **Tema 2: Clima e águas**.
+
+O objetivo é estudar a relação entre a **chuva** e seus **efeitos sobre as cidades** da Região Metropolitana de Belém (RMB), na saúde da população (leptospirose, doenças diarreicas) e na ocorrência de desastres (alagamentos, inundações). O projeto vai da pergunta de pesquisa até uma **camada gold** pronta para análise, com um pipeline reexecutável do zero (bronze → silver → gold).
+
+**Guia de referência da base de dados:** [Datasets – Chuva e efeitos urbanos na RMB](https://docs.google.com/document/d/1p4yyvHJ40BFNUMaAcRBqtXAfHNvRq3aH3amrBmDGPcY/edit?tab=t.0)
+O documento traz a descrição completa de cada dataset: fonte, link, licença, período, granularidade, colunas usadas e limitações. Consulte-o para os detalhes, porque este README traz só o resumo.
+
+---
+
+## Recorte
+
+| | |
+|---|---|
+| **Espacial** | Região Metropolitana de Belém (7 municípios): Belém, Ananindeua, Marituba, Benevides, Santa Bárbara do Pará, Santa Izabel do Pará e Castanhal |
+| **Temporal** | 2008–2024 |
+| **Grão da gold** | município × mês |
+
+## Pergunta de pesquisa
+
+*(a definir)*
+
+## Hipóteses
+
+*(a definir)*
+
+| Hipótese | Variáveis envolvidas | Dataset(s) | O que a sustentaria | O que a refutaria |
+|---|---|---|---|---|
+| H1 | | | | |
+| H2 | | | | |
+| H3 | | | | |
+
+---
+
+## Datasets
+
+| # | Dataset | Órgão | Papel no projeto |
+|---|---|---|---|
+| 1 | **CHIRPS v3** | Climate Hazards Center (UCSB) | Fonte principal de chuva: chuva mensal estimada para cada município |
+| 2 | **INMET** (estações A201 Belém e A202 Castanhal) | INMET | Validação do CHIRPS com chuva medida em estação |
+| 3 | **SINAN – Leptospirose** | Ministério da Saúde / DATASUS | Efeito na saúde: casos notificados |
+| 4 | **SIH – Internações** | Ministério da Saúde / DATASUS | Efeito na saúde: internações por diarreia e leptospirose |
+| 5 | **Atlas Digital de Desastres** | MIDR / Defesa Civil | Efeito urbano: alagamentos e inundações registrados |
+
+Os datasets se conectam pela chave **código do município (IBGE) + mês**. Os detalhes estão no [guia de referência](https://docs.google.com/document/d/1p4yyvHJ40BFNUMaAcRBqtXAfHNvRq3aH3amrBmDGPcY/edit?tab=t.0).
+
+---
+
+## Principais decisões
+
+Resumo das decisões tomadas até agora. A justificativa completa de cada dataset está no guia de referência, e as decisões operacionais do pipeline vão para o registro de decisões.
+
+- **Recorte na RMB, não no estado inteiro.** Começamos pensando em Belém, Ananindeua e Marituba e depois consideramos o Pará inteiro. A RMB ficou como meio-termo: permite comparar municípios de tamanhos diferentes sem um volume de dados difícil de manejar.
+- **CHIRPS como fonte principal de chuva e INMET como validação.** O INMET mede a chuva diretamente, mas só tem estação em Belém e Castanhal. O CHIRPS estima a chuva para todos os municípios, sem lacunas. Por isso usamos o CHIRPS nas análises e comparamos com o INMET nos municípios que têm estação, para verificar se a estimativa é confiável.
+- **Período 2008–2024.** É o intervalo em que todos os datasets têm dados: o SIH começa em 2008, e SINAN e Atlas estão consolidados até 2024.
+- **Grão município × mês na gold.** É a granularidade comum a todas as fontes depois da agregação.
+- **Chuva em faixas** (abaixo do normal, normal, acima do normal, extremo), calculadas em relação ao mesmo mês dos outros anos, para não confundir "mês extremo" com "estação chuvosa".
+- **Taxas por 100 mil habitantes** nos dados de saúde, para comparar municípios de populações muito diferentes.
+- **Padronização do código de município.** O DATASUS usa 6 dígitos e o IBGE usa 7. A padronização é feita na silver.
+
+---
+
+## Arquitetura do pipeline
+
+```
+Fontes → Bronze (dado bruto) → Silver (limpo e padronizado) → Gold (tabelas analíticas)
+```
+
+### Fluxograma geral
+
+*(fluxograma a inserir)*
+
+### Bronze
+
+Dados brutos exatamente como vieram da fonte, com URL, data de coleta e hash registrados.
+
+*(fluxograma a inserir)*
+
+### Silver
+
+Dados limpos, tipados e padronizados, com chaves harmonizadas entre os datasets e validações de qualidade.
+
+*(fluxograma a inserir)*
+
+### Gold
+
+Tabelas analíticas que integram os datasets, com dicionário de dados e a indicação de qual tabela atende a cada hipótese.
+
+*(fluxograma a inserir)*
+
+---
+
+## Estrutura do repositório
+
+*(em andamento)*
+
+```
+.
+├── data/
+│   ├── bronze/
+│   ├── silver/
+│   └── gold/
+├── notebooks/
+├── src/
+└── README.md
+```
+
+## Como reexecutar
+
+*(a definir: instruções para rodar o pipeline do zero, da coleta até a gold)*
+
+---
+
+## Status
+
+- [x] Definição do tema e do recorte
+- [x] Escolha e documentação dos datasets
+- [ ] Pergunta de pesquisa
+- [ ] Hipóteses de pesquisa
+- [ ] Camada bronze (coleta reexecutável)
+- [ ] Camada silver (limpeza e padronização)
+- [ ] Validação CHIRPS × INMET
+- [ ] Camada gold e dicionário de dados
+- [ ] Mapa hipótese → tabela gold
+- [ ] Registro de decisões
+- [ ] Notebook/dashboard de apresentação
+- [ ] Fluxogramas
+
+## Equipe
+
+*(a definir)*
