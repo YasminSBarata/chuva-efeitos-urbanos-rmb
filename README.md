@@ -15,7 +15,7 @@ O documento traz a descrição completa de cada dataset: fonte, link, licença, 
 
 | | |
 |---|---|
-| **Espacial** | Região Metropolitana de Belém (7 municípios): Belém, Ananindeua, Marituba, Benevides, Santa Bárbara do Pará, Santa Izabel do Pará e Castanhal |
+| **Espacial** | Região Metropolitana de Belém (8 municípios): Belém, Ananindeua, Marituba, Benevides, Santa Bárbara do Pará, Santa Izabel do Pará, Castanhal e Barcarena |
 | **Temporal** | 2008–2024 |
 | **Grão da gold** | município × mês |
 
@@ -25,7 +25,7 @@ O documento traz a descrição completa de cada dataset: fonte, link, licença, 
 
 Definida em 2026-12-03, depois da versão inicial das hipóteses e antes da exploração dos dados de saúde e de desastres.
 
-- **Recorte espacial:** os 7 municípios da RMB (ver [Recorte](#recorte)).
+- **Recorte espacial:** os 8 municípios da RMB (ver [Recorte](#recorte)).
 - **Recorte temporal:** 2008–2024, o período em que todas as fontes têm dados.
 - **Tema:** Clima e águas. A pergunta trata de chuvas e cheias e dos efeitos delas sobre as cidades, duas partes do que o enunciado diz caber no tema.
 
@@ -83,7 +83,7 @@ O texto de cada hipótese continua o da versão inicial. A revisão mexe só nas
 | # | Dataset | Órgão | Papel no projeto |
 |---|---|---|---|
 | 1 | **CHIRPS v3** | Climate Hazards Center (UCSB) | Fonte principal de chuva: chuva mensal estimada para cada município |
-| 2 | **INMET** (estações A201 Belém e A202 Castanhal) | INMET | Validação do CHIRPS com chuva medida em estação |
+| 2 | **INMET** (estações A201 Belém e A202 Castanhal) | INMET | Validação do CHIRPS com chuva medida em estação; também usado na H3 |
 | 3 | **SINAN – Leptospirose** | Ministério da Saúde / DATASUS | Efeito na saúde: casos notificados |
 | 4 | **SIH – Internações** | Ministério da Saúde / DATASUS | Efeito na saúde: internações por diarreia e leptospirose |
 | 5 | **Atlas Digital de Desastres** | MIDR / Defesa Civil | Efeito urbano: alagamentos e inundações registrados |
@@ -123,6 +123,8 @@ Dados brutos exatamente como vieram da fonte, com URL, data de coleta e hash reg
 *(fluxograma a inserir)*
 
 ### Silver
+
+> ⚠️ Barcarena entrou no recorte (registro nº 23). As contagens de linhas e remoções abaixo foram medidas com **7 municípios**; a silver precisa ser rodada de novo.
 
 Dados limpos, tipados e padronizados, com chaves harmonizadas entre os datasets e validações de qualidade.
 

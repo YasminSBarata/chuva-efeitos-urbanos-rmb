@@ -6,7 +6,7 @@ residência na RMB → CID do diagnóstico principal → IDENT em SIH_IDENT_CONT
 O mês vem da data de internação, não do arquivo (competência); por isso os arquivos
 de 2025 da bronze entram para completar internações de 2024 apresentadas depois.
 
-Saída: data/silver/sih_mensal.parquet (7 × 204 linhas, meses sem internação = 0).
+Saída: data/silver/sih_mensal.parquet (8 × 204 linhas, meses sem internação = 0).
 
 Uso (na raiz do repositório, depois da bronze):
     .venv/bin/python -m src.pipeline.silver.sih

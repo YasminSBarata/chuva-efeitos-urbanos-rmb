@@ -1,4 +1,4 @@
-"""Silver do Atlas Digital de Desastres: eventos hidrológicos nos 7 municípios da RMB.
+"""Silver do Atlas Digital de Desastres: eventos hidrológicos nos 8 municípios da RMB.
 
 Filtros (registro de decisões, nº 21): Cod_IBGE_Mun da RMB → COBRADE hidrológico
 (COBRADE_HIDRO: inundação, enxurrada, alagamento), qualquer Status → data do evento

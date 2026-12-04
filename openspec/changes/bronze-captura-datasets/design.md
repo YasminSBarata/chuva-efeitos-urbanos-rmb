@@ -54,10 +54,10 @@ O PySUS baixa o `.dbc` e converte para Parquet no cache dele; o arquivo bruto n�
 O leitor de `.dbc` que vem com o PySUS (`pyreaddbc`) é usado só para contar linhas e colunas, em memória, e de novo na silver.
 *Alternativa descartada:* PySUS para baixar: arquivo final não é o bruto da fonte, o que fere "arquivos brutos sem alteração".
 
-### D3. INMET: guardar o ZIP anual inteiro
-O arquivo que a fonte entrega é o ZIP. Guardá-lo inteiro é a leitura mais literal de "sem alteração"; a silver lê os CSVs de A201/A202 direto do ZIP (`zipfile`), sem extrair para a bronze. O volume no manifesto soma só as linhas de dados das estações de interesse (sem as 8 linhas de metadados).
-*Custo:* ~17 ZIPs grandes no disco (não versionados).
-*Alternativa descartada:* extrair só os CSVs de A201/A202 e apagar o ZIP: economiza disco, mas o arquivo guardado deixa de ser o que a fonte publicou e o hash não confere com o original. 🗳️ **Decisão da equipe:** confirmar esta escolha e registrá-la no registro de decisões.
+### D3. INMET: baixar só os CSVs das estações, por pedidos parciais
+O servidor aceita HTTP Range: o coletor lê o índice do ZIP anual e baixa só os membros de A201 e A202, gravando cada CSV byte a byte. A URL no manifesto é `<zip>#<membro>`; o volume é o de cada CSV, sem as 8 linhas de metadados.
+*Custo:* o ZIP original não fica guardado, então não há hash do ZIP; a integridade é a do CRC de cada membro.
+*Alternativa descartada:* guardar o ZIP anual inteiro: ~1,5 GB e horas de download para usar duas estações.
 
 ### D4. SIH: margem de 6 meses depois de `ANO_FIM`
 Os arquivos `RDPA{aamm}` são organizados pelo mês de processamento, e a silver agrega por `DT_INTER`. Internações de fim de 2024 podem chegar em arquivos de 2025. Constante nova em `config.py`: `SIH_MESES_MARGEM = 6`.

@@ -53,9 +53,9 @@ Princípio do enunciado: "mínimos são pisos, não metas" — cada dataset/hip�
 
 ## Recorte e decisões já tomadas
 
-- **Espaço:** 7 municípios da RMB — códigos em [src/pipeline/config.py](src/pipeline/config.py) (conferir na API de localidades do IBGE antes de fixar).
+- **Espaço:** 8 municípios da RMB — códigos em [src/pipeline/config.py](src/pipeline/config.py) (conferir na API de localidades do IBGE antes de fixar).
 - **Tempo:** 2008–2024 (SIH começa em 2008; SINAN e Atlas consolidados até 2024).
-- **Grão da gold:** município × mês → 7 × 204 = 1.428 linhas.
+- **Grão da gold:** município × mês → 8 × 204 = 1.632 linhas.
 - **Chave de junção:** código IBGE 7 dígitos + `ano_mes`. DATASUS usa 6 dígitos → padronizar na silver.
 - Chuva em **faixas** (abaixo do normal / normal / acima / extremo) relativas ao **mesmo mês** de outros anos.
 - Saúde em **taxa por 100 mil hab.** → precisa de população municipal anual (IBGE/SIDRA: estimativas e Censo); essa fonte ainda não está listada entre os datasets.
@@ -65,7 +65,7 @@ Princípio do enunciado: "mínimos são pisos, não metas" — cada dataset/hip�
 | # | Dataset | Papel | Formato / acesso | Pontos de atenção |
 |---|---|---|---|---|
 | 1 | CHIRPS v3 (CHC/UCSB) | Chuva principal, por município | GeoTIFF mensal em data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/; zonal com geobr + exactextract (média ponderada por fração do pixel) | Estimativa; municípios pequenos têm poucos pixels |
-| 2 | INMET A201 (Belém), A202 (Castanhal) | Só validação do CHIRPS — tabela gold separada | Só os CSVs de A201/A202, lidos do ZIP anual por HTTP Range; CSV `;`, vírgula decimal, latin-1, 8 linhas de cabeçalho | Horário em UTC → converter p/ UTC−3; ausentes = -9999 ou vazio |
+| 2 | INMET A201 (Belém), A202 (Castanhal) | Validação do CHIRPS (tabela gold separada) e H3 (frequência de meses extremos) | Só os CSVs de A201/A202, lidos do ZIP anual por HTTP Range; CSV `;`, vírgula decimal, latin-1, 8 linhas de cabeçalho | Horário em UTC → converter p/ UTC−3; ausentes = -9999 ou vazio |
 | 3 | SINAN Leptospirose | Casos confirmados | PySUS, `LEPTBR{ano}.dbc` | Colunas ID_MN_RESI, DT_SIN_PRI, CLASSI_FIN; subnotificação; muitos zeros em municípios pequenos |
 | 4 | SIH AIH Reduzida | Internações A00–A09 e A27 | PySUS, `RDPA{aamm}.dbc` | Agregar por DT_INTER, não pelo mês do arquivo; MUNIC_RES; só SUS |
 | 5 | Atlas Digital de Desastres (MIDR/S2iD) | Desastres hidrológicos | XLS/CSV exportado de atlasdigital.mdr.gov.br | Filtrar COBRADE de alagamento/inundação/enxurrada; poucos eventos; pré-2013 heterogêneo |

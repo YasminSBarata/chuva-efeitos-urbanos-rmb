@@ -3,7 +3,7 @@
 Filtros, nesta ordem (registro de decisões, nº 19):
 residência na RMB → CLASSI_FIN == 1 (confirmado) → NDUPLIC_N != 2 (duplicidade)
 → mês de DT_SIN_PRI (primeiros sintomas) entre 2008-01 e 2024-12.
-Meses sem caso entram com 0, para a tabela ter todos os 7 × 204 município × mês.
+Meses sem caso entram com 0, para a tabela ter todos os 8 × 204 município × mês.
 
 Saída: data/silver/sinan_mensal.parquet.
 
