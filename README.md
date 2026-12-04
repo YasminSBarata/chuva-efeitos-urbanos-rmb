@@ -31,7 +31,7 @@ O documento traz a descrição completa de cada dataset: fonte, link, licença, 
 |---|---|---|---|---|
 | H1 | | | | |
 | H2 | | | | |
-| H3 | | | | |
+| H3 | Na RMB, os meses de chuva extrema foram mais frequentes entre 2017 e 2024 do que entre 2008 e 2016. Variáveis: chuva mensal por município (CHIRPS), chuva medida em Belém e Castanhal (INMET), número de meses na faixa "extremo" em cada período | CHIRPS + INMET | Mais meses de chuva extrema em 2017–2024 do que em 2008–2016, nas duas fontes | Número de meses de chuva extrema igual ou menor em 2017–2024 do que em 2008–2016 |
 
 ---
 
@@ -40,7 +40,7 @@ O documento traz a descrição completa de cada dataset: fonte, link, licença, 
 | # | Dataset | Órgão | Papel no projeto |
 |---|---|---|---|
 | 1 | **CHIRPS v3** | Climate Hazards Center (UCSB) | Fonte principal de chuva: chuva mensal estimada para cada município |
-| 2 | **INMET** (estações A201 Belém e A202 Castanhal) | INMET | Validação do CHIRPS com chuva medida em estação |
+| 2 | **INMET** (estações A201 Belém e A202 Castanhal) | INMET | Validação do CHIRPS com chuva medida em estação; também usado na H3 |
 | 3 | **SINAN – Leptospirose** | Ministério da Saúde / DATASUS | Efeito na saúde: casos notificados |
 | 4 | **SIH – Internações** | Ministério da Saúde / DATASUS | Efeito na saúde: internações por diarreia e leptospirose |
 | 5 | **Atlas Digital de Desastres** | MIDR / Defesa Civil | Efeito urbano: alagamentos e inundações registrados |

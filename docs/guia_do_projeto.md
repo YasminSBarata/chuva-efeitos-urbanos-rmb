@@ -97,7 +97,7 @@ Responder por escrito no documento de pesquisa:
 ### 2.3 Justificar cada dataset além do mínimo
 > **Enunciado:** "Os mínimos são pisos, não metas. Um terceiro dataset ou uma quarta hipótese só valem se a equipe souber dizer por que entraram."
 
-- [ ] Usamos 5 datasets mais a população, quando o mínimo é 2. Escrever uma frase por dataset dizendo **qual hipótese depende dele**. O INMET se justifica pela validação do CHIRPS, não por uma hipótese.
+- [ ] Usamos 5 datasets mais a população, quando o mínimo é 2. Escrever uma frase por dataset dizendo **qual hipótese depende dele**. O INMET se justifica pela validação do CHIRPS e pela H3 (meses extremos, CHIRPS + INMET).
 
 ---
 
