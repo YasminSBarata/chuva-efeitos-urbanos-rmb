@@ -18,7 +18,7 @@ import pandas as pd
 
 from ..config import GOLD
 
-TABELAS = ("h1", "h3", "h3_resumo", "validacao")
+TABELAS = ("h1", "h2", "h2_resumo", "h3", "h3_resumo", "validacao")
 
 
 def documentar(modulos) -> None:
