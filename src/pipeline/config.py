@@ -110,7 +110,7 @@ COBRADE_HIDRO = {"12100": "inundacao", "12200": "enxurrada", "12300": "alagament
 SIH_IDENT_CONTAR = ("1",)
 
 # --- Gold ---------------------------------------------------------------------
-# H3: primeiro ano do segundo período, definido no texto da hipótese (nº 31).
+# H3: primeiro ano do segundo período, metade do período, 9 + 8 anos (nº 31).
 H3_ANO_CORTE = 2017
 # INMET: mínimo de meses válidos por mês do calendário para classificar.
 # None = sem mínimo. 🗳️ Pendente: decisão da equipe sobre a A202.
