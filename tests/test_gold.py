@@ -1,6 +1,6 @@
 import pandas as pd
 
-from src.pipeline.gold import h3
+from src.pipeline.gold import h3, validacao
 from src.pipeline.gold.faixas import FAIXAS, faixa, limites
 
 
@@ -28,3 +28,11 @@ def test_h3_mes_invalido_fica_sem_faixa_e_fora_do_calculo():
     assert pd.isna(r["chuva_faixa"].iloc[17]) and r["n_base"].iloc[0] == 17
     assert r["chuva_faixa"].iloc[:17].value_counts()[FAIXAS].tolist() == [4, 9, 2, 2]
     assert h3.classificar(df, min_base=99)["chuva_faixa"].isna().all()
+
+
+def test_validacao_sem_diferenca_em_mes_invalido():
+    base = dict(cod_ibge=1, municipio="B", ano_mes="2008-01", ano=2008, mes=1, periodo="p", chuva_faixa="normal")
+    df = pd.DataFrame([{**base, "fonte": "inmet", "unidade": "A201", "chuva_mm": 5.0, "mes_valido": False},
+                       {**base, "fonte": "chirps", "unidade": "B", "chuva_mm": 9.0, "mes_valido": True}])
+    r = validacao.comparar(df)
+    assert len(r) == 1 and r["chuva_chirps_mm"][0] == 9.0 and pd.isna(r["diferenca_mm"][0])
