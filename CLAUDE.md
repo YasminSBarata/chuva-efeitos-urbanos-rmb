@@ -65,7 +65,7 @@ Princípio do enunciado: "mínimos são pisos, não metas" — cada dataset/hip�
 | # | Dataset | Papel | Formato / acesso | Pontos de atenção |
 |---|---|---|---|---|
 | 1 | CHIRPS v3 (CHC/UCSB) | Chuva principal, por município | GeoTIFF mensal em data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/; zonal com geobr + exactextract (média ponderada por fração do pixel) | Estimativa; municípios pequenos têm poucos pixels |
-| 2 | INMET A201 (Belém), A202 (Castanhal) | Validação do CHIRPS (tabela gold separada) e H3 (frequência de meses extremos) | Só os CSVs de A201/A202, lidos do ZIP anual por HTTP Range; CSV `;`, vírgula decimal, latin-1, 8 linhas de cabeçalho | Horário em UTC → converter p/ UTC−3; ausentes = -9999 ou vazio |
+| 2 | INMET A201 (Belém), A202 (Castanhal) | Validação do CHIRPS (tabela gold separada) e H3 inicial (frequência de meses extremos; substituída em 2026-12-04, registro nº 41) | Só os CSVs de A201/A202, lidos do ZIP anual por HTTP Range; CSV `;`, vírgula decimal, latin-1, 8 linhas de cabeçalho | Horário em UTC → converter p/ UTC−3; ausentes = -9999 ou vazio |
 | 3 | SINAN Leptospirose | Casos confirmados | PySUS, `LEPTBR{ano}.dbc` | Colunas ID_MN_RESI, DT_SIN_PRI, CLASSI_FIN; subnotificação; muitos zeros em municípios pequenos |
 | 4 | SIH AIH Reduzida | Internações A00–A09 e A27 | PySUS, `RDPA{aamm}.dbc` | Agregar por DT_INTER, não pelo mês do arquivo; MUNIC_RES; só SUS |
 | 5 | Atlas Digital de Desastres (MIDR/S2iD) | Desastres hidrológicos | XLS/CSV exportado de atlasdigital.mdr.gov.br | Filtrar COBRADE de alagamento/inundação/enxurrada; poucos eventos; pré-2013 heterogêneo |

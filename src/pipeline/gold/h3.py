@@ -1,6 +1,7 @@
-"""Gold de H3: meses de chuva extrema por período, no CHIRPS e no INMET.
+"""Gold da H3 inicial (substituída em 2026-12-04, nº 41): meses de chuva extrema por período,
+no CHIRPS e no INMET. Continua sendo gerada como registro da versão inicial da hipótese.
 
-H3: na RMB, os meses de chuva extrema foram mais frequentes em 2017–2024 do que em 2008–2016.
+H3 inicial: na RMB, os meses de chuva extrema foram mais frequentes em 2017–2024 do que em 2008–2016.
 
 Grão: fonte × unidade × mês. CHIRPS: município × mês (8 × 204 = 1.632 linhas); INMET:
 estação × mês (2 × 204 = 408). A faixa é relativa ao mesmo mês do calendário na mesma
@@ -22,7 +23,7 @@ from .h1 import ler
 
 TABELA = "h3_chuva_extrema"
 SAIDA = GOLD / f"{TABELA}.parquet"
-HIPOTESES = ["H3"]
+HIPOTESES = ["H3 inicial (substituída)"]
 ANALISE_SEGUINTE = (
     "Comparar a proporção de meses 'extremo' entre os dois valores de periodo, por fonte (teste de duas "
     "proporções) e checar tendência na contagem anual de extremos (Mann-Kendall). Limitações: 17 anos; "

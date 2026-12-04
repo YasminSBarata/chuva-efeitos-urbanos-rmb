@@ -1,4 +1,4 @@
-"""Tabela auxiliar de H3: meses avaliados e extremos por fonte × unidade × período.
+"""Tabela auxiliar da H3 inicial (substituída, nº 41): meses avaliados e extremos por fonte × unidade × período.
 
 Só contagens e proporções; nenhum teste estatístico.
 """
@@ -10,7 +10,7 @@ from . import h3
 
 TABELA = "h3_resumo"
 SAIDA = GOLD / f"{TABELA}.parquet"
-HIPOTESES = ["H3"]
+HIPOTESES = ["H3 inicial (substituída)"]
 ANALISE_SEGUINTE = h3.ANALISE_SEGUINTE
 
 DICIONARIO = {

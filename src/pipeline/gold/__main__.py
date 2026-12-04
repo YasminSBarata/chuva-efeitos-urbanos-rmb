@@ -6,7 +6,7 @@ Além dos Parquets, a gold grava em data/gold/:
 - mapa_hipoteses.csv: hipótese → tabela → análise que viria em seguida.
 
 Uso (na raiz do repositório, depois da silver):
-    python -m src.pipeline.gold [h1 h3 h3_resumo validacao]
+    python -m src.pipeline.gold [h1 h2 h3_estacao validacao ...]
 """
 
 import argparse
@@ -18,7 +18,8 @@ import pandas as pd
 
 from ..config import GOLD
 
-TABELAS = ("h1", "h2", "h2_resumo", "h3", "h3_resumo", "validacao")
+# h3 e h3_resumo são da H3 inicial (substituída, nº 41); a H3 atual é h3_estacao
+TABELAS = ("h1", "h2", "h2_resumo", "h3_estacao", "h3", "h3_resumo", "validacao")
 
 
 def documentar(modulos) -> None:
