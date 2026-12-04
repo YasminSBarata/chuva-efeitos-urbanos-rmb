@@ -53,9 +53,9 @@ Princípio do enunciado: "mínimos são pisos, não metas" — cada dataset/hip�
 
 ## Recorte e decisões já tomadas
 
-- **Espaço:** 7 municípios da RMB — códigos em [src/pipeline/config.py](src/pipeline/config.py) (conferir na API de localidades do IBGE antes de fixar).
+- **Espaço:** 8 municípios da RMB — códigos em [src/pipeline/config.py](src/pipeline/config.py) (conferir na API de localidades do IBGE antes de fixar).
 - **Tempo:** 2008–2024 (SIH começa em 2008; SINAN e Atlas consolidados até 2024).
-- **Grão da gold:** município × mês → 7 × 204 = 1.428 linhas.
+- **Grão da gold:** município × mês → 8 × 204 = 1.632 linhas.
 - **Chave de junção:** código IBGE 7 dígitos + `ano_mes`. DATASUS usa 6 dígitos → padronizar na silver.
 - Chuva em **faixas** (abaixo do normal / normal / acima / extremo) relativas ao **mesmo mês** de outros anos.
 - Saúde em **taxa por 100 mil hab.** → precisa de população municipal anual (IBGE/SIDRA: estimativas e Censo); essa fonte ainda não está listada entre os datasets.

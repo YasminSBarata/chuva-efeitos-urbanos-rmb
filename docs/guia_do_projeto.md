@@ -33,7 +33,7 @@ O registro de decisões não é uma fase separada: ele é preenchido **durante**
 
 Já feito:
 - 🟢 Tema 2 (Clima e águas): chuva e efeitos urbanos na RMB.
-- 🟢 Recorte: 7 municípios da RMB, 2008 a 2024, grão município × mês.
+- 🟢 Recorte: 8 municípios da RMB, 2008 a 2024, grão município × mês.
 - 🟢 Escolha dos 5 datasets e guia de referência no Google Docs.
 - 🟢 Estrutura do repositório, ambiente Python e `config.py`.
 
@@ -47,7 +47,7 @@ Já feito:
 
 ### 1.1 Pergunta de pesquisa 🗳️
 - [ ] Uma única pergunta, dentro do Tema 2.
-- [ ] Recorte espacial explícito (RMB, 7 municípios) e temporal explícito (2008–2024) **na própria pergunta**.
+- [ ] Recorte espacial explícito (RMB, 8 municípios) e temporal explícito (2008–2024) **na própria pergunta**.
 - [ ] Justificativa do tema: por que isso importa para a RMB.
 
 ### 1.2 Hipóteses de pesquisa 🗳️
@@ -133,7 +133,7 @@ Cada item abaixo que envolver uma decisão vira **uma linha no registro de decis
 - [ ] **Atlas:** filtrar os COBRADE de alagamento, inundação e enxurrada. 🗳️ Decidir como lidar com a diferença nos registros anteriores a 2013.
 - [ ] **Todos:** código IBGE de 7 dígitos (o DATASUS usa 6), coluna `ano_mes`, nomes em snake_case e em português, arquivos em Parquet.
 - [ ] **Validações de qualidade**, por exemplo:
-  - só os 7 municípios e só o período de 2008 a 2024;
+  - só os 8 municípios e só o período de 2008 a 2024;
   - nenhuma chuva negativa;
   - nenhuma data fora do período;
   - nenhuma chave `cod_ibge` + `ano_mes` duplicada depois da agregação;
@@ -145,7 +145,7 @@ Cada item abaixo que envolver uma decisão vira **uma linha no registro de decis
 
 > **Enunciado:** "Tabelas analíticas que integram os dois datasets, com dicionário de dados, e a indicação de qual tabela atende a cada hipótese." E também: "A gold deve deixar claro qual análise viria em seguida para cada hipótese, sem executá-la."
 
-- [ ] **Tabela principal** município × mês: 7 × 204 = **1.428 linhas**, com chuva, faixa de chuva, casos, internações, taxas por 100 mil e eventos de desastre.
+- [ ] **Tabela principal** município × mês: 8 × 204 = **1.632 linhas**, com chuva, faixa de chuva, casos, internações, taxas por 100 mil e eventos de desastre.
 - [ ] **Faixas de chuva** (abaixo do normal, normal, acima, extremo) calculadas em relação ao mesmo mês dos outros anos. 🗳️ Definir os limites das faixas (por exemplo, percentis) e justificar.
 - [ ] **Defasagens** (chuva do mês anterior etc.), se as hipóteses pedirem.
 - [ ] **Tabela de validação** CHIRPS × INMET (Belém e Castanhal), separada da principal.

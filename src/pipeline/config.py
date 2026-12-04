@@ -17,7 +17,7 @@ GOLD = DATA / "gold"
 ANO_INICIO = 2008
 ANO_FIM = 2024
 
-# --- Recorte espacial: 7 municípios da RMB ------------------------------------
+# --- Recorte espacial: 8 municípios da RMB ------------------------------------
 # Código IBGE de 7 dígitos. Os sistemas do DATASUS (SINAN, SIH) usam 6 dígitos,
 # isto é, o código IBGE sem o dígito verificador final.
 # Conferidos em 2026-12-03 na API de localidades do IBGE:
@@ -30,6 +30,7 @@ MUNICIPIOS_RMB = {
     1506351: "Santa Bárbara do Pará",
     1506500: "Santa Izabel do Pará",
     1502400: "Castanhal",
+    1501303: "Barcarena",
 }
 
 

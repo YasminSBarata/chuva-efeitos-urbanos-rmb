@@ -15,7 +15,7 @@ O documento traz a descrição completa de cada dataset: fonte, link, licença, 
 
 | | |
 |---|---|
-| **Espacial** | Região Metropolitana de Belém (7 municípios): Belém, Ananindeua, Marituba, Benevides, Santa Bárbara do Pará, Santa Izabel do Pará e Castanhal |
+| **Espacial** | Região Metropolitana de Belém (8 municípios): Belém, Ananindeua, Marituba, Benevides, Santa Bárbara do Pará, Santa Izabel do Pará, Castanhal e Barcarena |
 | **Temporal** | 2008–2024 |
 | **Grão da gold** | município × mês |
 
@@ -133,7 +133,7 @@ Todos os comandos rodam na raiz do repositório, com o ambiente criado acima. Ro
 # CHIRPS: chuva mensal por município
 .venv/bin/python -m src.pipeline.bronze.malha    # malha municipal (geobr/IPEA, 2022), ~270 MB
 .venv/bin/python -m src.pipeline.bronze.chirps   # 204 GeoTIFFs mensais (2008–2024), ~820 MB
-.venv/bin/python -m src.pipeline.silver.chirps   # → data/silver/chirps_mensal.parquet (1.428 linhas)
+.venv/bin/python -m src.pipeline.silver.chirps   # → data/silver/chirps_mensal.parquet (1.632 linhas)
 ```
 
 ---

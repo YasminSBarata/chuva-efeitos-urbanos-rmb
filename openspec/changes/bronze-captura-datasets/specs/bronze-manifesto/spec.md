@@ -5,7 +5,7 @@ Regras comuns a toda a camada bronze: guardar cada arquivo exatamente como a fon
 ## ADDED Requirements
 
 ### Requirement: Arquivo bruto sem alteração
-A bronze SHALL gravar cada arquivo baixado byte a byte como a fonte o entregou, sem descompactar, converter, renomear colunas ou filtrar linhas. O nome do arquivo SHALL ser o nome original da fonte.
+A bronze SHALL gravar cada arquivo baixado byte a byte como a fonte o entregou, sem converter, renomear colunas ou filtrar linhas (no INMET, o arquivo é o CSV extraído do ZIP, ver `bronze-inmet`). O nome do arquivo SHALL ser o nome original da fonte.
 
 #### Scenario: Arquivo gravado igual ao da fonte
 - **WHEN** um coletor baixa um arquivo da fonte

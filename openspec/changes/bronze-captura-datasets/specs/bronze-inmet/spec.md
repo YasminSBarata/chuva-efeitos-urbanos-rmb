@@ -5,11 +5,11 @@ Capturar os dados horários das estações automáticas A201 (Belém) e A202 (Ca
 ## ADDED Requirements
 
 ### Requirement: Arquivos anuais do INMET
-A bronze SHALL obter, para cada ano de `ANO_INICIO` a `ANO_FIM`, o arquivo de dados históricos que o INMET publica para aquele ano, preservando-o como veio.
+A bronze SHALL obter, para cada ano de `ANO_INICIO` a `ANO_FIM`, os CSVs das estações de `ESTACOES_INMET` contidos no ZIP anual do INMET, sem baixar o ZIP inteiro e preservando cada CSV byte a byte.
 
 #### Scenario: Ano disponível
 - **WHEN** a coleta do INMET roda para o período 2008–2024
-- **THEN** existe em `data/bronze/inmet/` um arquivo por ano, cada um registrado no manifesto com `dataset=inmet`
+- **THEN** existe em `data/bronze/inmet/` um CSV por estação e ano, cada um registrado no manifesto com `dataset=inmet`
 
 ### Requirement: Cobertura das estações
 A coleta SHALL verificar, em cada arquivo anual, se existem os dados das estações listadas em `ESTACOES_INMET`, e SHALL informar os anos em que alguma estação não aparece, sem tratar isso como erro da coleta.
@@ -23,4 +23,4 @@ As colunas `linhas` e `colunas` do manifesto SHALL refletir só os dados das est
 
 #### Scenario: Volume registrado
 - **WHEN** o arquivo de 2015 é registrado no manifesto
-- **THEN** `linhas` é a soma das linhas de dados de A201 e A202 naquele ano e `colunas` é o número de colunas da tabela horária
+- **THEN** cada CSV tem a sua linha, com o número de linhas de dados e de colunas da tabela horária
