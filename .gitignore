@@ -1,0 +1,22 @@
+# Ambiente
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+
+# Dados: gerados pelo pipeline, não versionados.
+# Ficam versionados só os manifestos (fonte, data de coleta, hash) e os .gitkeep.
+data/bronze/*
+data/silver/*
+data/gold/*
+!data/*/.gitkeep
+!data/bronze/manifest.csv
+
+# Cache do PySUS e afins
+*.dbc
+pysus/
+
+# Editor / SO
+.vscode/
+.DS_Store

@@ -99,13 +99,28 @@ Tabelas analíticas que integram os datasets, com dicionário de dados e a indic
 
 ```
 .
-├── data/
+├── data/                  # gerado pelo pipeline (não versionado)
+│   ├── bronze/            # dado bruto + manifest.csv (versionado)
+│   ├── silver/
+│   └── gold/
+├── docs/
+│   └── registro_decisoes.md
+├── notebooks/
+├── src/pipeline/
+│   ├── config.py          # recorte, municípios, caminhos
 │   ├── bronze/
 │   ├── silver/
 │   └── gold/
-├── notebooks/
-├── src/
+├── requirements.txt
 └── README.md
+```
+
+### Ambiente
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
 ## Como reexecutar
@@ -131,4 +146,6 @@ Tabelas analíticas que integram os datasets, com dicionário de dados e a indic
 
 ## Equipe
 
-*(a definir)*
+- Ana Alice Dias
+- Caio Vasconcelos
+- Yasmin Barata
