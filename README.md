@@ -212,11 +212,28 @@ Essas diferenças devem ser explicadas no registro de decisões.
 
 ### Silver
 
-*(em andamento: por enquanto só o CHIRPS)*
+**Pré-requisito:** a bronze completa em `data/bronze/` (seção acima). A silver não acessa a internet.
+
+**Comando único** (na raiz do repositório), cerca de 45 s:
 
 ```bash
-.venv/bin/python -m src.pipeline.silver.chirps   # → data/silver/chirps_mensal.parquet (1.428 linhas)
+.venv/bin/python -m src.pipeline.silver
 ```
+
+Também dá para rodar só algumas fontes: `python -m src.pipeline.silver sinan sih`. Cada fonte grava um Parquet em `data/silver/` e para com erro se a validação de qualidade falhar. Uma fonte com erro não impede as outras, e o comando termina com código ≠ 0. Rodar de novo sobrescreve os Parquets com o mesmo conteúdo.
+
+| Fonte | Saída | Linhas | Grão | Tempo | O que a silver faz | Registro |
+|---|---|---|---|---|---|---|
+| CHIRPS | `chirps_mensal.parquet` | 1.428 | município × mês | ~7 s | média de chuva ponderada pela fração de cada pixel no município | nº 3–5 |
+| INMET | `inmet_mensal.parquet` | 408 | estação × mês | ~2 s | hora UTC → UTC−3; -9999/vazio = ausente; `mes_valido` com ≥ 90% das horas | nº 15, 18 |
+| SINAN | `sinan_mensal.parquet` | 1.428 | município × mês | ~1 s | residentes da RMB, confirmados, sem duplicidade, mês dos primeiros sintomas | nº 19 |
+| SIH | `sih_mensal.parquet` | 1.428 | município × mês | ~33 s | residentes da RMB, CID principal A00–A09 e A27, AIH principal única, mês da internação | nº 8, 20 |
+| Atlas | `atlas_eventos.parquet` | 16 | evento | < 1 s | RMB, COBRADE 12100/12200/12300, data do evento, danos humanos | nº 21 |
+| População | `populacao_anual.parquet` | 119 | município × ano | < 1 s | estimativas e Censos como publicados; 2023 interpolado | nº 14, 17 |
+
+Chaves: `cod_ibge` (7 dígitos) e `ano_mes` (`AAAA-MM`). Na população, `ano` no lugar de `ano_mes`. Os códigos de 6 dígitos do DATASUS viram 7 dígitos na silver. Meses sem caso ou sem internação entram com 0.
+
+**Como conferir:** cada fonte imprime as linhas removidas em cada filtro. Esses números estão no [registro de decisões](docs/registro_decisoes.md) e devem se repetir. Os testes das funções de limpeza rodam com `.venv/bin/python -m pytest tests/`.
 
 ---
 
@@ -226,12 +243,12 @@ Essas diferenças devem ser explicadas no registro de decisões.
 - [x] Escolha e documentação dos datasets
 - [x] Pergunta de pesquisa (justificativa do tema a escrever)
 - [x] Hipóteses de pesquisa (versão inicial; revisão em discussão)
-- [ ] Camada bronze (coleta reexecutável)
-- [ ] Camada silver (limpeza e padronização)
+- [x] Camada bronze (coleta reexecutável)
+- [x] Camada silver (limpeza e padronização; decisões 🗳️ do SIH e do Atlas aguardando a equipe)
 - [ ] Validação CHIRPS × INMET
 - [ ] Camada gold e dicionário de dados
 - [ ] Mapa hipótese → tabela gold
-- [ ] Registro de decisões
+- [ ] Registro de decisões (em dia até a silver)
 - [ ] Notebook/dashboard de apresentação
 - [ ] Fluxogramas
 
