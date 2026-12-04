@@ -66,3 +66,16 @@ ESTACOES_INMET = {
 # SIH: diarreia/gastroenterite (A00–A09) e leptospirose (A27)
 CID_DIARREIA = tuple(f"A0{i}" for i in range(10))
 CID_LEPTOSPIROSE = ("A27",)
+
+# --- Coleta (bronze) ----------------------------------------------------------
+INMET_URL = "https://portal.inmet.gov.br/uploads/dadoshistoricos/{ano}.zip"
+DATASUS_FTP = "ftp.datasus.gov.br"
+SINAN_PASTA_FINAL = "/dissemin/publicos/SINAN/DADOS/FINAIS"
+SINAN_PASTA_PRELIM = "/dissemin/publicos/SINAN/DADOS/PRELIM"
+SIH_PASTA = "/dissemin/publicos/SIHSUS/200801_/Dados"
+SIH_MESES_MARGEM = 6  # AIHs de dez/ANO_FIM aparecem em arquivos do ano seguinte
+# Base completa 1991–2025, versão 1.1 de 2026-08-06 (a URL fixa a versão).
+ATLAS_URL = (
+    "https://atlasdigital.mdr.gov.br/arquivos/2026/"
+    "BD_Atlas_1991_2025_v1.1_2026.08.06_Consolidado.csv"
+)

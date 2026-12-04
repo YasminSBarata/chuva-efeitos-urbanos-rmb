@@ -43,11 +43,11 @@ def coletar(ano: int, mes: int) -> manifest.Registro:
     )
 
 
-def main() -> None:
+def main(force: bool = False) -> manifest.Relatorio:
     atual = manifest.ler()
     pendentes = [
         (a, m) for a, m in meses()
-        if not manifest.ja_coletado(PASTA / CHIRPS_NOME_ARQUIVO.format(ano=a, mes=m), atual)
+        if force or not manifest.ja_coletado(PASTA / CHIRPS_NOME_ARQUIVO.format(ano=a, mes=m), atual)
     ]
     total = len(list(meses()))
     print(f"CHIRPS: {total - len(pendentes)} de {total} meses já na bronze; baixando {len(pendentes)}.")
@@ -64,6 +64,7 @@ def main() -> None:
                 registros = []
     manifest.gravar(registros)
     print("CHIRPS: bronze completa.")
+    return manifest.Relatorio(baixados=len(pendentes), pulados=total - len(pendentes))
 
 
 if __name__ == "__main__":
