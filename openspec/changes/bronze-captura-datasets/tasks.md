@@ -31,9 +31,9 @@
 ## 5. INMET
 
 - [x] 5.1 🗳️ Escrever no registro de decisões a escolha de guardar o ZIP anual inteiro (D3) com a alternativa descartada, e a hipótese "acreditamos que A201 e A202 aparecem em todos os ZIPs de 2008 a 2024". Verificação: linha presente.
-- [ ] 5.2 Criar `src/pipeline/bronze/inmet.py` com `requests`: um ZIP por ano, checagem das estações de `ESTACOES_INMET` dentro do ZIP (aviso por ano sem estação), volume = linhas de dados de A201+A202 sem as 8 linhas de metadados. Verificação: `python -m src.pipeline.bronze inmet` termina com código 0 e o manifesto tem 17 linhas `dataset=inmet`.
-- [ ] 5.3 Rodar de novo. Verificação: nenhum download, manifesto sem diff.
-- [ ] 5.4 Preencher o Resultado da hipótese de 5.1 (anos sem A201 ou A202, se houver). Verificação: linha completa.
+- [x] 5.2 *(revista: a equipe decidiu guardar só os CSVs de A201/A202, lidos do ZIP por HTTP Range; registro nº 9 e 12. Manifesto: 34 linhas, uma por estação e ano)* Criar `src/pipeline/bronze/inmet.py` com `requests`: um ZIP por ano, checagem das estações de `ESTACOES_INMET` dentro do ZIP (aviso por ano sem estação), volume = linhas de dados de A201+A202 sem as 8 linhas de metadados. Verificação: `python -m src.pipeline.bronze inmet` termina com código 0 e o manifesto tem 17 linhas `dataset=inmet`.
+- [x] 5.3 Rodar de novo. Verificação: nenhum download, manifesto sem diff.
+- [x] 5.4 Preencher o Resultado da hipótese de 5.1 (anos sem A201 ou A202, se houver). Verificação: linha completa.
 
 ## 6. Atlas Digital de Desastres
 
