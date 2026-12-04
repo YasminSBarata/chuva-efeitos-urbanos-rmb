@@ -125,7 +125,16 @@ pip install -r requirements.txt
 
 ## Como reexecutar
 
-*(a definir: instruções para rodar o pipeline do zero, da coleta até a gold)*
+*(em andamento: por enquanto só o CHIRPS)*
+
+Todos os comandos rodam na raiz do repositório, com o ambiente criado acima. Rodar de novo é seguro: os arquivos já baixados cujo hash bate com `data/bronze/manifest.csv` são pulados.
+
+```bash
+# CHIRPS: chuva mensal por município
+.venv/bin/python -m src.pipeline.bronze.malha    # malha municipal (geobr/IPEA, 2022), ~270 MB
+.venv/bin/python -m src.pipeline.bronze.chirps   # 204 GeoTIFFs mensais (2008–2024), ~820 MB
+.venv/bin/python -m src.pipeline.silver.chirps   # → data/silver/chirps_mensal.parquet (1.428 linhas)
+```
 
 ---
 
