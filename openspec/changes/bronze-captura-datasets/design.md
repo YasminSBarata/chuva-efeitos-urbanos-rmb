@@ -31,17 +31,20 @@ Fontes (conferir as URLs na implementação, elas mudam):
 
 ### D1. Estrutura do código
 ```
-src/pipeline/bronze/
-  __main__.py     # python -m src.pipeline.bronze [inmet sinan sih atlas] [--force]
-  manifesto.py    # sha256, gravação atômica, ler/atualizar manifest.csv, pular se já coletado
-  inmet.py        # coletar() -> lista de pendências/avisos
-  sinan.py
-  sih.py
-  atlas.py
+src/pipeline/
+  manifest.py     # JÁ EXISTE (develop/CHIRPS): sha256, agora(), ler(), ja_coletado(), gravar(), baixar() via HTTP. Estender, não duplicar.
+  bronze/
+    chirps.py, malha.py   # JÁ EXISTEM
+    __main__.py   # python -m src.pipeline.bronze [chirps malha inmet sinan sih atlas] [--force]
+    inmet.py      # mesmo padrão do chirps.py: DATASET, PASTA, coleta usando manifest
+    sinan.py
+    sih.py
+    atlas.py
 tests/
-  test_manifesto.py
+  test_manifest.py
 ```
-Cada módulo de fonte expõe uma função `coletar(force: bool)`. O `__main__` chama as fontes pedidas, junta avisos e erros, imprime o relatório final e sai com código ≠ 0 se houver erro.
+Seguir as convenções do `chirps.py`: `arquivo` no manifesto é o caminho relativo à raiz (`manifest.caminho_relativo`), `data_coleta` vem de `manifest.agora()` (fuso America/Belem), cada módulo também roda sozinho (`python -m src.pipeline.bronze.sinan`).
+Cada módulo de fonte expõe uma função de coleta chamada pelo `__main__`. O `__main__` chama as fontes pedidas, junta avisos e erros, imprime o relatório final e sai com código ≠ 0 se houver erro.
 
 Imports relativos dentro do pacote (`from ..config import BRONZE`), para o comando funcionar da raiz sem instalar nada: `python -m src.pipeline.bronze`.
 *Alternativa descartada:* `pyproject.toml` + `pip install -e .`: mais um passo para quem reexecuta, sem ganho para um projeto deste tamanho.
@@ -71,14 +74,14 @@ O Atlas é um painel web; não se sabe se há URL estável para a base completa.
 - Se não houver: `docs/coleta_atlas.md` com o passo a passo (filtros usados, botão, nome do arquivo), e `atlas.py` só confere o arquivo colocado em `data/bronze/atlas/`. O hash esperado é o do manifesto versionado: na primeira coleta manual a linha é criada; nas seguintes, o arquivo precisa bater.
 🗳️ **Decisão da equipe:** se o download for manual, aceitar essa forma de reexecução e registrá-la.
 
-### D7. Manifesto
-- Gravação atômica: baixar para `<nome>.part` e renomear só depois do download completo e do hash calculado.
-- Atualização do manifesto: ler o CSV inteiro, substituir ou acrescentar a linha de `dataset` + `arquivo`, regravar ordenado por `dataset, arquivo`. Ordem estável = diff limpo no git.
-- `data_coleta` em ISO 8601 com fuso (`datetime.now().astimezone().isoformat(timespec="seconds")`).
+### D7. Manifesto: reaproveitar `src/pipeline/manifest.py`
+O módulo do CHIRPS já faz gravação atômica (`.part`), substituição de linha ordenada e `data_coleta` com fuso. Só faltam duas coisas, que entram nele (sem módulo novo):
+- `baixar_ftp(pasta, nome, destino)`: mesmo esquema `.part` → nome final, com `ftplib`, para SINAN e SIH.
+- Erro em hash divergente: hoje `ja_coletado()` devolve `False` e o arquivo seria baixado de novo por cima. A spec pede erro sem sobrescrever (exceto com `--force`). Adicionar a checagem sem mudar o comportamento do `chirps.py` em execução normal (arquivos íntegros).
 - Volume: CSV do INMET contado com `pandas.read_csv(skiprows=8, sep=";", encoding="latin-1")`; `.dbc` com o leitor do PySUS; planilha do Atlas com `pandas.read_excel`/`read_csv`.
 
 ### D8. Testes
-`tests/test_manifesto.py` com `pytest`, sem rede: hash, gravação atômica (arquivo `.part` não vira final se der erro), substituição de linha sem duplicar, pular arquivo já coletado e erro em hash divergente. Os coletores de rede são verificados rodando o comando de verdade (tasks de verificação).
+`tests/test_manifest.py` com `pytest`, sem rede: hash, gravação atômica (arquivo `.part` não vira final se der erro), substituição de linha sem duplicar, pular arquivo já coletado e erro em hash divergente. Os coletores de rede são verificados rodando o comando de verdade (tasks de verificação).
 
 ## Risks / Trade-offs
 

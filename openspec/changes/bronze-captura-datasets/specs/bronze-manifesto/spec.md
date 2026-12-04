@@ -16,7 +16,7 @@ A bronze SHALL gravar cada arquivo baixado byte a byte como a fonte o entregou, 
 - **THEN** nenhum arquivo parcial fica com o nome final em `data/bronze/<dataset>/` e nenhuma linha é registrada no manifesto
 
 ### Requirement: Organização das pastas
-Cada fonte SHALL ter sua própria pasta em `data/bronze/`: `inmet/`, `sinan/`, `sih/` e `atlas/`.
+Cada fonte SHALL ter sua própria pasta em `data/bronze/`: `inmet/`, `sinan/`, `sih/` e `atlas/`, ao lado das pastas que já existem (`chirps/` e a da malha).
 
 #### Scenario: Pastas por fonte
 - **WHEN** a bronze termina de rodar para as quatro fontes

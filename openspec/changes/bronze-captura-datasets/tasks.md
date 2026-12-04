@@ -9,9 +9,11 @@
 
 ## 2. Núcleo comum (manifesto)
 
-- [ ] 2.1 Criar `src/pipeline/bronze/manifesto.py` com: sha256 de arquivo, download atômico (`.part` → nome final), ler/atualizar `data/bronze/manifest.csv` (uma linha por `dataset`+`arquivo`, ordenado), checar "já coletado" pelo hash e erro em hash divergente (D7 do design). Verificação: task 2.2.
-- [ ] 2.2 Criar `tests/test_manifesto.py` (sem rede) cobrindo: hash, `.part` não vira arquivo final em caso de erro, substituição de linha sem duplicar, pular arquivo já coletado, erro em hash divergente. Verificação: `python -m pytest tests/` passa.
-- [ ] 2.3 Criar `src/pipeline/bronze/__main__.py`: argumentos opcionais com as fontes (`inmet sinan sih atlas`) e `--force`; chama `coletar()` de cada fonte, imprime relatório final (baixados, pulados, avisos, erros) e sai com código ≠ 0 se houver erro. Verificação: `python -m src.pipeline.bronze --help` mostra as opções.
+> ⚠️ `src/pipeline/manifest.py` **já existe** (veio do develop com o CHIRPS). Não criar `bronze/manifesto.py`: estender o módulo existente e seguir o padrão de `src/pipeline/bronze/chirps.py`.
+
+- [ ] 2.1 Estender `src/pipeline/manifest.py` (D7 do design): `baixar_ftp()` com o mesmo esquema `.part` e erro em hash divergente sem sobrescrever (salvo `--force`), sem quebrar `bronze/chirps.py`. Verificação: task 2.2 e `python -m src.pipeline.bronze.chirps` continua pulando todos os 204 arquivos.
+- [ ] 2.2 Criar `tests/test_manifest.py` (sem rede) cobrindo: hash, `.part` não vira arquivo final em caso de erro, substituição de linha sem duplicar, pular arquivo já coletado, erro em hash divergente. Verificação: `python -m pytest tests/` passa.
+- [ ] 2.3 Criar `src/pipeline/bronze/__main__.py`: argumentos opcionais com as fontes (`chirps malha inmet sinan sih atlas`) e `--force`; chama a coleta de cada fonte, imprime relatório final (baixados, pulados, avisos, erros) e sai com código ≠ 0 se houver erro. Verificação: `python -m src.pipeline.bronze --help` mostra as opções.
 
 ## 3. SINAN Leptospirose
 
@@ -23,7 +25,7 @@
 ## 4. SIH AIH Reduzida
 
 - [ ] 4.1 🗳️ Escrever no registro de decisões a hipótese da margem de 6 meses (D4 do design) e marcar a decisão como "aguardando equipe". Verificação: linha presente.
-- [ ] 4.2 Criar `src/pipeline/bronze/sih.py` reaproveitando o download FTP do SINAN (mover a função comum para `manifesto.py` se ela for idêntica): meses de 2008-01 até `ANO_FIM`-12 + `SIH_MESES_MARGEM`; falta dentro do período = erro, falta na margem = aviso. Verificação: `python -m src.pipeline.bronze sih` termina com código 0 e o manifesto tem 204 linhas `dataset=sih` do período + as da margem já publicadas.
+- [ ] 4.2 Criar `src/pipeline/bronze/sih.py` usando `manifest.baixar_ftp()`: meses de 2008-01 até `ANO_FIM`-12 + `SIH_MESES_MARGEM`; falta dentro do período = erro, falta na margem = aviso. Verificação: `python -m src.pipeline.bronze sih` termina com código 0 e o manifesto tem 204 linhas `dataset=sih` do período + as da margem já publicadas.
 - [ ] 4.3 Rodar de novo. Verificação: nenhum download, manifesto sem diff.
 
 ## 5. INMET
@@ -42,10 +44,10 @@
 ## 7. Documentação
 
 - [ ] 7.1 Adicionar ao `README.md` a seção "Como reexecutar a bronze" (criar `.venv`, instalar, comando único, passo manual do Atlas se houver, tempo e espaço em disco aproximados). Verificação: seguir só o README leva ao comando certo.
-- [ ] 7.2 Atualizar `docs/guia_do_projeto.md`: itens da fase 3 feitos para INMET, SINAN, SIH e Atlas; CHIRPS, malha e população continuam pendentes; data de acesso e volume dessas 4 fontes na tabela da fase 2.1. Verificação: tabela e checklist refletem o manifesto.
+- [ ] 7.2 Atualizar `docs/guia_do_projeto.md`: itens da fase 3 feitos para INMET, SINAN, SIH e Atlas; população continua pendente (CHIRPS e malha já feitos); data de acesso e volume dessas 4 fontes na tabela da fase 2.1. Verificação: tabela e checklist refletem o manifesto.
 
 ## 8. Verificação final
 
 - [ ] 8.1 Teste de reexecução do zero: clonar a branch numa pasta temporária, criar o ambiente, rodar `python -m src.pipeline.bronze` (com o arquivo do Atlas colocado à mão, se for o caso). Verificação: código 0 e os sha256 do manifesto gerado são iguais aos do manifesto versionado (exceto anos SINAN preliminares que tenham mudado, que devem ser explicados).
 - [ ] 8.2 `python -m pytest tests/` passa e `openspec validate bronze-captura-datasets --strict` passa.
-- [ ] 8.3 Conferir com `docs/enunciado.md` (seções Pipeline e Datasets) e relatar: o que está de acordo, citando o trecho; o que falta (CHIRPS, malha, população, decisões 🗳️ ainda abertas). Verificação: relatório entregue ao usuário.
+- [ ] 8.3 Conferir com `docs/enunciado.md` (seções Pipeline e Datasets) e relatar: o que está de acordo, citando o trecho; o que falta (população, decisões 🗳️ ainda abertas). Verificação: relatório entregue ao usuário.
