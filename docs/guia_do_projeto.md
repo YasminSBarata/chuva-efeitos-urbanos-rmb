@@ -97,7 +97,7 @@ Responder por escrito no documento de pesquisa:
 ### 2.3 Justificar cada dataset além do mínimo
 > **Enunciado:** "Os mínimos são pisos, não metas. Um terceiro dataset ou uma quarta hipótese só valem se a equipe souber dizer por que entraram."
 
-- [ ] Usamos 5 datasets mais a população, quando o mínimo é 2. Escrever uma frase por dataset dizendo **qual hipótese depende dele**. O INMET se justifica pela validação do CHIRPS e pela H3 (meses extremos, CHIRPS + INMET).
+- [ ] Usamos 5 datasets mais a população, quando o mínimo é 2. Escrever uma frase por dataset dizendo **qual hipótese depende dele**. O INMET se justifica pela validação do CHIRPS (e pela H3 inicial, substituída no nº 41; a H3 atual usa só CHIRPS + SINAN + população).
 
 ---
 
@@ -149,11 +149,13 @@ Cada item abaixo que envolver uma decisão vira **uma linha no registro de decis
 - **Uma tabela gold por hipótese** (decisão da equipe em 2026-12-04), em vez de uma tabela principal com tudo junto: cada tabela tem só as colunas e o grão de que a sua hipótese precisa (H2, por exemplo, tem grão de evento). O código comum (faixas de chuva, dicionário, mapa) fica compartilhado em `src/pipeline/gold/`.
   - [x] **H1:** `h1_alagamento_leptospirose`, município × mês, 8 × 204 = 1.632 linhas (registro nº 25–28).
   - [ ] **H2:** tabela de eventos de desastre com `desastre_grave`, `desastre_recorrente` e `meses_elevados` de leptospirose e diarreia (nº 16).
-  - [x] **H3:** `h3_chuva_extrema` e `h3_resumo`, faixa de chuva do CHIRPS e do INMET por período (registro nº 29–31 e 33). 🗳️ A202 e base dos percentis.
+  - [x] **H3:** `h3_estacao_chuvosa_leptospirose`, município × ano, 8 × 17 = 136 linhas: chuva de jan–mai e leptospirose do ano (registro nº 37–41).
+  - [x] **H3 inicial (substituída, nº 41):** `h3_chuva_extrema` e `h3_resumo`, faixa de chuva do CHIRPS e do INMET por período (registro nº 29–31 e 33), mantidas como registro.
 - [x] **Faixas de chuva** (abaixo do normal, normal, acima, extremo) calculadas em relação ao mesmo mês dos outros anos: percentis P25/P75/P90 (registro nº 13), em `src/pipeline/gold/faixas.py`.
 - [ ] **Defasagens** (chuva do mês anterior etc.), se as hipóteses pedirem.
 - [x] **Tabela de validação** CHIRPS × INMET (`validacao_chirps_inmet`, registro nº 35 e 36).
-- [x] **Notebook da H3:** [gold_h3.ipynb](../notebooks/gold_h3.ipynb).
+- [x] **Notebook da H3 inicial:** [gold_h3.ipynb](../notebooks/gold_h3.ipynb).
+- [ ] **Notebook da nova H3** (estação chuvosa × leptospirose).
 - [ ] **Dicionário de dados:** para cada coluna, nome, tipo, unidade, descrição e origem. Gerado em `data/gold/dicionario_dados.csv` (H1 pronta; a unidade hoje vai dentro da descrição).
 - [ ] **Mapa hipótese → tabela:** qual tabela e quais colunas atendem a cada hipótese, e **qual análise viria em seguida** (sem executar). Gerado em `data/gold/mapa_hipoteses.csv` e no README (H1 pronta).
 - [ ] **Notebook da gold** (entregável 3) com as tabelas, o dicionário e o mapa.

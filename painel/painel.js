@@ -14,8 +14,9 @@
 
   // ---------- capítulos (para mudar a ordem, basta reordenar esta lista) ----------
   const CAPITULOS = [
+    { id: "dados", sigla: "", nome: "Os dados" },
     { id: "abertura", sigla: "", nome: "Abertura" },
-    { id: "h3", sigla: "H3", nome: "A chuva mudou?" },
+    { id: "h3", sigla: "H3", nome: "Choveu mais, adoeceu mais?" },
     { id: "h1", sigla: "H1", nome: "Alagou, adoeceu?" },
     { id: "h2", sigla: "H2", nome: "Desastre maior, marca maior?" },
   ];
@@ -31,7 +32,6 @@
   const taxa = (v) => (v == null ? "—" : v < 10 ? f2.format(v) : f1.format(v));
 
   const N = D.meses.length;
-  const I2017 = D.meses.indexOf("2017-01");
   const mesCurto = (i) => { const [a, m] = D.meses[i].split("-"); return `${MES_CURTO[m - 1]} ${a}`; };
   const mesLongo = (i) => { const [a, m] = D.meses[i].split("-"); return `${MES_LONGO[m - 1]} de ${a}`; };
 
@@ -67,7 +67,10 @@
   const semRegistro = D.municipios.filter((m) => !m.desastres.some((v) => v > 0)).map((m) => m.nome);
   const mesesComDesalojados = D.municipios.reduce(
     (s, m) => s + m.desastres.filter((v, i) => v > 0 && desalojadosTotal(m, i) > 0).length, 0);
-  const validosEstacao = (cod) => D.estacoes.find((e) => e.codigo === cod).valido.filter(Boolean).length;
+  // H3: contagens dos grupos (município × ano), só para o texto; as taxas não são comparadas
+  const anuais = D.municipios.flatMap((m) => m.anual.acima.map((a, k) => ({ acima: a, casos: m.anual.lepto_casos[k] })));
+  const h3Acima = anuais.filter((a) => a.acima);
+  const h3AcimaComCaso = h3Acima.filter((a) => a.casos > 0).length;
 
   // ---------- navegação ----------
   const nav = document.getElementById("capitulos");
@@ -97,6 +100,9 @@
     app.dataset.cap = c.id;
     history.replaceState(null, "", `#${c.id}`);
     [...nav.children].forEach((b, j) => b.setAttribute("aria-current", j === estado.cap ? "step" : "false"));
+    if (c.id === "dados") { desenharDados(); return; }
+    // a linha fica escondida no capítulo "Os dados": mede de novo quando volta a aparecer
+    if (!L || L.largura !== caixa.clientWidth) { construirLinha(); atualizarLinha(); }
     desenharLente();
   }
 
@@ -104,8 +110,8 @@
     estado.mun = (k + D.municipios.length) % D.municipios.length;
     estado.fixo = fixo;
     [...barraMun.querySelectorAll("button")].forEach((b, j) => b.setAttribute("aria-pressed", String(j === estado.mun)));
-    atualizarLinha();
-    desenharLente();
+    if (L) atualizarLinha();
+    if (CAPITULOS[estado.cap].id !== "dados") desenharLente();
   }
 
   document.addEventListener("keydown", (e) => {
@@ -216,11 +222,11 @@
 
     const topoL = lanes[0].y, fimL = lanes.at(-1).y + lanes.at(-1).h;
 
-    // fundo: período recente (H3), bandas de desastre (H1 e H2)
-    el("rect", { class: "recente", x: x(I2017), y: topoL - 4, width: x(N) - x(I2017), height: fimL - topoL + 8 }, svg);
-    el("line", { class: "divisa", x1: x(I2017), x2: x(I2017), y1: 4, y2: fimL + 4 }, svg);
-    el("text", { class: "periodo-rot", x: x(I2017) - 8, y: 13, "text-anchor": "end", texto: "← 2008–2016" }, svg);
-    el("text", { class: "periodo-rot", x: x(I2017) + 8, y: 13, texto: "2017–2024 →" }, svg);
+    // fundo: estação chuvosa de cada ano, jan–mai (H3); bandas de desastre (H1 e H2)
+    for (let i = 0; i < N; i += 12) {
+      el("rect", { class: "banda-h3", x: x(i), y: topoL - 4, width: passo * 5, height: fimL - topoL + 8 }, svg);
+    }
+    el("text", { class: "periodo-rot", x: x(0) + 2, y: 13, texto: "jan–mai de cada ano" }, svg);
     const bandas = el("g", {}, svg);
 
     // eixo dos anos
@@ -282,7 +288,7 @@
       if (CAPITULOS[estado.cap].id === "h2") desenharLente();
     });
 
-    L = { svg, lanes: Object.fromEntries(lanes.map((l) => [l.id, l])), x, passo, barras, bandas, pontos,
+    L = { largura: W, svg, lanes: Object.fromEntries(lanes.map((l) => [l.id, l])), x, passo, barras, bandas, pontos,
       invalidos, vazioEst, maxRot, cruz, fixo, topoL, fimL };
   }
 
@@ -297,7 +303,7 @@
     m.chuva.forEach((v, i) => {
       const h = (v / CHUVA_MAX) * lc.h;
       const r = barras.chuva[i];
-      r.setAttribute("class", `b b-chuva f${m.faixa[i]}`);
+      r.setAttribute("class", `b b-chuva f${m.faixa[i]}${i % 12 < 5 ? " jm" : ""}`);
       geo(r, lc.y + lc.h - h, h);
     });
     L.maxRot.chuva.textContent = `até ${f0.format(CHUVA_MAX)}`;
@@ -390,19 +396,19 @@
       Civil registrou alagamento e como estavam a leptospirose e as internações por doenças gastrointestinais.
       Cada hipótese vai olhar uma parte dessa linha.</p>`,
     h3: () => `
-      <p class="kicker">H3 · Chuva extrema</p>
-      <h2>A chuva extrema ficou mais comum?</h2>
-      <p class="hipotese">Os meses de chuva extrema foram mais frequentes entre 2017 e 2024 do que entre 2008 e 2016.</p>
+      <p class="kicker">H3 · Estação chuvosa e leptospirose</p>
+      <h2>Ano mais chuvoso, ano com mais leptospirose?</h2>
+      <p class="hipotese">Nos anos em que a estação chuvosa foi acima do normal, a leptospirose teve mais casos no total.</p>
       <dl>
-        <dt>Sustenta se</dt><dd>a proporção de meses extremos sobe no período recente, no satélite e nas estações.</dd>
-        <dt>Refuta se</dt><dd>a proporção fica igual ou cai em pelo menos uma das duas fontes.</dd>
+        <dt>Sustenta se</dt><dd>a taxa do ano é maior nos anos de estação acima do normal e acompanha a chuva da estação.</dd>
+        <dt>Refuta se</dt><dd>a taxa é igual ou menor nesses anos, ou não acompanha a chuva.</dd>
       </dl>
-      <p class="nota"><b>Mês extremo</b> é o que ficou entre os mais chuvosos daquele mesmo mês nos 17 anos
-      (acima do percentil 90). Um março comum não conta como extremo só por ser março.</p>
-      <p class="nota"><b>Cuidado:</b> a estação de Castanhal só tem medição suficiente em
-      ${validosEstacao("A202")} dos ${N} meses. E nas duas estações a chuva medida mudou entre os períodos
-      bem mais que a do satélite, o que pode ser efeito do equipamento.</p>
-      <p class="nota"><b>Próximo passo:</b> testar se a diferença entre os períodos é maior do que o acaso explicaria.</p>`,
+      <p class="nota"><b>Estação chuvosa:</b> chuva de janeiro a maio, comparada com os outros anos do mesmo município.</p>
+      <p class="nota"><b>Cuidado:</b> só 17 anos por município. O grupo acima do normal tem ${h3Acima.length} município × ano,
+      ${h3AcimaComCaso} com algum caso.</p>
+      <p class="nota"><b>Por que mudou:</b> formulada depois de olharmos os dados, no lugar da H3 inicial
+      (chuva extrema em 2017–2024), que segue registrada.</p>
+      <p class="nota"><b>Próximo passo:</b> ver se a chuva da estação e a taxa do ano sobem juntas.</p>`,
     h1: () => `
       <p class="kicker">H1 · Alagamento e leptospirose</p>
       <h2>Quando alaga, aparece mais leptospirose?</h2>
@@ -463,71 +469,58 @@
       Os pontos laranja ao lado do nome do município contam os meses com desastre.` }, uso);
   }
 
-  // H3: proporção de meses extremos por período (halteres)
+  // H3: chuva de jan–mai e leptospirose no ano, do município escolhido (dois painéis, um eixo de anos)
+  const CHUVA_EST_MAX = Math.max(...D.municipios.flatMap((m) => m.anual.chuva));
   function graficoH3() {
+    const m = mun(), a = m.anual, n = a.anos.length;
     const cab = html("div", { class: "cabeca" }, grafico);
     html("div", { class: "legenda", html:
-      `<span><span class="sw redondo" style="background:var(--cartao);border:2px solid var(--tinta-2)"></span>2008–2016</span>
-       <span><span class="sw redondo" style="background:var(--f3)"></span>2017–2024</span>
-       <span>Proporção de meses extremos</span>` }, cab);
-
-    const linhas = [];
-    const porUnidade = (fonte, unidade) => {
-      const r = D.h3_resumo.filter((x) => x.fonte === fonte && x.unidade === unidade);
-      return { antes: r.find((x) => x.periodo === "2008-2016"), depois: r.find((x) => x.periodo === "2017-2024") };
-    };
-    linhas.push({ rotulo: "RMB inteira", forte: true, ...porUnidade("chirps", "RMB"), alvo: null });
-    D.municipios.forEach((m, k) => linhas.push({ rotulo: m.nome, ...porUnidade("chirps", m.nome), alvo: k }));
-    linhas.push({ grupo: "Estações do INMET (chuva medida)" });
-    D.estacoes.forEach((e) => {
-      const k = D.municipios.findIndex((m) => m.cod === e.cod_ibge);
-      linhas.push({ rotulo: `${D.municipios[k].nome} (${e.codigo})`, ...porUnidade("inmet", e.codigo), alvo: k,
-        nota: `${validosEstacao(e.codigo)} de ${N} meses válidos` });
-    });
-    linhas.splice(0, 0, { grupo: "Satélite (CHIRPS)" });
+      `<span><span class="sw" style="background:var(--realce);box-shadow:inset 0 0 0 1px var(--fio)"></span>ano com estação acima do normal ou extrema</span>
+       <span>${m.nome} · clique em outro município para trocar</span>` }, cab);
 
     const W = grafico.clientWidth - 4;
-    const altLinha = Math.max(17, Math.min(28, (grafico.clientHeight - 40) / linhas.length));
-    const H = linhas.length * altLinha + 26;
-    const esq = 190, dir = 150;
-    const maxP = Math.max(0.25, ...D.h3_resumo.map((r) => r.proporcao));
-    const X = (p) => esq + (p / maxP) * (W - esq - dir);
+    const H = Math.max(240, grafico.clientHeight - 46);
+    const esq = 150, dir = 6, topo = 6, eixo = 22, vao = 24;
+    const alt = (H - topo - eixo - vao) / 2;
+    const passo = (W - esq - dir) / n;
+    const X = (k) => esq + k * passo;
+    const larg = Math.min(34, passo * 0.62);
     const svg = el("svg", { width: W, height: H }, grafico);
+    const y1 = topo, y2 = topo + alt + vao, base1 = y1 + alt, base2 = y2 + alt;
+    const lmax = Math.max(0.5, ...a.lepto_taxa);
 
-    for (let p = 0; p <= maxP + 1e-9; p += 0.05) {
-      el("line", { class: "grade", x1: X(p), x2: X(p), y1: 4, y2: H - 20 }, svg);
-      el("text", { class: "rot-peq", x: X(p), y: H - 6, "text-anchor": "middle", texto: `${Math.round(p * 100)}%` }, svg);
-    }
+    a.acima.forEach((v, k) => {
+      if (v) el("rect", { class: "banda-ano", x: X(k) + 2, y: y1 - 4, width: passo - 4, height: base2 - y1 + 8, rx: 5 }, svg);
+    });
 
-    const selCod = mun().cod;
-    linhas.forEach((l, k) => {
-      const y = 4 + k * altLinha + altLinha / 2;
-      if (l.grupo) {
-        el("text", { class: "rot-grupo", x: 0, y: y + 4, texto: l.grupo }, svg);
-        return;
-      }
-      const sel = l.alvo != null && D.municipios[l.alvo].cod === selCod;
-      if (sel) el("rect", { class: "linha-sel", x: 0, y: y - altLinha / 2, width: W, height: altLinha, rx: 4 }, svg);
-      el("text", { class: `rot-linha${l.forte || sel ? " forte" : ""}`, x: 8, y: y + 4, texto: l.rotulo }, svg);
-      const a = l.antes.proporcao, d = l.depois.proporcao;
-      el("line", { class: "haltere", x1: X(a), x2: X(d), y1: y, y2: y }, svg);
-      el("circle", { class: "p-antes", cx: X(a), cy: y, r: 5 }, svg);
-      el("circle", { class: "p-depois", cx: X(d), cy: y, r: 6 }, svg);
-      if (l.forte || sel) {
-        const [ea, ed] = a <= d ? ["end", "start"] : ["start", "end"];
-        el("text", { class: "rot-valor", x: X(a) + (ea === "end" ? -10 : 10), y: y + 4, "text-anchor": ea, texto: pct(a) }, svg);
-        el("text", { class: "rot-valor", x: X(d) + (ed === "end" ? -11 : 11), y: y + 4, "text-anchor": ed, texto: pct(d) }, svg);
-      }
-      if (l.nota) el("text", { class: "rot-peq", x: W - dir + 16, y: y + 4, texto: l.nota }, svg);
+    const rotulo = (y, nome, unid, max) => {
+      el("text", { class: "rot-nome", x: esq - 18, y: y + 12, "text-anchor": "end", texto: nome }, svg);
+      el("text", { class: "rot-unid", x: esq - 18, y: y + 26, "text-anchor": "end", texto: unid }, svg);
+      el("text", { class: "rot-max", x: esq - 18, y: y + alt, "text-anchor": "end", texto: max }, svg);
+    };
+    rotulo(y1, "Chuva jan–mai", "mm, satélite", `até ${f0.format(CHUVA_EST_MAX)}`);
+    rotulo(y2, "Leptospirose", "no ano, por 100 mil", `até ${taxa(lmax)}`);
+    el("line", { class: "base", x1: esq, x2: W - dir, y1: base1, y2: base1 }, svg);
+    el("line", { class: "base", x1: esq, x2: W - dir, y1: base2, y2: base2 }, svg);
 
-      const alvo = el("rect", { class: "alvo", x: 0, y: y - altLinha / 2, width: W, height: altLinha }, svg);
+    a.anos.forEach((ano, k) => {
+      const cx = X(k) + passo / 2;
+      const hc = (a.chuva[k] / CHUVA_EST_MAX) * (alt - 4);
+      el("rect", { class: `b-chuva f${a.faixa[k]}`, x: cx - larg / 2, y: base1 - hc, width: larg, height: hc, rx: 3 }, svg);
+      const hl = (a.lepto_taxa[k] / lmax) * (alt - 4);
+      if (hl > 0) el("rect", { class: "b-lepto", x: cx - larg / 2, y: base2 - hl, width: larg, height: hl, rx: 3 }, svg);
+      else el("text", { class: "rot-peq", x: cx, y: base2 - 4, "text-anchor": "middle", texto: "0" }, svg);
+      el("text", { class: "ano", x: cx, y: base2 + 16, "text-anchor": "middle",
+        texto: passo < 38 ? `’${String(ano).slice(2)}` : ano }, svg);
+
+      const alvo = el("rect", { class: "alvo", x: X(k), y: 0, width: passo, height: H }, svg);
       alvo.addEventListener("mousemove", (ev) => mostrarDica(
-        `<b>${l.rotulo}</b>` +
-        `2008–2016: ${l.antes.extremos} de ${l.antes.avaliados} meses (${pct(a)})<br>` +
-        `2017–2024: ${l.depois.extremos} de ${l.depois.avaliados} meses (${pct(d)})` +
-        (l.nota ? `<br><span class="sub">${l.nota}</span>` : ""), ev.clientX, ev.clientY));
+        `<b>${m.nome} · ${ano}</b><span class="sub">estação ${D.faixas[a.faixa[k]]}</span><br>` +
+        linhaDica(`--f${a.faixa[k]}`, `Chuva de jan a mai: ${f0.format(a.chuva[k])} mm`,
+          `normal neste município: ${f0.format(a.p25)} a ${f0.format(a.p75)} mm`) +
+        linhaDica("--lepto", `Leptospirose no ano: ${a.lepto_casos[k]} ${a.lepto_casos[k] === 1 ? "caso" : "casos"}`,
+          `${taxa(a.lepto_taxa[k])} por 100 mil`), ev.clientX, ev.clientY));
       alvo.addEventListener("mouseleave", esconderDica);
-      if (l.alvo != null) alvo.addEventListener("click", () => escolherMun(l.alvo));
     });
   }
 
@@ -665,15 +658,92 @@
     return b;
   }
 
+  // ---------- capítulo "Os dados": fontes, camadas e o tamanho da limpeza ----------
+  const capDados = document.getElementById("cap-dados");
+  const SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  function desenharDados() {
+    if (capDados.childElementCount) return; // não muda com o município: desenha uma vez
+    const P = D.pipeline;
+    const gb = (P.bronze.bytes / 1e9).toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+
+    const topo = html("div", { class: "dados-topo cartao" }, capDados);
+    html("p", { class: "kicker", texto: "Antes do tema: de onde vêm os dados" }, topo);
+    html("h1", { texto: "Cinco fontes públicas e a população do IBGE, ligadas pelo código do município e pelo mês." }, topo);
+    html("p", { texto: "Tudo sai de arquivos abertos e passa por três camadas. Qualquer pessoa pode rodar o caminho do zero e chegar às mesmas tabelas." }, topo);
+
+    const fluxo = html("div", { class: "fluxo" }, capDados);
+    const seta = () => html("div", { class: "seta", "aria-hidden": "true", html: SETA }, fluxo);
+
+    const fontes = html("div", { class: "etapa cartao" }, fluxo);
+    html("h2", { texto: "Fontes" }, fontes);
+    const lista = html("div", { class: "fontes-lista" }, fontes);
+    const grupo = (titulo, cores, texto) => {
+      const g = html("div", { class: "fonte-grupo" }, lista);
+      html("h3", { html: cores.map((c) => `<i class="marca-cor" style="background:var(${c})"></i>`).join("") + titulo }, g);
+      html("p", { html: texto }, g);
+    };
+    grupo("Chuva", ["--f2"], "<b>CHIRPS</b> (satélite) cobre todos os municípios. <b>INMET</b> (estações de Belém e Castanhal) confere o satélite.");
+    grupo("Saúde", ["--lepto", "--gastro"], "<b>SINAN</b>: casos confirmados de leptospirose. <b>SIH</b>: internações pelo SUS.");
+    grupo("Desastres", ["--desastre"], "<b>Atlas Digital de Desastres</b>, da Defesa Civil.");
+    grupo("População", ["--neutro-escuro"], "<b>IBGE</b>: transforma casos em taxa por 100 mil, para comparar cidades de tamanhos diferentes.");
+
+    seta();
+    const bronze = html("div", { class: "etapa cartao" }, fluxo);
+    html("h2", { texto: "Bronze" }, bronze);
+    html("p", { class: "papel", texto: "Baixa tudo como veio da fonte." }, bronze);
+    html("div", { class: "grande", html: `${f0.format(P.bronze.arquivos)}<small>arquivos</small>` }, bronze);
+    html("p", { class: "det", texto: `${gb} GB, em cerca de 20 minutos. Cada arquivo fica registrado com a sua impressão digital (hash).` }, bronze);
+
+    seta();
+    const silver = html("div", { class: "etapa cartao" }, fluxo);
+    html("h2", { texto: "Silver" }, silver);
+    html("p", { class: "papel", texto: "Limpa e padroniza." }, silver);
+    html("div", { class: "grande", html: `${f0.format(P.silver.tabelas)}<small>tabelas</small>` }, silver);
+    html("p", { class: "det", texto: "Menos de um minuto. Todas com a mesma chave: código IBGE do município e mês." }, silver);
+
+    seta();
+    const gold = html("div", { class: "etapa cartao destaque" }, fluxo);
+    html("h2", { texto: "Gold" }, gold);
+    html("p", { class: "papel", texto: "Monta uma tabela para cada hipótese." }, gold);
+    html("div", { class: "grande", html: `${f0.format(P.gold.tabelas.length)}<small>tabelas</small>` }, gold);
+    html("p", { class: "det", texto: "Com dicionário de dados e o mapa que liga cada tabela à sua hipótese. É o que o resto deste painel mostra." }, gold);
+
+    const base = html("div", { class: "dados-base" }, capDados);
+
+    const limpeza = html("div", { class: "cartao" }, base);
+    html("h2", { texto: "O tamanho da limpeza" }, limpeza);
+    html("p", { class: "papel", texto: "Quanto entra de cada fonte e quanto fica para o nosso recorte." }, limpeza);
+    const funis = html("div", { class: "funis" }, limpeza);
+    P.funis.forEach((f) => {
+      const d = html("div", { class: "funil" }, funis);
+      html("div", { class: "fonte", texto: f.fonte }, d);
+      const r1 = html("div", { class: "rot" }, d);
+      html("b", { texto: f0.format(f.antes) }, r1);
+      html("span", { texto: f.antes_txt }, r1);
+      html("div", { class: "barra" }, d);
+      const fica = html("div", { class: "barra fica" }, d);
+      fica.style.width = `${(f.depois / f.antes) * 100}%`;
+      fica.style.background = `var(--${f.cor})`;
+      const r2 = html("div", { class: "rot" }, d);
+      const p = f.depois / f.antes;
+      html("b", { html: `${f0.format(f.depois)}<small>${p < 0.001 ? "menos de 0,1%" : pct(p)}</small>` }, r2);
+      html("span", { texto: f.depois_txt }, r2);
+    });
+
+  }
+
   // ---------- início ----------
   let espera;
   addEventListener("resize", () => {
     clearTimeout(espera);
-    espera = setTimeout(() => { construirLinha(); atualizarLinha(); desenharLente(); }, 150);
+    espera = setTimeout(() => {
+      if (CAPITULOS[estado.cap].id === "dados") { L = null; return; } // reconstrói ao sair do capítulo
+      construirLinha(); atualizarLinha(); desenharLente();
+    }, 150);
   });
 
   const inicio = CAPITULOS.findIndex((c) => `#${c.id}` === location.hash);
-  construirLinha();
   escolherMun(D.municipios.findIndex((m) => m.nome === "Belém"));
   irPara(inicio >= 0 ? inicio : 0);
 })();

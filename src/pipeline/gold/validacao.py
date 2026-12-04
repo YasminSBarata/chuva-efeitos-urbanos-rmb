@@ -17,10 +17,10 @@ from .faixas import TIPO_FAIXA
 
 TABELA = "validacao_chirps_inmet"
 SAIDA = GOLD / f"{TABELA}.parquet"
-HIPOTESES = ["H3"]
+HIPOTESES = ["H3 inicial (substituída)", "Validação do CHIRPS (usado em H1 a H3)"]
 ANALISE_SEGUINTE = (
     "Resumir a concordancia nos meses validos (correlacao, vies, erro absoluto medio e meses extremos em "
-    "comum) antes de interpretar a H3. O CHIRPS e media do municipio e a estacao e um ponto; o CHIRPS "
+    "comum) antes de interpretar as hipóteses que usam o CHIRPS (H1, H2, H3 e a H3 inicial). O CHIRPS e media do municipio e a estacao e um ponto; o CHIRPS "
     "incorpora dados de estacoes, entao as fontes podem nao ser independentes."
 )
 
