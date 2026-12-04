@@ -156,6 +156,7 @@ Tabelas analíticas que integram os datasets, com dicionário de dados e a indic
 ├── docs/
 │   └── registro_decisoes.md
 ├── notebooks/
+├── painel/                # apresentação da gold (index.html; dados.js gerado)
 ├── src/pipeline/
 │   ├── config.py          # recorte, municípios, caminhos
 │   ├── bronze/
@@ -261,6 +262,29 @@ Grava em `data/gold/` cada tabela em Parquet, o `dicionario_dados.csv` (tabela, 
 
 **Como conferir:** a gold de H1 imprime a junção (18 eventos em 15 meses, 0 chaves sem par), a contagem por faixa (4/9/2/2 meses em cada município × mês do calendário) e o tamanho dos grupos de H1 (meses com desastre: 1 / 6 / 4 / 4 por faixa). A gold não compara as taxas: isso é a análise seguinte.
 
+### Painel (apresentação da gold)
+
+**Pré-requisito:** a gold completa em `data/gold/`. O painel não acessa a internet nem usa bibliotecas externas.
+
+```bash
+.venv/bin/python -m src.pipeline.painel
+```
+
+O comando leva menos de 1 s e grava `painel/dados.js` (não versionado). Depois basta abrir `painel/index.html` no navegador, com dois cliques. Os dados ficam num `.js`, e não num JSON, porque o navegador bloqueia a leitura de arquivos por `fetch` em páginas abertas direto do disco.
+
+**O que ele mostra.** Uma tela só, sem rolagem, com uma linha do tempo de 2008 a 2024 em que cada coluna é um mês: chuva (satélite, colorida pela faixa), estação do INMET, desastres, leptospirose e doenças gastrointestinais (internações SUS, CID A00–A09). Quatro capítulos mudam o que essa linha destaca:
+
+| Capítulo | Linha do tempo | Gráfico do capítulo |
+|---|---|---|
+| Abertura | todas as faixas | a pergunta de pesquisa como título e a legenda, acima da linha do tempo |
+| H3 | só os meses "extremo", com 2017–2024 sombreado | proporção de meses extremos por período, por município e estação |
+| H1 | o mês do alagamento e o seguinte | taxa de leptospirose com e sem alagamento em cada faixa de chuva, com o tamanho de cada grupo |
+| H2 | os 4 meses a partir de cada desastre | uma ficha por desastre, separando os graves ou repetidos dos isolados |
+
+**Atalhos:** ← → trocam de capítulo, ↑ ↓ trocam de município, F abre em tela cheia e T troca entre tema claro e escuro (a escolha fica salva no navegador). Passar o mouse num mês mostra os números; clicar fixa o mês. Para mudar a ordem dos capítulos, reordene a lista `CAPITULOS` em `painel/painel.js`.
+
+O painel só mostra os dados da gold e não faz teste estatístico. A única conta nova é a mediana da taxa no mesmo mês do calendário, por município, usada como "normal" nas fichas da H2 (ainda a registrar no registro de decisões). As cores foram conferidas para daltonismo e contraste nos dois temas.
+
 ---
 
 ## Status
@@ -275,7 +299,8 @@ Grava em `data/gold/` cada tabela em Parquet, o `dicionario_dados.csv` (tabela, 
 - [ ] Camada gold e dicionário de dados (H1 e H3 prontas; H2 a fazer)
 - [ ] Mapa hipótese → tabela gold (H1 e H3 prontas)
 - [ ] Registro de decisões (em dia até a silver)
-- [ ] Notebook/dashboard de apresentação (H3 pronta em [notebooks/gold_h3.ipynb](notebooks/gold_h3.ipynb); bibliografia em [docs/bibliografia_h3.md](docs/bibliografia_h3.md))
+- [x] Painel de apresentação da gold em [painel/](painel/) (H1, H2 e H3; ver [Painel](#painel-apresentação-da-gold))
+- [ ] Notebook da gold (H3 pronta em [notebooks/gold_h3.ipynb](notebooks/gold_h3.ipynb); bibliografia em [docs/bibliografia_h3.md](docs/bibliografia_h3.md))
 - [ ] Fluxogramas
 
 ## Equipe
