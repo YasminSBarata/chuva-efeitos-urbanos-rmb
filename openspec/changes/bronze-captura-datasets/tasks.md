@@ -43,7 +43,7 @@
 
 ## 7. Documentação
 
-- [ ] 7.1 Adicionar ao `README.md` a seção "Como reexecutar a bronze" (criar `.venv`, instalar, comando único, passo manual do Atlas se houver, tempo e espaço em disco aproximados). Verificação: seguir só o README leva ao comando certo.
+- [x] 7.1 Adicionar ao `README.md` a seção "Como reexecutar a bronze" (criar `.venv`, instalar, comando único, passo manual do Atlas se houver, tempo e espaço em disco aproximados). Verificação: seguir só o README leva ao comando certo.
 - [ ] 7.2 Atualizar `docs/guia_do_projeto.md`: itens da fase 3 feitos para INMET, SINAN, SIH e Atlas; população continua pendente (CHIRPS e malha já feitos); data de acesso e volume dessas 4 fontes na tabela da fase 2.1. Verificação: tabela e checklist refletem o manifesto.
 
 ## 8. Verificação final

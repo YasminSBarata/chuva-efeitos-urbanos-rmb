@@ -21,7 +21,23 @@ O documento traz a descrição completa de cada dataset: fonte, link, licença, 
 
 ## Pergunta de pesquisa
 
-*(a definir)*
+> **Na Região Metropolitana de Belém, entre 2008 e 2024, como a ocorrência de chuvas extremas e de desastres hidrológicos (alagamentos, inundações e enxurradas) se relaciona com a leptospirose e as internações por doenças diarreicas?**
+
+Definida em 2026-12-03, depois da versão inicial das hipóteses e antes da exploração dos dados de saúde e de desastres.
+
+- **Recorte espacial:** os 7 municípios da RMB (ver [Recorte](#recorte)).
+- **Recorte temporal:** 2008–2024, o período em que todas as fontes têm dados.
+- **Tema:** Clima e águas. A pergunta trata de chuvas e cheias e dos efeitos delas sobre as cidades, duas partes do que o enunciado diz caber no tema.
+
+**Como cada hipótese responde à pergunta:**
+
+| Parte da pergunta | Hipótese |
+|---|---|
+| Ocorrência de chuvas extremas | **H3**: os meses de chuva extrema ficaram mais frequentes em 2017–2024? |
+| Desastres hidrológicos × leptospirose | **H1**: meses com alagamento registrado têm mais leptospirose no mesmo mês e no seguinte? |
+| Desastres hidrológicos × leptospirose e diarreia | **H2**: desastres graves ou recorrentes mantêm as doenças elevadas por mais tempo? |
+
+*Justificativa do tema (por que a pergunta importa para a RMB): a escrever, junto com a base bibliográfica.*
 
 ## Hipóteses
 
@@ -58,7 +74,7 @@ O texto de cada hipótese continua o da versão inicial. A revisão mexe só nas
 - Aprovar ou ajustar os critérios propostos: mediana para "grave", 2 meses para "recorrente", janela de 3 meses, mínimo de 5 eventos e 90% de horas no INMET.
 - Definir os limites das faixas de chuva, em especial do "extremo". Hoje só está decidido que as faixas são relativas ao mesmo mês dos outros anos.
 - Com H3, o INMET deixa de ser só validação do CHIRPS. É preciso atualizar o papel dele na seção 2 do guia dos datasets e no README.
-- Definir a pergunta de pesquisa e conferir se as três hipóteses respondem a ela. H3 trata só da chuva, sem efeito urbano.
+- ~~Definir a pergunta de pesquisa~~: definida em 2026-12-03 (ver [Pergunta de pesquisa](#pergunta-de-pesquisa)). H3 responde à parte "ocorrência de chuvas extremas" da pergunta.
 
 ---
 
@@ -152,14 +168,53 @@ pip install -r requirements.txt
 
 ## Como reexecutar
 
-*(em andamento: por enquanto só o CHIRPS)*
+Todos os comandos rodam na raiz do repositório, com o ambiente criado acima.
 
-Todos os comandos rodam na raiz do repositório, com o ambiente criado acima. Rodar de novo é seguro: os arquivos já baixados cujo hash bate com `data/bronze/manifest.csv` são pulados.
+### Bronze
+
+**O que precisa:** Python 3.12, internet com acesso a HTTPS e a FTP (porta 21, usada pelo DATASUS) e cerca de **1,8 GB** livres em disco. Nenhuma fonte exige cadastro, login ou download manual.
+
+Um único comando baixa todas as fontes para `data/bronze/` e registra cada arquivo em `data/bronze/manifest.csv`, com URL, data de coleta, formato, sha256, linhas e colunas:
 
 ```bash
-# CHIRPS: chuva mensal por município
-.venv/bin/python -m src.pipeline.bronze.malha    # malha municipal (geobr/IPEA, 2022), ~270 MB
-.venv/bin/python -m src.pipeline.bronze.chirps   # 204 GeoTIFFs mensais (2008–2024), ~820 MB
+.venv/bin/python -m src.pipeline.bronze
+```
+
+No fim, ele imprime quantos arquivos baixou e pulou, os avisos e os erros. Ele termina com código diferente de 0 se alguma fonte falhar. Uma fonte com erro não impede as outras.
+
+| Fonte | Comando só dela | Arquivos | Espaço | Tempo aproximado* |
+|---|---|---|---|---|
+| Malha municipal (geobr/IPEA, 2022) | `... bronze malha` | 1 Parquet | 257 MB | < 1 min |
+| CHIRPS v3 | `... bronze chirps` | 204 GeoTIFFs mensais | 818 MB | 4 min |
+| INMET (A201 e A202) | `... bronze inmet` | 34 CSVs (2 estações × 17 anos) | 28 MB | < 1 min |
+| SINAN Leptospirose | `... bronze sinan` | 17 `.dbc` anuais | 22 MB | < 1 min |
+| SIH AIH Reduzida (Pará) | `... bronze sih` | 210 `.dbc` mensais (2008-01 a 2025-06) | 533 MB | 10 min |
+| Atlas Digital de Desastres | `... bronze atlas` | 1 CSV | 83 MB | < 1 min |
+| População (IBGE/SIDRA) | `... bronze populacao` | 3 JSONs | 40 KB | < 1 min |
+
+\* Medido em 2026-12-03, numa conexão doméstica. No total foram uns 20 minutos. O comando de cada linha é `.venv/bin/python -m src.pipeline.bronze <fonte>`, e dá para passar mais de uma fonte de uma vez.
+
+**Rodar de novo é seguro.** Um arquivo que já existe e tem o hash registrado no manifesto é pulado, sem download. Se o arquivo no disco tiver hash diferente do manifesto, a coleta para com erro e não sobrescreve nada. Para baixar de novo de propósito, use `--force`.
+
+**Como conferir que chegou à mesma bronze.** Depois de rodar do zero, `git diff data/bronze/manifest.csv` deve mudar só a coluna `data_coleta`: hashes, linhas e colunas iguais aos versionados. O único aviso esperado é a população sem dado para 2023 (registro de decisões, nº 11). Uma diferença de hash pode ter três causas:
+- o DATASUS republicou um ano do SINAN ou um mês do SIH;
+- o IBGE revisou uma estimativa de população;
+- saiu uma versão nova do Atlas, mas a URL em `config.py` fixa a versão de 2026-08-06, então isso só acontece se o arquivo dessa versão for trocado.
+
+Essas diferenças devem ser explicadas no registro de decisões.
+
+**Detalhes de cada fonte** (justificativas no [registro de decisões](docs/registro_decisoes.md)):
+- **CHIRPS:** usa o recorte `latam` do produto mensal, idêntico ao global na RMB (nº 1).
+- **INMET:** baixa do ZIP anual só os CSVs das estações A201 e A202, por HTTP Range, sem trazer o ZIP inteiro (nº 9 e 12).
+- **SINAN:** usa a pasta FINAIS do FTP e a PRELIM se o ano ainda não tiver arquivo final (nº 7).
+- **SIH:** vai até 6 meses depois de dez/2024, porque internações do fim do ano aparecem nos arquivos seguintes (nº 8, aguardando a equipe).
+- **População:** usa as estimativas (tabela 6579) e os Censos 2010 (202) e 2022 (4709). Os anos de cada consulta são fixos, para a resposta não mudar quando o IBGE publicar anos novos (nº 11).
+
+### Silver
+
+*(em andamento: por enquanto só o CHIRPS)*
+
+```bash
 .venv/bin/python -m src.pipeline.silver.chirps   # → data/silver/chirps_mensal.parquet (1.428 linhas)
 ```
 
@@ -169,7 +224,7 @@ Todos os comandos rodam na raiz do repositório, com o ambiente criado acima. Ro
 
 - [x] Definição do tema e do recorte
 - [x] Escolha e documentação dos datasets
-- [ ] Pergunta de pesquisa
+- [x] Pergunta de pesquisa (justificativa do tema a escrever)
 - [x] Hipóteses de pesquisa (versão inicial; revisão em discussão)
 - [ ] Camada bronze (coleta reexecutável)
 - [ ] Camada silver (limpeza e padronização)
