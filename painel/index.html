@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chuva e cidade · RMB 2008–2024</title>
+  <script>
+    // aplica o tema antes de desenhar, para a página não piscar no claro
+    (() => {
+      let tema = null;
+      try { tema = localStorage.getItem("painel-tema"); } catch (e) {}
+      if (!tema) tema = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+      document.documentElement.dataset.tema = tema;
+    })();
+  </script>
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <div class="app" data-cap="abertura">
+    <header class="topo">
+      <div class="marca">
+        <strong>Chuva e cidade</strong>
+        <span>Região Metropolitana de Belém · 2008–2024</span>
+      </div>
+      <nav class="capitulos" id="capitulos" aria-label="Capítulos"></nav>
+      <div class="acoes">
+        <div class="atalhos" aria-hidden="true">
+          <kbd>←</kbd><kbd>→</kbd> capítulo · <kbd>↑</kbd><kbd>↓</kbd> município · <kbd>F</kbd> tela cheia · <kbd>T</kbd> tema
+        </div>
+        <button type="button" class="tema" id="tema"></button>
+      </div>
+    </header>
+
+    <div class="municipios" id="municipios" role="group" aria-label="Município"></div>
+
+    <section class="linha cartao" aria-label="Linha do tempo mês a mês">
+      <div id="linha"></div>
+    </section>
+
+    <section class="lente">
+      <div class="texto cartao" id="texto"></div>
+      <div class="cartao-grafico cartao">
+        <div class="grafico" id="grafico"></div>
+      </div>
+    </section>
+
+    <footer class="rodape">
+      Dados da camada gold do projeto: CHIRPS v3 (CHC/UCSB), INMET, SINAN e SIH (DATASUS),
+      Atlas Digital de Desastres (MIDR) e população do IBGE. Taxas por 100 mil habitantes.
+    </footer>
+
+    <div class="tooltip" id="tooltip" role="status" hidden></div>
+    <p class="sem-dados" id="sem-dados" hidden>
+      Faltam os dados do painel. Na raiz do repositório, rode
+      <code>.venv/bin/python -m src.pipeline.painel</code> e recarregue a página.
+    </p>
+  </div>
+
+  <script src="dados.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>
