@@ -20,11 +20,11 @@ def caminho():
     return PASTA / MALHA_URL.rsplit("/", 1)[-1]
 
 
-def main() -> None:
+def main(force: bool = False) -> manifest.Relatorio:
     destino = caminho()
-    if manifest.ja_coletado(destino, manifest.ler()):
+    if not force and manifest.ja_coletado(destino, manifest.ler()):
         print(f"Malha: {destino.name} já na bronze.")
-        return
+        return manifest.Relatorio(pulados=1)
     data_coleta = manifest.agora()
     print(f"Malha: baixando {MALHA_URL}")
     manifest.baixar(MALHA_URL, destino)
@@ -42,6 +42,7 @@ def main() -> None:
         )
     ])
     print("Malha: bronze completa.")
+    return manifest.Relatorio(baixados=1)
 
 
 if __name__ == "__main__":

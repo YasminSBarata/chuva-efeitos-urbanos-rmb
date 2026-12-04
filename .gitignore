@@ -20,3 +20,6 @@ pysus/
 # Editor / SO
 .vscode/
 .DS_Store
+
+# Jetbrains
+.idea/
