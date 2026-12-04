@@ -124,7 +124,7 @@ def main() -> None:
     validar(df)
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(SAIDA, index=False)
-    print(f"INMET silver: {len(df)} linhas × {df.shape[1]} colunas → {SAIDA}")
+    print(f"INMET silver: {len(df)} linhas × {df.shape[1]} colunas -> {SAIDA}")
     for linha in relatorio:
         print(f"  aviso: {linha}")
     invalidos = df.groupby("estacao")["mes_valido"].agg(lambda s: int((~s).sum())).to_dict()

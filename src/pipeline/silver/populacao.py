@@ -85,7 +85,7 @@ def main() -> None:
     validar(df)
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(SAIDA, index=False)
-    print(f"População silver: {len(df)} linhas × {df.shape[1]} colunas → {SAIDA}")
+    print(f"População silver: {len(df)} linhas × {df.shape[1]} colunas -> {SAIDA}")
     print(f"  origem: {df['origem_populacao'].value_counts().to_dict()}")
     print(f"  anos interpolados: {sorted(df.loc[df['origem_populacao'] == 'interpolacao', 'ano'].unique().tolist())}")
 

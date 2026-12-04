@@ -20,7 +20,7 @@ O mês de cada caso SHALL ser o da data dos primeiros sintomas, não o do arquiv
 - **THEN** ele conta em `2016-12`
 
 ### Requirement: Tabela mensal completa
-A saída SHALL ter uma linha por município × mês de 2008-01 a 2024-12 (1.428 linhas), com zero onde não houve caso, e o pipeline SHALL parar com erro se houver chave duplicada ou contagem negativa.
+A saída SHALL ter uma linha por município × mês de 2008-01 a 2024-12 (1.632 linhas), com zero onde não houve caso, e o pipeline SHALL parar com erro se houver chave duplicada ou contagem negativa.
 
 #### Scenario: Mês sem caso
 - **WHEN** um município não tem nenhum caso confirmado em um mês

@@ -84,7 +84,7 @@ def main() -> None:
     validar(df)
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(SAIDA, index=False)
-    print(f"SINAN silver: {len(df)} linhas × {df.shape[1]} colunas → {SAIDA}")
+    print(f"SINAN silver: {len(df)} linhas × {df.shape[1]} colunas -> {SAIDA}")
     print(f"  filtros (notificações removidas em cada passo): {relatorio}")
     print(f"  casos confirmados: {int(df['casos_leptospirose'].sum())}; meses com 0 caso: {int((df['casos_leptospirose'] == 0).sum())}")
     print(f"  casos com sintomas no ano anterior ao do arquivo: {ano_anterior}")
