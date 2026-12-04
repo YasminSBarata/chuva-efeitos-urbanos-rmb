@@ -81,3 +81,20 @@ def test_classificacao_cid(cid, grupo):
         assert pd.isna(resultado)
     else:
         assert resultado == grupo
+
+
+# --- Atípicos ----------------------------------------------------------------
+
+from src.pipeline.silver.qualidade import marcar_atipicos
+
+
+def test_atipico_so_o_valor_extremo_do_grupo():
+    # mesmo valor (300) é atípico no grupo a (valores ~10) e normal no grupo b (valores ~300)
+    valor = pd.Series([10, 11, 12, 13, 12, 300, 290, 300, 310, 305, 295, 300])
+    grupo = pd.Series(["a"] * 6 + ["b"] * 6)
+    assert marcar_atipicos(valor, [grupo]).tolist() == [False] * 5 + [True] + [False] * 6
+
+
+def test_iqr_zero_nao_marca_e_ausente_fica_falso():
+    valor = pd.Series([0, 0, 0, 0, 0, 0, 0, 0, 3, None])
+    assert not marcar_atipicos(valor, [pd.Series(["a"] * 10)]).any()

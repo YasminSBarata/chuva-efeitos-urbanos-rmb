@@ -14,6 +14,7 @@ Uso (na raiz do repositório, depois da bronze):
 import pandas as pd
 
 from ..bronze import inmet as bronze_inmet
+from .qualidade import marcar_atipicos
 from ..config import (ANO_FIM, ANO_INICIO, ESTACOES_INMET, INMET_FRACAO_MINIMA, INMET_FUSO_HORAS,
                       MUNICIPIOS_RMB, SILVER)
 
@@ -111,11 +112,13 @@ def main() -> None:
     df["cod_ibge"] = df["estacao"].map(ESTACOES_INMET)
     df["municipio"] = df["cod_ibge"].map(MUNICIPIOS_RMB)
     df["ano"], df["mes"] = inicio.dt.year, inicio.dt.month
+    # nº 22: só meses válidos entram na comparação; meses inválidos ficam sem marca
+    df["chuva_atipica"] = marcar_atipicos(df["chuva_mm"].where(df["mes_valido"]), [df["estacao"], df["mes"]])
     df = df.astype({"estacao": "string", "cod_ibge": "int32", "municipio": "string", "ano_mes": "string",
                     "ano": "int16", "mes": "int8", "chuva_mm": "float64", "horas_validas": "int16",
-                    "horas_esperadas": "int16", "mes_valido": "bool"})
+                    "horas_esperadas": "int16", "mes_valido": "bool", "chuva_atipica": "bool"})
     df = df[["estacao", "cod_ibge", "municipio", "ano_mes", "ano", "mes",
-             "chuva_mm", "horas_validas", "horas_esperadas", "mes_valido"]]
+             "chuva_mm", "horas_validas", "horas_esperadas", "mes_valido", "chuva_atipica"]]
     df = df.sort_values(["estacao", "ano_mes"]).reset_index(drop=True)
 
     validar(df)
@@ -126,6 +129,7 @@ def main() -> None:
         print(f"  aviso: {linha}")
     invalidos = df.groupby("estacao")["mes_valido"].agg(lambda s: int((~s).sum())).to_dict()
     print(f"  meses inválidos (< {INMET_FRACAO_MINIMA:.0%} das horas) por estação: {invalidos}")
+    print(f"  meses válidos com chuva atípica por estação: {df.groupby('estacao')['chuva_atipica'].sum().to_dict()}")
 
 
 if __name__ == "__main__":

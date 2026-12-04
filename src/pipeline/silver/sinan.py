@@ -15,6 +15,7 @@ import pandas as pd
 
 from ..config import ANO_FIM, ANO_INICIO, BRONZE, MUNICIPIOS_RMB, MUNICIPIOS_RMB_6, SILVER
 from .dbc import ler_dbc
+from .qualidade import marcar_atipicos
 
 PASTA = BRONZE / "sinan"
 SAIDA = SILVER / "sinan_mensal.parquet"
@@ -76,7 +77,8 @@ def main() -> None:
     df["ano"], df["mes"] = df["ano_mes"].str[:4].astype(int), df["ano_mes"].str[5:].astype(int)
     df = df.astype({"cod_ibge": "int32", "municipio": "string", "ano_mes": "string", "ano": "int16",
                     "mes": "int8", "casos_leptospirose": "int32"})
-    df = df[["cod_ibge", "municipio", "ano_mes", "ano", "mes", "casos_leptospirose"]]
+    df["casos_atipico"] = marcar_atipicos(df["casos_leptospirose"], [df["cod_ibge"], df["ano"]])  # nº 22
+    df = df[["cod_ibge", "municipio", "ano_mes", "ano", "mes", "casos_leptospirose", "casos_atipico"]]
     df = df.sort_values(["cod_ibge", "ano_mes"]).reset_index(drop=True)
 
     validar(df)
@@ -86,6 +88,7 @@ def main() -> None:
     print(f"  filtros (notificações removidas em cada passo): {relatorio}")
     print(f"  casos confirmados: {int(df['casos_leptospirose'].sum())}; meses com 0 caso: {int((df['casos_leptospirose'] == 0).sum())}")
     print(f"  casos com sintomas no ano anterior ao do arquivo: {ano_anterior}")
+    print(f"  meses com casos atípicos (mesmo ano): {int(df['casos_atipico'].sum())}")
 
 
 if __name__ == "__main__":

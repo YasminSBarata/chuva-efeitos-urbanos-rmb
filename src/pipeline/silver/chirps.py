@@ -22,6 +22,7 @@ from exactextract.raster import NumPyRasterSource
 from ..bronze import chirps as bronze_chirps
 from ..bronze import malha as bronze_malha
 from ..config import ANO_FIM, ANO_INICIO, CHIRPS_NODATA, CHIRPS_NOME_ARQUIVO, MUNICIPIOS_RMB, SILVER
+from .qualidade import marcar_atipicos
 
 SAIDA = SILVER / "chirps_mensal.parquet"
 MARGEM_GRAUS = 0.1  # folga em torno da RMB ao recortar o raster na memória
@@ -120,13 +121,16 @@ def main() -> None:
         "chuva_mm": "float64", "pixels_validos": "float64", "pixels_sem_estimativa": "float64",
         "municipio": "string", "ano_mes": "string",
     })
-    df = df[["cod_ibge", "municipio", "ano_mes", "ano", "mes", "chuva_mm", "pixels_validos", "pixels_sem_estimativa"]]
+    df["chuva_atipica"] = marcar_atipicos(df["chuva_mm"], [df["cod_ibge"], df["mes"]])  # nº 22
+    df = df[["cod_ibge", "municipio", "ano_mes", "ano", "mes", "chuva_mm", "pixels_validos", "pixels_sem_estimativa",
+             "chuva_atipica"]]
     df = df.sort_values(["cod_ibge", "ano_mes"]).reset_index(drop=True)
 
     validar(df)
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(SAIDA, index=False)
     print(f"CHIRPS silver: {len(df)} linhas × {df.shape[1]} colunas → {SAIDA}")
+    print(f"  meses com chuva atípica (mesmo mês do calendário): {int(df['chuva_atipica'].sum())}")
 
 
 if __name__ == "__main__":
