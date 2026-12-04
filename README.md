@@ -25,13 +25,15 @@ O documento traz a descrição completa de cada dataset: fonte, link, licença, 
 
 ## Hipóteses
 
-*(a definir)*
+### Versão inicial (2026-12-03)
 
-| Hipótese | Variáveis envolvidas | Dataset(s) | O que a sustentaria | O que a refutaria |
-|---|---|---|---|---|
-| H1 | | | | |
-| H2 | | | | |
-| H3 | Na RMB, os meses de chuva extrema foram mais frequentes entre 2017 e 2024 do que entre 2008 e 2016. Variáveis: chuva mensal por município (CHIRPS), chuva medida em Belém e Castanhal (INMET), número de meses na faixa "extremo" em cada período | CHIRPS + INMET | Mais meses de chuva extrema em 2017–2024 do que em 2008–2016, nas duas fontes | Número de meses de chuva extrema igual ou menor em 2017–2024 do que em 2008–2016 |
+Formuladas antes da exploração dos dados de saúde e de desastres, transcritas sem alteração do [guia de referência](https://docs.google.com/document/d/1p4yyvHJ40BFNUMaAcRBqtXAfHNvRq3aH3amrBmDGPcY/edit?tab=t.0). Se forem revisadas, esta versão fica registrada aqui e a revisão entra em uma seção própria, com o motivo.
+
+| Hipótese | Variáveis envolvidas | Dataset(s) | O que a sustentaria | O que a refutaria | Resultado |
+|---|---|---|---|---|---|
+| **H1** | Quanto maior o nível de alagamento, maior o número de leptospirose no mesmo mês e no próximo | CHIRPS + Atlas + SINAN | taxa maior nos meses com registro | taxas iguais, o que indicaria que a chuva sozinha explica tudo, ou que o Atlas não capta bem os alagamentos | |
+| **H2** | quando um desastre tem mais desalojados/desabrigados ou se repete em meses próximos, os casos de doenças demoram mais para cair do que em episódios isolados ou leves | CHIRPS + Atlas + SINAN + SIH | taxas maiores e persistentes por mais defasagens em eventos com mais afetados ou recorrência mensal do que em eventos pontuais/leves | duração e intensidade parecidas entre eventos pontuais/leves e recorrentes/graves, ou poucos eventos no Atlas impedindo ver diferença clara | |
+| **H3** | na RMB, os meses de chuva extrema foram mais frequentes entre 2017 e 2024 do que entre 2008 e 2016 (chuva mensal por município no CHIRPS, chuva medida em Belém e Castanhal no INMET, número de meses na faixa "extremo" em cada período) | CHIRPS + INMET | mais meses de chuva extrema em 2017–2024 do que em 2008–2016, nas duas fontes | número de meses de chuva extrema igual ou menor em 2017–2024 do que em 2008–2016 | |
 
 ---
 
@@ -143,7 +145,7 @@ Todos os comandos rodam na raiz do repositório, com o ambiente criado acima. Ro
 - [x] Definição do tema e do recorte
 - [x] Escolha e documentação dos datasets
 - [ ] Pergunta de pesquisa
-- [ ] Hipóteses de pesquisa
+- [x] Hipóteses de pesquisa (versão inicial; revisão em discussão)
 - [ ] Camada bronze (coleta reexecutável)
 - [ ] Camada silver (limpeza e padronização)
 - [ ] Validação CHIRPS × INMET

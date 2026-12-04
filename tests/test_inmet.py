@@ -17,12 +17,12 @@ def test_extrai_estacao_por_pedidos_parciais(tmp_path, monkeypatch):
         inicio, fim = map(int, headers["Range"][6:].split("-"))
         r = requests.Response()
         r.status_code, r._content = 206, dados[inicio : fim + 1]
-        r.headers["content-range"] = f"bytes {inicio}-{fim}/{len(dados)}"
+        r.headers["Content-Range"] = f"bytes {inicio}-{fim}/{len(dados)}"
         return r
 
     monkeypatch.setattr(requests.Session, "get", get)
-    with inmet.abrir_zip("http://x") as z:
-        membros = inmet.csvs_das_estacoes(z)
-        assert list(membros) == ["A201"]
-        inmet.extrair(z, membros["A201"], tmp_path / "a.csv")
+    with zipfile.ZipFile(inmet.ArquivoRemoto("http://x", requests.Session())) as z:
+        membros = [n for n in z.namelist() if inmet.estacao_do_arquivo(n)]
+        assert [inmet.estacao_do_arquivo(n) for n in membros] == ["A201"]
+        inmet.extrair(z, membros[0], tmp_path / "a.csv")
     assert (tmp_path / "a.csv").read_bytes() == b"a;b\r\n" * 1000
