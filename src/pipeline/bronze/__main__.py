@@ -1,7 +1,7 @@
 """Roda a bronze inteira ou só as fontes indicadas.
 
 Uso (na raiz do repositório):
-    python -m src.pipeline.bronze [chirps malha inmet sinan sih atlas] [--force]
+    python -m src.pipeline.bronze [chirps malha inmet sinan sih atlas populacao] [--force]
 """
 
 import argparse
@@ -10,7 +10,7 @@ import sys
 
 from .. import manifest
 
-FONTES = ("chirps", "malha", "inmet", "sinan", "sih", "atlas")
+FONTES = ("chirps", "malha", "inmet", "sinan", "sih", "atlas", "populacao")
 
 
 def executar(fontes, force=False) -> int:

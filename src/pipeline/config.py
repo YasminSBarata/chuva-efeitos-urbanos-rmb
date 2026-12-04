@@ -79,3 +79,16 @@ ATLAS_URL = (
     "https://atlasdigital.mdr.gov.br/arquivos/2026/"
     "BD_Atlas_1991_2025_v1.1_2026.08.06_Consolidado.csv"
 )
+
+# --- População municipal (IBGE/SIDRA) -----------------------------------------
+# A API devolve JSON; a primeira linha da resposta é o cabeçalho com os rótulos.
+# Os anos de cada consulta são fixos (e não "p/all"), para que a resposta não
+# mude quando o IBGE publicar anos novos.
+SIDRA_URL = "https://apisidra.ibge.gov.br/values/t/{tabela}/n6/{municipios}/v/{variavel}/p/{anos}"
+# Anos sem estimativa na tabela 6579: 2007 (Contagem), 2010 e 2022 (Censos), 2023 (não publicada).
+POPULACAO_CONSULTAS = {
+    "estimativas": {"tabela": 6579, "variavel": 9324,
+                    "anos": [a for a in range(ANO_INICIO, ANO_FIM + 1) if a not in (2010, 2022, 2023)]},
+    "censo2010": {"tabela": 202, "variavel": 93, "anos": [2010]},
+    "censo2022": {"tabela": 4709, "variavel": 93, "anos": [2022]},
+}
