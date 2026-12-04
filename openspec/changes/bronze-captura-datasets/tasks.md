@@ -11,7 +11,7 @@
 
 > ⚠️ `src/pipeline/manifest.py` **já existe** (veio do develop com o CHIRPS). Não criar `bronze/manifesto.py`: estender o módulo existente e seguir o padrão de `src/pipeline/bronze/chirps.py`.
 
-- [ ] 2.1 Estender `src/pipeline/manifest.py` (D7 do design): `baixar_ftp()` com o mesmo esquema `.part` e erro em hash divergente sem sobrescrever (salvo `--force`), sem quebrar `bronze/chirps.py`. Verificação: task 2.2 e `python -m src.pipeline.bronze.chirps` continua pulando todos os 204 arquivos.
+- [x] 2.1 *(`baixar_ftp()` e `listar_ftp()` em `manifest.py`, usados por SINAN e SIH; CHIRPS continua pulando os 204)* Estender `src/pipeline/manifest.py` (D7 do design): `baixar_ftp()` com o mesmo esquema `.part` e erro em hash divergente sem sobrescrever (salvo `--force`), sem quebrar `bronze/chirps.py`. Verificação: task 2.2 e `python -m src.pipeline.bronze.chirps` continua pulando todos os 204 arquivos.
 - [x] 2.2 Criar `tests/test_manifest.py` (sem rede) cobrindo: hash, `.part` não vira arquivo final em caso de erro, substituição de linha sem duplicar, pular arquivo já coletado, erro em hash divergente. Verificação: `python -m pytest tests/` passa.
 - [x] 2.3 Criar `src/pipeline/bronze/__main__.py`: argumentos opcionais com as fontes (`chirps malha inmet sinan sih atlas`) e `--force`; chama a coleta de cada fonte, imprime relatório final (baixados, pulados, avisos, erros) e sai com código ≠ 0 se houver erro. Verificação: `python -m src.pipeline.bronze --help` mostra as opções.
 
@@ -25,8 +25,8 @@
 ## 4. SIH AIH Reduzida
 
 - [x] 4.1 🗳️ Escrever no registro de decisões a hipótese da margem de 6 meses (D4 do design) e marcar a decisão como "aguardando equipe". Verificação: linha presente.
-- [ ] 4.2 Criar `src/pipeline/bronze/sih.py` usando `manifest.baixar_ftp()`: meses de 2008-01 até `ANO_FIM`-12 + `SIH_MESES_MARGEM`; falta dentro do período = erro, falta na margem = aviso. Verificação: `python -m src.pipeline.bronze sih` termina com código 0 e o manifesto tem 204 linhas `dataset=sih` do período + as da margem já publicadas.
-- [ ] 4.3 Rodar de novo. Verificação: nenhum download, manifesto sem diff.
+- [x] 4.2 *(210 linhas `dataset=sih`: 204 do período + 6 da margem)* Criar `src/pipeline/bronze/sih.py` usando `manifest.baixar_ftp()`: meses de 2008-01 até `ANO_FIM`-12 + `SIH_MESES_MARGEM`; falta dentro do período = erro, falta na margem = aviso. Verificação: `python -m src.pipeline.bronze sih` termina com código 0 e o manifesto tem 204 linhas `dataset=sih` do período + as da margem já publicadas.
+- [x] 4.3 Rodar de novo. Verificação: nenhum download, manifesto sem diff.
 
 ## 5. INMET
 
@@ -39,15 +39,15 @@
 
 - [x] 6.1 Investigar como baixar a base do Atlas (D6): procurar URL direta (aba de rede, botão de exportação, dados abertos do MIDR/S2iD). Anotar o achado em `design.md` (Open Questions → decisão). Verificação: `design.md` diz se o download é automático ou manual e qual URL/arquivo.
 - [x] 6.2 (pulada: download automático) 🗳️ Se o download for manual: escrever `docs/coleta_atlas.md` (passo a passo, filtros, nome do arquivo) e registrar a decisão no registro de decisões como "aguardando equipe". Se for automático: pular esta task. Verificação: documento ou justificativa do pulo.
-- [ ] 6.3 Criar `src/pipeline/bronze/atlas.py`: download automático, ou conferência do arquivo manual com o hash do manifesto (arquivo ausente → mostra o caminho da instrução e erro; hash diferente → erro sem atualizar o manifesto). Verificação: `python -m src.pipeline.bronze atlas` termina com código 0 e o manifesto tem a linha `dataset=atlas`; com o arquivo removido, termina com código ≠ 0 e aponta a instrução.
+- [x] 6.3 *(download automático; o caso "arquivo manual removido" não se aplica)* Criar `src/pipeline/bronze/atlas.py`: download automático, ou conferência do arquivo manual com o hash do manifesto (arquivo ausente → mostra o caminho da instrução e erro; hash diferente → erro sem atualizar o manifesto). Verificação: `python -m src.pipeline.bronze atlas` termina com código 0 e o manifesto tem a linha `dataset=atlas`; com o arquivo removido, termina com código ≠ 0 e aponta a instrução.
 
 ## 7. Documentação
 
 - [x] 7.1 Adicionar ao `README.md` a seção "Como reexecutar a bronze" (criar `.venv`, instalar, comando único, passo manual do Atlas se houver, tempo e espaço em disco aproximados). Verificação: seguir só o README leva ao comando certo.
-- [ ] 7.2 Atualizar `docs/guia_do_projeto.md`: itens da fase 3 feitos para INMET, SINAN, SIH e Atlas; população continua pendente (CHIRPS e malha já feitos); data de acesso e volume dessas 4 fontes na tabela da fase 2.1. Verificação: tabela e checklist refletem o manifesto.
+- [x] 7.2 Atualizar `docs/guia_do_projeto.md`: itens da fase 3 feitos para INMET, SINAN, SIH e Atlas; população continua pendente (CHIRPS e malha já feitos); data de acesso e volume dessas 4 fontes na tabela da fase 2.1. Verificação: tabela e checklist refletem o manifesto.
 
 ## 8. Verificação final
 
 - [ ] 8.1 Teste de reexecução do zero: clonar a branch numa pasta temporária, criar o ambiente, rodar `python -m src.pipeline.bronze` (com o arquivo do Atlas colocado à mão, se for o caso). Verificação: código 0 e os sha256 do manifesto gerado são iguais aos do manifesto versionado (exceto anos SINAN preliminares que tenham mudado, que devem ser explicados).
-- [ ] 8.2 `python -m pytest tests/` passa e `openspec validate bronze-captura-datasets --strict` passa.
+- [x] 8.2 `python -m pytest tests/` passa e `openspec validate bronze-captura-datasets --strict` passa.
 - [ ] 8.3 Conferir com `docs/enunciado.md` (seções Pipeline e Datasets) e relatar: o que está de acordo, citando o trecho; o que falta (população, decisões 🗳️ ainda abertas). Verificação: relatório entregue ao usuário.

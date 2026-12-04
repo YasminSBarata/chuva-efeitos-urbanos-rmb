@@ -76,17 +76,17 @@ O guia no Google Docs já cobre boa parte. O que ainda falta:
 
 | Dataset | Fonte/órgão | Link | Data de acesso | Licença | Período | Granularidade | Volume (linhas × colunas) | Limitações |
 |---|---|---|---|---|---|---|---|---|
-| CHIRPS v3 | 🟢 | 🟢 | ⚪ na coleta | 🟢 | 🟢 | 🟢 | ⚪ na coleta | 🟢 |
-| INMET A201/A202 | 🟢 | 🟢 | ⚪ na coleta | 🟢 | 🟢 | 🟢 | ⚪ na coleta | 🟢 |
-| SINAN Leptospirose | 🟢 | 🟢 | ⚪ na coleta | 🟢 | 🟢 | 🟢 | ⚪ na coleta | 🟢 |
-| SIH AIH Reduzida | 🟢 | 🟢 | ⚪ na coleta | 🟢 | 🟢 | 🟢 | ⚪ na coleta | 🟢 |
-| Atlas de Desastres | 🟢 | 🟢 | ⚪ na coleta | 🟢 | 🟢 | 🟢 | ⚪ na coleta | 🟢 |
-| **População (IBGE)** | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
+| CHIRPS v3 | 🟢 | 🟢 | 🟢 2026-12-03 | 🟢 | 🟢 | 🟢 | 🟢 204 GeoTIFFs de 1.900 × 1.720 pixels | 🟢 |
+| INMET A201/A202 | 🟢 | 🟢 | 🟢 2026-12-03 | 🟢 | 🟢 | 🟢 | 🟢 34 CSVs, 298.080 linhas horárias × 19 colunas | 🟢 |
+| SINAN Leptospirose | 🟢 | 🟢 | 🟢 2026-12-03 | 🟢 | 🟢 | 🟢 | 🟢 17 arquivos, 296.492 notificações (Brasil) × 120 colunas | 🟢 |
+| SIH AIH Reduzida | 🟢 | 🟢 | 🟢 2026-12-03 | 🟢 | 🟢 | 🟢 | 🟢 210 arquivos, 8.717.017 AIHs (Pará) × 86 a 114 colunas | 🟢 |
+| Atlas de Desastres | 🟢 | 🟢 | 🟢 2026-12-03 | 🟢 | 🟢 | 🟢 | 🟢 76.190 registros (Brasil) × 70 colunas | 🟢 |
+| **População (IBGE)** | 🟢 IBGE/SIDRA | 🟢 tabelas 6579, 202, 4709 | 🟢 2026-12-03 | ⚪ | 🟢 2008–2024 (sem 2023) | 🟢 município × ano | 🟢 112 valores (98 + 7 + 7) | 🟢 registro nº 11 |
 
 *(Conferir a tabela com o Google Doc. Ela foi preenchida a partir do README e do CLAUDE.md.)*
 
-- [ ] **Incluir a população municipal (IBGE/SIDRA)** como fonte. Ela é necessária para as taxas por 100 mil habitantes e ainda não está na lista de datasets. 🗳️ Decidir quais anos usar e como tratar os anos sem estimativa (por exemplo, 2010 e 2022, que são anos de Censo).
-- [ ] A data de acesso e o volume saem da coleta (fase 3) e devem ser copiados do `manifest.csv`.
+- [x] **Incluir a população municipal (IBGE/SIDRA)** como fonte (coletada na bronze, registro nº 11; decisão de 2026-12-03: estimativas como publicadas, Censos em 2010 e 2022, 2023 interpolado). Falta descrevê-la no Google Doc (licença, limitações). Ela é necessária para as taxas por 100 mil habitantes e ainda não está na lista de datasets. 🗳️ Decidir quais anos usar e como tratar os anos sem estimativa (por exemplo, 2010 e 2022, que são anos de Censo).
+- [x] A data de acesso e o volume saem da coleta (fase 3) e devem ser copiados do `manifest.csv` (feito nesta tabela; falta copiar para o Google Doc).
 
 ### 2.2 As três perguntas do enunciado
 Responder por escrito no documento de pesquisa:
@@ -101,22 +101,22 @@ Responder por escrito no documento de pesquisa:
 
 ---
 
-## Fase 3: bronze ⚪
+## Fase 3: bronze 🟢
 
 > **Enunciado:** "Arquivos brutos sem alteração, com fonte, data de coleta e formato registrados." Decisões da equipe: "Como coletar de forma reexecutável; como organizar e versionar os arquivos."
 
-- [ ] Conferir os 7 códigos IBGE na API de localidades do IBGE (há um `TODO` em `src/pipeline/config.py`).
-- [ ] Um script de coleta por fonte em `src/pipeline/bronze/`:
-  - [ ] CHIRPS: GeoTIFFs mensais de 2008 a 2024.
-  - [ ] INMET: ZIPs anuais, extraindo A201 e A202.
-  - [ ] SINAN: `LEPTBR{ano}.dbc` via PySUS.
-  - [ ] SIH: `RDPA{aamm}.dbc` via PySUS.
-  - [ ] Atlas: exportação XLS/CSV. 🗳️ Se o site não permitir download automático, decidir como deixar isso reexecutável (por exemplo, instrução manual documentada e conferência do hash do arquivo).
-  - [ ] População: IBGE/SIDRA via API.
-  - [ ] Malha municipal: polígonos via geobr, necessários para o CHIRPS.
-- [ ] Cada download gera uma linha no `data/bronze/manifest.csv` (dataset, arquivo, url, data_coleta, formato, sha256, linhas, colunas).
-- [ ] O arquivo baixado nunca é alterado.
-- [ ] Um único comando que roda toda a bronze.
+- [x] Conferir os 7 códigos IBGE na API de localidades do IBGE (há um `TODO` em `src/pipeline/config.py`).
+- [x] Um script de coleta por fonte em `src/pipeline/bronze/`:
+  - [x] CHIRPS: GeoTIFFs mensais de 2008 a 2024.
+  - [x] INMET: só os CSVs de A201 e A202, lidos do ZIP anual por HTTP Range (registro nº 9 e 12).
+  - [x] SINAN: `LEPTBR{ano}.dbc` direto do FTP do DATASUS (registro nº 7).
+  - [x] SIH: `RDPA{aamm}.dbc` direto do FTP do DATASUS, com margem de 6 meses (registro nº 8, 🗳️ aguardando equipe).
+  - [x] Atlas: CSV completo por URL direta, sem passo manual (registro nº 10). 🗳️ Se o site não permitir download automático, decidir como deixar isso reexecutável (por exemplo, instrução manual documentada e conferência do hash do arquivo).
+  - [x] População: IBGE/SIDRA via API (registro nº 11).
+  - [x] Malha municipal: polígonos via geobr, necessários para o CHIRPS.
+- [x] Cada download gera uma linha no `data/bronze/manifest.csv` (dataset, arquivo, url, data_coleta, formato, sha256, linhas, colunas).
+- [x] O arquivo baixado nunca é alterado.
+- [x] Um único comando que roda toda a bronze (`python -m src.pipeline.bronze`; instruções no README).
 
 ---
 
