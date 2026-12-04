@@ -15,7 +15,6 @@
   --fio: #ddd6ca;
   --neutro: #cfd3d4;
   --neutro-escuro: #7d8589;
-  --haltere: #c9c2b6;
   --sombra: 0 1px 2px rgba(31, 42, 48, .05), 0 4px 16px rgba(31, 42, 48, .05);
 
   --f0: #6aabf1;  /* abaixo do normal */
@@ -48,7 +47,6 @@
   --fio: #2a3238;
   --neutro: #39424a;
   --neutro-escuro: #8a949a;
-  --haltere: #4a545b;
   --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
 
   --f0: #1b64be;
@@ -196,7 +194,7 @@ kbd {
 #linha { position: relative; }
 #linha svg { display: block; width: 100%; overflow: visible; }
 
-.lane, .b, .banda-h1, .banda-h2, .recente, .periodo-rot {
+.lane, .b, .banda-h1, .banda-h2, .banda-h3, .periodo-rot {
   transition: opacity .45s ease, fill .45s ease;
 }
 .b { transition: opacity .45s ease, fill .45s ease, y .5s ease, height .5s ease; }
@@ -221,23 +219,21 @@ kbd {
 .rot-desastre { font: 11px var(--sans); fill: var(--tinta); }
 
 .banda-h1, .banda-h2 { fill: var(--desastre); opacity: 0; }
-.recente { fill: var(--realce); opacity: 0; }
+.banda-h3 { fill: var(--realce); opacity: 0; }
+.banda-ano { fill: var(--realce); }
 .periodo-rot { font: 600 11.5px var(--sans); fill: var(--tinta-2); opacity: 0; }
-.divisa { stroke: var(--tinta-2); stroke-width: 1; opacity: 0; transition: opacity .45s; }
 
 .cruz { stroke: var(--tinta); stroke-width: 1; pointer-events: none; }
 .fixo { stroke: var(--tinta); stroke-width: 2; pointer-events: none; }
 .captura { fill: transparent; cursor: crosshair; }
 
 /* ênfase por capítulo: a mesma linha do tempo, outro foco */
-[data-cap="h3"] .b-chuva:not(.f3),
-[data-cap="h3"] .b-estacao:not(.f3) { fill: var(--neutro); }
+[data-cap="h3"] #linha .b-chuva:not(.jm) { opacity: .3; }
+[data-cap="h3"] .lane-estacao,
 [data-cap="h3"] .lane-desastre,
-[data-cap="h3"] .lane-lepto,
 [data-cap="h3"] .lane-gastro { opacity: .15; }
-[data-cap="h3"] .recente,
-[data-cap="h3"] .periodo-rot,
-[data-cap="h3"] .divisa { opacity: 1; }
+[data-cap="h3"] .banda-h3,
+[data-cap="h3"] .periodo-rot { opacity: 1; }
 
 [data-cap="h1"] .lane-chuva { opacity: .5; }
 [data-cap="h1"] .lane-estacao,
@@ -322,6 +318,65 @@ kbd {
 }
 .alternar button[aria-pressed="true"] { background: var(--tinta); color: var(--cartao); }
 
+/* ---------- capítulo "Os dados": tela própria, sem a linha do tempo ---------- */
+.cap-dados { display: none; }
+.app[data-cap="dados"] { grid-template-rows: auto minmax(0, 1fr) auto; }
+[data-cap="dados"] .municipios,
+[data-cap="dados"] .linha,
+[data-cap="dados"] .lente { display: none; }
+[data-cap="dados"] .cap-dados {
+  display: grid;
+  grid-row: 2;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  gap: var(--vao);
+  min-height: 0;
+}
+.dados-topo { padding: 20px 28px; }
+.dados-topo h1 { font: 600 26px/1.25 var(--serifa); letter-spacing: -.01em; margin: 0 0 6px; max-width: 1100px; text-wrap: balance; }
+.dados-topo p { margin: 0; color: var(--tinta-2); font-size: 14.5px; max-width: 980px; }
+.kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+  margin: 0 0 8px;
+}
+
+.fluxo { display: grid; grid-template-columns: 1.5fr 28px 1fr 28px 1fr 28px 1fr; align-items: stretch; }
+.fluxo .seta { align-self: center; justify-self: center; color: var(--tinta-2); }
+.fluxo .seta svg { width: 20px; height: 20px; display: block; }
+.etapa { padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; }
+.etapa h2 { font-size: 15px; margin: 0; }
+.etapa .papel { font-size: 13px; color: var(--tinta-2); margin: 0; }
+.etapa .grande { font-size: 30px; font-weight: 650; line-height: 1.05; margin-top: 4px; }
+.etapa .grande small { font-size: 14px; font-weight: 500; color: var(--tinta-2); margin-left: 4px; }
+.etapa .det { font-size: 12.5px; color: var(--tinta-2); margin: 0; }
+.etapa.destaque { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta), var(--sombra); }
+.fontes-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin-top: 4px; }
+.fonte-grupo h3 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin: 0 0 3px; display: flex; align-items: center; gap: 6px; }
+.fonte-grupo p { margin: 0; font-size: 12.5px; line-height: 1.4; }
+.fonte-grupo b { font-weight: 600; }
+.marca-cor { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.marca-cor + .marca-cor { margin-left: -3px; }
+
+.dados-base { display: grid; grid-template-columns: 1fr; gap: var(--vao); min-height: 0; }
+.funis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 40px; }
+.dados-base > .cartao { padding: 18px 24px; overflow: auto; min-height: 0; }
+.dados-base h2 { font-size: 15px; margin: 0 0 4px; }
+.dados-base .papel { font-size: 13px; color: var(--tinta-2); margin: 0 0 12px; }
+
+.funil .rot { display: flex; flex-direction: column; gap: 1px; font-size: 12.5px; margin-bottom: 4px; }
+.funil .rot b { font-size: 26px; font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.funil .rot b small { font-size: 15px; font-weight: 500; color: var(--tinta-2); margin-left: 6px; }
+.funil .rot span { color: var(--tinta-2); }
+.funil .barra { height: 14px; border-radius: 4px; background: var(--neutro); }
+.funil .barra + .rot { margin-top: 10px; }
+.funil .barra.fica { min-width: 5px; margin-top: 4px; }
+.funil .fonte { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 4px; }
+
+
 /* abertura: a pergunta é o título e a legenda vem embaixo, num cartão só */
 .app[data-cap="abertura"] { grid-template-rows: auto auto auto auto minmax(0, 1fr); }
 [data-cap="abertura"] .topo { grid-row: 1; }
@@ -359,14 +414,8 @@ kbd {
 /* gráficos da lente */
 .rot-linha { font: 13px var(--sans); fill: var(--tinta); }
 .rot-linha.forte { font-weight: 700; }
-.rot-grupo { font: 700 11px var(--sans); fill: var(--tinta-2); letter-spacing: .06em; text-transform: uppercase; }
 .rot-peq { font: 11px var(--sans); fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
-.rot-valor { font: 600 12px var(--sans); fill: var(--tinta); font-variant-numeric: tabular-nums; }
 .grade { stroke: var(--fio); stroke-width: 1; }
-.haltere { stroke: var(--haltere); stroke-width: 2; }
-.p-antes { fill: var(--cartao); stroke: var(--tinta-2); stroke-width: 2; }
-.p-depois { fill: var(--f3); stroke: var(--cartao); stroke-width: 2; }
-.linha-sel { fill: var(--realce); }
 .alvo { fill: transparent; cursor: pointer; }
 
 .d-sem { fill: var(--neutro-escuro); opacity: .35; }
@@ -441,7 +490,29 @@ kbd {
   .atalhos { display: none; }
 }
 
+@media (max-height: 820px) {
+  .dados-topo { padding: 14px 24px; }
+  .dados-topo h1 { font-size: 21px; }
+  .dados-topo p { font-size: 13px; }
+  .etapa { padding: 12px 16px; gap: 4px; }
+  .etapa .grande { font-size: 24px; }
+  .fontes-lista { gap: 6px 14px; }
+  .fonte-grupo p { font-size: 12px; }
+  .dados-base > .cartao { padding: 12px 18px; }
+  .dados-base .papel { margin-bottom: 8px; }
+  .funil .fonte { margin-bottom: 1px; }
+  .funil .rot { margin-bottom: 2px; }
+  .funil .barra { height: 10px; }
+  .funil .rot b { font-size: 21px; }
+  .funil .barra + .rot { margin-top: 3px; }
+  .dados-base .papel { font-size: 12.5px; }
+    }
+
 @media (max-width: 1100px) {
+  .fluxo { grid-template-columns: 1fr; }
+  .fluxo .seta { transform: rotate(90deg); }
+  .dados-base { grid-template-columns: 1fr; }
+  .funis { grid-template-columns: 1fr; }
   .atalhos { display: none; }
   .capitulos .nome { display: none; }
   .lente { grid-template-columns: 1fr; }
@@ -482,3 +553,16 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* "Os dados" em telas altas (projetor 1080p): ocupa o espaço com marcas maiores */
+@media (min-height: 1000px) {
+  .funil .barra { height: 18px; border-radius: 5px; }
+  .funil .rot b { font-size: 34px; }
+  .funil .rot { font-size: 14px; margin-bottom: 6px; }
+  .funil .barra + .rot { margin-top: 8px; }
+        .etapa .grande { font-size: 38px; }
+  .fonte-grupo p, .etapa .det { font-size: 13.5px; }
+}
+
+/* os nomes dos capítulos ocupam mais espaço: os atalhos só aparecem em telas bem largas */
+@media (max-width: 1760px) { .atalhos { display: none; } }
