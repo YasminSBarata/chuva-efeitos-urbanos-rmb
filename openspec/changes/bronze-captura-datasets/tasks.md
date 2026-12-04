@@ -48,6 +48,6 @@
 
 ## 8. Verificação final
 
-- [ ] 8.1 Teste de reexecução do zero: clonar a branch numa pasta temporária, criar o ambiente, rodar `python -m src.pipeline.bronze` (com o arquivo do Atlas colocado à mão, se for o caso). Verificação: código 0 e os sha256 do manifesto gerado são iguais aos do manifesto versionado (exceto anos SINAN preliminares que tenham mudado, que devem ser explicados).
+- [x] 8.1 *(2026-12-03: clone limpo + venv novo + bronze inteira em 18 min 39 s; 470 arquivos, manifesto idêntico ao versionado em sha256, linhas, colunas, url e formato)* Teste de reexecução do zero: clonar a branch numa pasta temporária, criar o ambiente, rodar `python -m src.pipeline.bronze` (com o arquivo do Atlas colocado à mão, se for o caso). Verificação: código 0 e os sha256 do manifesto gerado são iguais aos do manifesto versionado (exceto anos SINAN preliminares que tenham mudado, que devem ser explicados).
 - [x] 8.2 `python -m pytest tests/` passa e `openspec validate bronze-captura-datasets --strict` passa.
-- [ ] 8.3 Conferir com `docs/enunciado.md` (seções Pipeline e Datasets) e relatar: o que está de acordo, citando o trecho; o que falta (população, decisões 🗳️ ainda abertas). Verificação: relatório entregue ao usuário.
+- [x] 8.3 Conferir com `docs/enunciado.md` (seções Pipeline e Datasets) e relatar: o que está de acordo, citando o trecho; o que falta (população, decisões 🗳️ ainda abertas). Verificação: relatório entregue ao usuário.

@@ -55,6 +55,9 @@ Leitura com `skiprows=8`, `sep=";"`, `decimal=","`, latin-1; normalização dos 
 ### D7. População: série 2008–2024 com origem
 Estimativas (tabela 6579) para 2008, 2009, 2011–2021 e 2024; Censo 2010 (202) e Censo 2022 (4709); 2023 = (2022 + 2024) / 2, arredondado. Coluna `origem_populacao` ∈ {`estimativa`, `censo`, `interpolacao`}. A quebra entre 2021 e 2022 (estimativas acima do Censo) fica registrada como limitação para as taxas da gold.
 
+### D8b. Valores atípicos: marcar, não remover
+Regra de Tukey extrema (fora de Q1 − 3·IQR … Q3 + 3·IQR), em `silver/qualidade.py`. Chuva comparada com o mesmo mês do calendário no mesmo município/estação; contagens de saúde, com os 12 meses do mesmo ano no mesmo município; grupos com IQR = 0 não marcam. Colunas booleanas `*_atipic*`; nada é removido, porque um extremo pode ser o próprio evento que as hipóteses estudam (registro nº 22).
+
 ### D8. Determinismo e testes
 Saídas ordenadas pela chave, tipos explícitos e `to_parquet(index=False)`; a verificação de reexecução compara o conteúdo (`DataFrame.equals`) de duas execuções. Testes `pytest` sem rede para as funções puras: conversão UTC → UTC−3 e virada de mês, mês válido do INMET, interpolação de 2023, classificação de CID do SIH.
 
