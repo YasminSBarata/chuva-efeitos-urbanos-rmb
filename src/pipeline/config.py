@@ -93,3 +93,18 @@ POPULACAO_CONSULTAS = {
     "censo2010": {"tabela": 202, "variavel": 93, "anos": [2010]},
     "censo2022": {"tabela": 4709, "variavel": 93, "anos": [2022]},
 }
+
+# --- Silver -------------------------------------------------------------------
+# INMET: um mês só é válido com pelo menos esta fração das horas medidas
+# (decisão da equipe, 2026-12-03; registro de decisões nº 15).
+INMET_FRACAO_MINIMA = 0.9
+INMET_FUSO_HORAS = -3  # Belém, UTC−3, sem horário de verão no período
+
+# Atlas: COBRADE de inundação, enxurrada e alagamento, os três tipos citados nas
+# hipóteses. "Chuvas intensas" (13214, que o Atlas também põe no grupo hidrológico)
+# fica de fora: decisão da equipe em 2026-12-04 (registro de decisões, nº 21).
+COBRADE_HIDRO = {"12100": "inundacao", "12200": "enxurrada", "12300": "alagamento"}
+
+# SIH: tipos de AIH contados (1 = principal; 5 = continuação de longa
+# permanência). Decisão da equipe em 2026-12-04 (registro de decisões, nº 20).
+SIH_IDENT_CONTAR = ("1",)

@@ -76,17 +76,17 @@ O guia no Google Docs já cobre boa parte. O que ainda falta:
 
 | Dataset | Fonte/órgão | Link | Data de acesso | Licença | Período | Granularidade | Volume (linhas × colunas) | Limitações |
 |---|---|---|---|---|---|---|---|---|
-| CHIRPS v3 | 🟢 | 🟢 | ⚪ na coleta | 🟢 | 🟢 | 🟢 | ⚪ na coleta | 🟢 |
-| INMET A201/A202 | 🟢 | 🟢 | ⚪ na coleta | 🟢 | 🟢 | 🟢 | ⚪ na coleta | 🟢 |
-| SINAN Leptospirose | 🟢 | 🟢 | ⚪ na coleta | 🟢 | 🟢 | 🟢 | ⚪ na coleta | 🟢 |
-| SIH AIH Reduzida | 🟢 | 🟢 | ⚪ na coleta | 🟢 | 🟢 | 🟢 | ⚪ na coleta | 🟢 |
-| Atlas de Desastres | 🟢 | 🟢 | ⚪ na coleta | 🟢 | 🟢 | 🟢 | ⚪ na coleta | 🟢 |
-| **População (IBGE)** | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ | ⚪ |
+| CHIRPS v3 | 🟢 | 🟢 | 🟢 2026-12-03 | 🟢 | 🟢 | 🟢 | 🟢 204 GeoTIFFs de 1.900 × 1.720 pixels | 🟢 |
+| INMET A201/A202 | 🟢 | 🟢 | 🟢 2026-12-03 | 🟢 | 🟢 | 🟢 | 🟢 34 CSVs, 298.080 linhas horárias × 19 colunas | 🟢 |
+| SINAN Leptospirose | 🟢 | 🟢 | 🟢 2026-12-03 | 🟢 | 🟢 | 🟢 | 🟢 17 arquivos, 296.492 notificações (Brasil) × 120 colunas | 🟢 |
+| SIH AIH Reduzida | 🟢 | 🟢 | 🟢 2026-12-03 | 🟢 | 🟢 | 🟢 | 🟢 210 arquivos, 8.717.017 AIHs (Pará) × 86 a 114 colunas | 🟢 |
+| Atlas de Desastres | 🟢 | 🟢 | 🟢 2026-12-03 | 🟢 | 🟢 | 🟢 | 🟢 76.190 registros (Brasil) × 70 colunas | 🟢 |
+| **População (IBGE)** | 🟢 IBGE/SIDRA | 🟢 tabelas 6579, 202, 4709 | 🟢 2026-12-03 | ⚪ | 🟢 2008–2024 (sem 2023) | 🟢 município × ano | 🟢 112 valores (98 + 7 + 7) | 🟢 registro nº 11 |
 
 *(Conferir a tabela com o Google Doc. Ela foi preenchida a partir do README e do CLAUDE.md.)*
 
-- [ ] **Incluir a população municipal (IBGE/SIDRA)** como fonte. Ela é necessária para as taxas por 100 mil habitantes e ainda não está na lista de datasets. 🗳️ Decidir quais anos usar e como tratar os anos sem estimativa (por exemplo, 2010 e 2022, que são anos de Censo).
-- [ ] A data de acesso e o volume saem da coleta (fase 3) e devem ser copiados do `manifest.csv`.
+- [x] **Incluir a população municipal (IBGE/SIDRA)** como fonte (coletada na bronze, registro nº 11; decisão de 2026-12-03: estimativas como publicadas, Censos em 2010 e 2022, 2023 interpolado). Falta descrevê-la no Google Doc (licença, limitações). Ela é necessária para as taxas por 100 mil habitantes e ainda não está na lista de datasets. 🗳️ Decidir quais anos usar e como tratar os anos sem estimativa (por exemplo, 2010 e 2022, que são anos de Censo).
+- [x] A data de acesso e o volume saem da coleta (fase 3) e devem ser copiados do `manifest.csv` (feito nesta tabela; falta copiar para o Google Doc).
 
 ### 2.2 As três perguntas do enunciado
 Responder por escrito no documento de pesquisa:
@@ -101,43 +101,44 @@ Responder por escrito no documento de pesquisa:
 
 ---
 
-## Fase 3: bronze ⚪
+## Fase 3: bronze 🟢
 
 > **Enunciado:** "Arquivos brutos sem alteração, com fonte, data de coleta e formato registrados." Decisões da equipe: "Como coletar de forma reexecutável; como organizar e versionar os arquivos."
 
-- [ ] Conferir os 7 códigos IBGE na API de localidades do IBGE (há um `TODO` em `src/pipeline/config.py`).
-- [ ] Um script de coleta por fonte em `src/pipeline/bronze/`:
-  - [ ] CHIRPS: GeoTIFFs mensais de 2008 a 2024.
-  - [ ] INMET: ZIPs anuais, extraindo A201 e A202.
-  - [ ] SINAN: `LEPTBR{ano}.dbc` via PySUS.
-  - [ ] SIH: `RDPA{aamm}.dbc` via PySUS.
-  - [ ] Atlas: exportação XLS/CSV. 🗳️ Se o site não permitir download automático, decidir como deixar isso reexecutável (por exemplo, instrução manual documentada e conferência do hash do arquivo).
-  - [ ] População: IBGE/SIDRA via API.
-  - [ ] Malha municipal: polígonos via geobr, necessários para o CHIRPS.
-- [ ] Cada download gera uma linha no `data/bronze/manifest.csv` (dataset, arquivo, url, data_coleta, formato, sha256, linhas, colunas).
-- [ ] O arquivo baixado nunca é alterado.
-- [ ] Um único comando que roda toda a bronze.
+- [x] Conferir os 7 códigos IBGE na API de localidades do IBGE (há um `TODO` em `src/pipeline/config.py`).
+- [x] Um script de coleta por fonte em `src/pipeline/bronze/`:
+  - [x] CHIRPS: GeoTIFFs mensais de 2008 a 2024.
+  - [x] INMET: só os CSVs de A201 e A202, lidos do ZIP anual por HTTP Range (registro nº 9 e 12).
+  - [x] SINAN: `LEPTBR{ano}.dbc` direto do FTP do DATASUS (registro nº 7).
+  - [x] SIH: `RDPA{aamm}.dbc` direto do FTP do DATASUS, com margem de 6 meses (registro nº 8, aprovada pela equipe em 2026-12-04).
+  - [x] Atlas: CSV completo por URL direta, sem passo manual (registro nº 10). 🗳️ Se o site não permitir download automático, decidir como deixar isso reexecutável (por exemplo, instrução manual documentada e conferência do hash do arquivo).
+  - [x] População: IBGE/SIDRA via API (registro nº 11).
+  - [x] Malha municipal: polígonos via geobr, necessários para o CHIRPS.
+- [x] Cada download gera uma linha no `data/bronze/manifest.csv` (dataset, arquivo, url, data_coleta, formato, sha256, linhas, colunas).
+- [x] O arquivo baixado nunca é alterado.
+- [x] Um único comando que roda toda a bronze (`python -m src.pipeline.bronze`; instruções no README).
 
 ---
 
-## Fase 4: silver ⚪
+## Fase 4: silver 🟢
 
 > **Enunciado:** "Dados limpos, tipados e padronizados, com chaves harmonizadas entre os dois datasets e validações de qualidade." Decisões da equipe: "O que conta como duplicata, erro ou valor atípico; o que fazer com valores ausentes; quais colunas manter."
 
 Cada item abaixo que envolver uma decisão vira **uma linha no registro de decisões, com a hipótese escrita antes de executar**.
 
-- [ ] **CHIRPS:** estatística zonal por município (média ponderada pela fração de cada pixel dentro do município) e chuva mensal em mm.
-- [ ] **INMET:** converter horário de UTC para UTC−3, tratar ausentes (-9999 ou vazio), somar a chuva mensal. 🗳️ Decidir quantas horas faltando invalidam um mês.
-- [ ] **SINAN:** filtrar casos confirmados (`CLASSI_FIN`), município de residência (`ID_MN_RESI`) e mês dos primeiros sintomas (`DT_SIN_PRI`).
-- [ ] **SIH:** filtrar CID A00–A09 e A27, município de residência (`MUNIC_RES`), agregar pela data de internação (`DT_INTER`) e não pelo mês do arquivo. 🗳️ Decidir como tratar AIHs duplicadas ou de longa permanência.
-- [ ] **Atlas:** filtrar os COBRADE de alagamento, inundação e enxurrada. 🗳️ Decidir como lidar com a diferença nos registros anteriores a 2013.
-- [ ] **Todos:** código IBGE de 7 dígitos (o DATASUS usa 6), coluna `ano_mes`, nomes em snake_case e em português, arquivos em Parquet.
-- [ ] **Validações de qualidade**, por exemplo:
+- [x] **CHIRPS:** estatística zonal por município (média ponderada pela fração de cada pixel dentro do município) e chuva mensal em mm.
+- [x] **INMET:** converter horário de UTC para UTC−3, tratar ausentes (-9999 ou vazio), somar a chuva mensal. Mês válido com ≥ 90% das horas (registro nº 15 e 18).
+- [x] **SINAN:** filtrar casos confirmados (`CLASSI_FIN`), município de residência (`ID_MN_RESI`) e mês dos primeiros sintomas (`DT_SIN_PRI`) (registro nº 19).
+- [x] **SIH:** filtrar CID A00–A09 e A27, município de residência (`MUNIC_RES`), agregar pela data de internação (`DT_INTER`) e não pelo mês do arquivo. Só AIH principal, sem `N_AIH` repetido (registro nº 20, decidido em 2026-12-04).
+- [x] **Atlas:** filtrar os COBRADE de alagamento, inundação e enxurrada (registro nº 21, decidido em 2026-12-04). Pré-2013: a marca `pre_2013` existe, mas nenhum dos 16 eventos da RMB é anterior a 2013.
+- [x] **Todos:** código IBGE de 7 dígitos (o DATASUS usa 6), coluna `ano_mes`, nomes em snake_case e em português, arquivos em Parquet.
+- [x] **Valores atípicos:** marcados, sem remover (registro nº 22).
+- [x] **Validações de qualidade** (cada silver para com erro se falhar), por exemplo:
   - só os 8 municípios e só o período de 2008 a 2024;
   - nenhuma chuva negativa;
   - nenhuma data fora do período;
   - nenhuma chave `cod_ibge` + `ano_mes` duplicada depois da agregação;
-  - conferência das contagens contra o TabNet do DATASUS.
+  - [ ] conferência das contagens contra o TabNet do DATASUS (ainda não feita).
 
 ---
 

@@ -21,7 +21,23 @@ O documento traz a descrição completa de cada dataset: fonte, link, licença, 
 
 ## Pergunta de pesquisa
 
-*(a definir)*
+> **Na Região Metropolitana de Belém, entre 2008 e 2024, como a ocorrência de chuvas extremas e de desastres hidrológicos (alagamentos, inundações e enxurradas) se relaciona com a leptospirose e as internações por doenças diarreicas?**
+
+Definida em 2026-12-03, depois da versão inicial das hipóteses e antes da exploração dos dados de saúde e de desastres.
+
+- **Recorte espacial:** os 8 municípios da RMB (ver [Recorte](#recorte)).
+- **Recorte temporal:** 2008–2024, o período em que todas as fontes têm dados.
+- **Tema:** Clima e águas. A pergunta trata de chuvas e cheias e dos efeitos delas sobre as cidades, duas partes do que o enunciado diz caber no tema.
+
+**Como cada hipótese responde à pergunta:**
+
+| Parte da pergunta | Hipótese |
+|---|---|
+| Ocorrência de chuvas extremas | **H3**: os meses de chuva extrema ficaram mais frequentes em 2017–2024? |
+| Desastres hidrológicos × leptospirose | **H1**: meses com alagamento registrado têm mais leptospirose no mesmo mês e no seguinte? |
+| Desastres hidrológicos × leptospirose e diarreia | **H2**: desastres graves ou recorrentes mantêm as doenças elevadas por mais tempo? |
+
+*Justificativa do tema (por que a pergunta importa para a RMB): a escrever, junto com a base bibliográfica.*
 
 ## Hipóteses
 
@@ -34,6 +50,31 @@ Formuladas antes da exploração dos dados de saúde e de desastres, transcritas
 | **H1** | Quanto maior o nível de alagamento, maior o número de leptospirose no mesmo mês e no próximo | CHIRPS + Atlas + SINAN | taxa maior nos meses com registro | taxas iguais, o que indicaria que a chuva sozinha explica tudo, ou que o Atlas não capta bem os alagamentos | |
 | **H2** | quando um desastre tem mais desalojados/desabrigados ou se repete em meses próximos, os casos de doenças demoram mais para cair do que em episódios isolados ou leves | CHIRPS + Atlas + SINAN + SIH | taxas maiores e persistentes por mais defasagens em eventos com mais afetados ou recorrência mensal do que em eventos pontuais/leves | duração e intensidade parecidas entre eventos pontuais/leves e recorrentes/graves, ou poucos eventos no Atlas impedindo ver diferença clara | |
 | **H3** | na RMB, os meses de chuva extrema foram mais frequentes entre 2017 e 2024 do que entre 2008 e 2016 (chuva mensal por município no CHIRPS, chuva medida em Belém e Castanhal no INMET, número de meses na faixa "extremo" em cada período) | CHIRPS + INMET | mais meses de chuva extrema em 2017–2024 do que em 2008–2016, nas duas fontes | número de meses de chuva extrema igual ou menor em 2017–2024 do que em 2008–2016 | |
+
+### Versão revisada (2026-12-03) — *proposta, em discussão na equipe*
+
+O texto de cada hipótese continua o da versão inicial. A revisão mexe só nas outras colunas, para que cada hipótese nomeie variáveis medíveis, tenha um critério de refutação claro e use o que os datasets de fato registram. Ela foi feita antes de explorar os dados de saúde e de desastres: nenhuma mudança vem de um resultado.
+
+| Hipótese | Variáveis envolvidas | Dataset(s) | O que a sustentaria | O que a refutaria | Resultado |
+|---|---|---|---|---|---|
+| **H1.** Quanto maior o nível de alagamento, maior o número de leptospirose no mesmo mês e no próximo | `tem_desastre_hidro` (registro de alagamento, inundação ou enxurrada no Atlas, sim/não, por município × mês); `chuva_faixa`; `lepto_taxa_100mil` no mês t e no mês t+1 | Atlas + CHIRPS + SINAN + população | Dentro das faixas "acima do normal" e "extremo", taxa de leptospirose em t ou t+1 maior nos meses com registro do que nos meses sem registro | Dentro da mesma faixa de chuva, taxa igual ou menor nos meses com registro: o alagamento registrado não acrescentaria nada à chuva |  |
+| **H2.** quando um desastre tem mais desalojados/desabrigados ou se repete em meses próximos, os casos de doenças demoram mais para cair do que em episódios isolados ou leves | `desastre_grave` (desalojados + desabrigados acima da mediana dos eventos da RMB no período); `desastre_recorrente` (outro registro no mesmo município em um dos 2 meses anteriores); `meses_elevados` (quantos dos meses t a t+3 têm taxa acima da mediana do mesmo mês do ano no município), para leptospirose (SINAN) e internação por diarreia (SIH); `chuva_faixa` de t a t+3 | Atlas + SINAN + SIH + CHIRPS + população | `meses_elevados` maior, em média, depois de eventos graves ou recorrentes do que depois de eventos leves e isolados, nas duas doenças | `meses_elevados` igual ou menor depois de eventos graves ou recorrentes |  |
+| **H3.** na RMB, os meses de chuva extrema foram mais frequentes entre 2017 e 2024 do que entre 2008 e 2016 (chuva mensal por município no CHIRPS, chuva medida em Belém e Castanhal no INMET, número de meses na faixa "extremo" em cada período) | `chuva_faixa` (CHIRPS, por município × mês); `chuva_faixa` da estação (INMET, Belém e Castanhal, só meses com dados suficientes); periodo (2008–2016 / 2017–2024); proporção de meses "extremo" em cada período | CHIRPS + INMET | Proporção de meses "extremo" maior em 2017–2024 nas duas fontes | Proporção igual ou menor em 2017–2024 em pelo menos uma das fontes |  |
+
+**O que mudou e por quê:**
+
+- **Todas, coluna "Variáveis envolvidas".** Na versão inicial, a coluna trazia o texto da hipótese. O enunciado pede que a hipótese "nomeie as variáveis envolvidas e a relação esperada entre elas". O texto passou, sem mudança, para a coluna "Hipótese", e a coluna de variáveis agora lista as variáveis que a gold vai ter.
+- **Todas, "inconclusivo" separado de "refutada".** "O Atlas não capta bem os alagamentos" e "poucos eventos no Atlas" não mostram que a hipótese é falsa. Mostram que os dados não bastam para decidir. Esses casos passam a ser tratados como inconclusivos. Regra proposta: se algum grupo comparado tiver menos de 5 eventos, a hipótese fica inconclusiva.
+- **H1.** "Nível de alagamento" não existe no Atlas, que registra se houve desastre e quantas pessoas foram afetadas. Por isso, nas variáveis e nos critérios, o alagamento é medido pelo registro no mês, como a versão inicial já fazia em "meses com registro". A comparação dentro da mesma faixa de chuva deixa explícito o papel do CHIRPS: separar o efeito do alagamento do efeito da chuva, que era o que a refutação inicial queria dizer com "a chuva sozinha explica tudo". O número de casos é medido como taxa por 100 mil habitantes, como está nas decisões do projeto.
+- **H2.** "Demoram mais para cair" ganhou uma medida, `meses_elevados`, com janela fixa de até 3 meses. "Mais desalojados/desabrigados" e "se repete em meses próximos" ganharam um critério definido antes de olhar os dados. "Casos de doenças" passou a nomear as duas medidas: leptospirose (SINAN) e internação por diarreia (SIH). O CHIRPS fica para mostrar se a chuva continuou alta nos meses seguintes. Sem isso, uma persistência das doenças poderia ser só efeito da chuva que não parou.
+- **H3.** "Mais frequentes" passou a ser medido pela proporção de meses "extremo", não pelo número, porque os períodos têm tamanhos diferentes: 9 anos (108 meses por município) em 2008–2016 e 8 anos (96) em 2017–2024. No INMET, um mês com falhas da estação pode parecer seco. Por isso só entram meses com dados suficientes (critério a definir na silver; proposta: pelo menos 90% das horas com medição). A refutação passou a valer quando uma das fontes não mostrar aumento, coerente com a sustentação, que exige as duas.
+
+**Pendências da equipe ligadas a esta revisão:**
+
+- Aprovar ou ajustar os critérios propostos: mediana para "grave", 2 meses para "recorrente", janela de 3 meses, mínimo de 5 eventos e 90% de horas no INMET.
+- Definir os limites das faixas de chuva, em especial do "extremo". Hoje só está decidido que as faixas são relativas ao mesmo mês dos outros anos.
+- Com H3, o INMET deixa de ser só validação do CHIRPS. É preciso atualizar o papel dele na seção 2 do guia dos datasets e no README.
+- ~~Definir a pergunta de pesquisa~~: definida em 2026-12-03 (ver [Pergunta de pesquisa](#pergunta-de-pesquisa)). H3 responde à parte "ocorrência de chuvas extremas" da pergunta.
 
 ---
 
@@ -83,6 +124,8 @@ Dados brutos exatamente como vieram da fonte, com URL, data de coleta e hash reg
 
 ### Silver
 
+> ⚠️ Barcarena entrou no recorte (registro nº 23). As contagens de linhas e remoções abaixo foram medidas com **7 municípios**; a silver precisa ser rodada de novo.
+
 Dados limpos, tipados e padronizados, com chaves harmonizadas entre os datasets e validações de qualidade.
 
 *(fluxograma a inserir)*
@@ -127,16 +170,72 @@ pip install -r requirements.txt
 
 ## Como reexecutar
 
-*(em andamento: por enquanto só o CHIRPS)*
+Todos os comandos rodam na raiz do repositório, com o ambiente criado acima.
 
-Todos os comandos rodam na raiz do repositório, com o ambiente criado acima. Rodar de novo é seguro: os arquivos já baixados cujo hash bate com `data/bronze/manifest.csv` são pulados.
+### Bronze
+
+**O que precisa:** Python 3.12, internet com acesso a HTTPS e a FTP (porta 21, usada pelo DATASUS) e cerca de **1,8 GB** livres em disco. Nenhuma fonte exige cadastro, login ou download manual.
+
+Um único comando baixa todas as fontes para `data/bronze/` e registra cada arquivo em `data/bronze/manifest.csv`, com URL, data de coleta, formato, sha256, linhas e colunas:
 
 ```bash
-# CHIRPS: chuva mensal por município
-.venv/bin/python -m src.pipeline.bronze.malha    # malha municipal (geobr/IPEA, 2022), ~270 MB
-.venv/bin/python -m src.pipeline.bronze.chirps   # 204 GeoTIFFs mensais (2008–2024), ~820 MB
-.venv/bin/python -m src.pipeline.silver.chirps   # → data/silver/chirps_mensal.parquet (1.632 linhas)
+.venv/bin/python -m src.pipeline.bronze
 ```
+
+No fim, ele imprime quantos arquivos baixou e pulou, os avisos e os erros. Ele termina com código diferente de 0 se alguma fonte falhar. Uma fonte com erro não impede as outras.
+
+| Fonte | Comando só dela | Arquivos | Espaço | Tempo aproximado* |
+|---|---|---|---|---|
+| Malha municipal (geobr/IPEA, 2022) | `... bronze malha` | 1 Parquet | 257 MB | < 1 min |
+| CHIRPS v3 | `... bronze chirps` | 204 GeoTIFFs mensais | 818 MB | 4 min |
+| INMET (A201 e A202) | `... bronze inmet` | 34 CSVs (2 estações × 17 anos) | 28 MB | < 1 min |
+| SINAN Leptospirose | `... bronze sinan` | 17 `.dbc` anuais | 22 MB | < 1 min |
+| SIH AIH Reduzida (Pará) | `... bronze sih` | 210 `.dbc` mensais (2008-01 a 2025-06) | 533 MB | 10 min |
+| Atlas Digital de Desastres | `... bronze atlas` | 1 CSV | 83 MB | < 1 min |
+| População (IBGE/SIDRA) | `... bronze populacao` | 3 JSONs | 40 KB | < 1 min |
+
+\* Medido em 2026-12-03, numa conexão doméstica. No total foram uns 20 minutos. O comando de cada linha é `.venv/bin/python -m src.pipeline.bronze <fonte>`, e dá para passar mais de uma fonte de uma vez.
+
+**Rodar de novo é seguro.** Um arquivo que já existe e tem o hash registrado no manifesto é pulado, sem download. Se o arquivo no disco tiver hash diferente do manifesto, a coleta para com erro e não sobrescreve nada. Para baixar de novo de propósito, use `--force`.
+
+**Como conferir que chegou à mesma bronze.** Depois de rodar do zero, `git diff data/bronze/manifest.csv` deve mudar só a coluna `data_coleta`: hashes, linhas e colunas iguais aos versionados. O único aviso esperado é a população sem dado para 2023 (registro de decisões, nº 11). Uma diferença de hash pode ter três causas:
+- o DATASUS republicou um ano do SINAN ou um mês do SIH;
+- o IBGE revisou uma estimativa de população;
+- saiu uma versão nova do Atlas, mas a URL em `config.py` fixa a versão de 2026-08-06, então isso só acontece se o arquivo dessa versão for trocado.
+
+Essas diferenças devem ser explicadas no registro de decisões.
+
+**Detalhes de cada fonte** (justificativas no [registro de decisões](docs/registro_decisoes.md)):
+- **CHIRPS:** usa o recorte `latam` do produto mensal, idêntico ao global na RMB (nº 1).
+- **INMET:** baixa do ZIP anual só os CSVs das estações A201 e A202, por HTTP Range, sem trazer o ZIP inteiro (nº 9 e 12).
+- **SINAN:** usa a pasta FINAIS do FTP e a PRELIM se o ano ainda não tiver arquivo final (nº 7).
+- **SIH:** vai até 6 meses depois de dez/2024, porque internações do fim do ano aparecem nos arquivos seguintes (nº 8, aguardando a equipe).
+- **População:** usa as estimativas (tabela 6579) e os Censos 2010 (202) e 2022 (4709). Os anos de cada consulta são fixos, para a resposta não mudar quando o IBGE publicar anos novos (nº 11).
+
+### Silver
+
+**Pré-requisito:** a bronze completa em `data/bronze/` (seção acima). A silver não acessa a internet.
+
+**Comando único** (na raiz do repositório), cerca de 45 s:
+
+```bash
+.venv/bin/python -m src.pipeline.silver
+```
+
+Também dá para rodar só algumas fontes: `python -m src.pipeline.silver sinan sih`. Cada fonte grava um Parquet em `data/silver/` e para com erro se a validação de qualidade falhar. Uma fonte com erro não impede as outras, e o comando termina com código ≠ 0. Rodar de novo sobrescreve os Parquets com o mesmo conteúdo.
+
+| Fonte | Saída | Linhas | Grão | Tempo | O que a silver faz | Registro |
+|---|---|---|---|---|---|---|
+| CHIRPS | `chirps_mensal.parquet` | 1.428 | município × mês | ~7 s | média de chuva ponderada pela fração de cada pixel no município | nº 3–5 |
+| INMET | `inmet_mensal.parquet` | 408 | estação × mês | ~2 s | hora UTC → UTC−3; -9999/vazio = ausente; `mes_valido` com ≥ 90% das horas | nº 15, 18 |
+| SINAN | `sinan_mensal.parquet` | 1.428 | município × mês | ~1 s | residentes da RMB, confirmados, sem duplicidade, mês dos primeiros sintomas | nº 19 |
+| SIH | `sih_mensal.parquet` | 1.428 | município × mês | ~33 s | residentes da RMB, CID principal A00–A09 e A27, AIH principal única, mês da internação | nº 8, 20 |
+| Atlas | `atlas_eventos.parquet` | 16 | evento | < 1 s | RMB, COBRADE 12100/12200/12300, data do evento, danos humanos | nº 21 |
+| População | `populacao_anual.parquet` | 119 | município × ano | < 1 s | estimativas e Censos como publicados; 2023 interpolado | nº 14, 17 |
+
+Chaves: `cod_ibge` (7 dígitos) e `ano_mes` (`AAAA-MM`). Na população, `ano` no lugar de `ano_mes`. Os códigos de 6 dígitos do DATASUS viram 7 dígitos na silver. Meses sem caso ou sem internação entram com 0. Valores atípicos (regra de Tukey com 3·IQR) são **marcados** em colunas `*_atipic*` e nunca removidos (registro nº 22).
+
+**Como conferir:** cada fonte imprime as linhas removidas em cada filtro. Esses números estão no [registro de decisões](docs/registro_decisoes.md) e devem se repetir. Os testes das funções de limpeza rodam com `.venv/bin/python -m pytest tests/`.
 
 ---
 
@@ -144,14 +243,14 @@ Todos os comandos rodam na raiz do repositório, com o ambiente criado acima. Ro
 
 - [x] Definição do tema e do recorte
 - [x] Escolha e documentação dos datasets
-- [ ] Pergunta de pesquisa
+- [x] Pergunta de pesquisa (justificativa do tema a escrever)
 - [x] Hipóteses de pesquisa (versão inicial; revisão em discussão)
-- [ ] Camada bronze (coleta reexecutável)
-- [ ] Camada silver (limpeza e padronização)
+- [x] Camada bronze (coleta reexecutável)
+- [x] Camada silver (limpeza, padronização e marcação de atípicos)
 - [ ] Validação CHIRPS × INMET
 - [ ] Camada gold e dicionário de dados
 - [ ] Mapa hipótese → tabela gold
-- [ ] Registro de decisões
+- [ ] Registro de decisões (em dia até a silver)
 - [ ] Notebook/dashboard de apresentação
 - [ ] Fluxogramas
 
