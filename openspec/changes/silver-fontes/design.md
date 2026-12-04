@@ -38,12 +38,12 @@ Filtros nesta ordem, com contagem relatada em cada um: residência na RMB → `C
 
 ### D4. SIH: diagnóstico principal, AIH única, mês de internação
 - `DIAG_PRINC` começando por `A00`…`A09` → diarreia; `A27` → leptospirose (`CID_DIARREIA`, `CID_LEPTOSPIROSE` já estão em `config.py`).
-- Proposta (🗳️ confirmar): contar só `IDENT == 1` (AIH principal; `5` é continuação de longa permanência) e deduplicar por `N_AIH`. Fica em `config.py` para a equipe trocar.
+- Decidido pela equipe (2026-12-04): contar só `IDENT == 1` (AIH principal; `5` é continuação de longa permanência) e deduplicar por `N_AIH`. Fica em `config.py` para a equipe trocar.
 - Mês por `DT_INTER`; arquivos de 2025 entram só para completar 2024; a silver relata quantas AIHs de 2024 vieram de arquivos de 2025 (resultado da decisão nº 8).
 - Limitação: só arquivos do Pará; residentes da RMB internados em outro estado ficam de fora.
 
 ### D5. Atlas: COBRADE hidrológico, data e danos
-- COBRADE do grupo hidrológico: inundação `12100`, enxurrada `12200`, alagamento `12300` (o formato exato do código no CSV é conferido antes de fixar). "Chuvas intensas" (`13214`) não entra, porque H1 e H2 falam de alagamento, inundação e enxurrada. Na implementação se viu que o Atlas classifica 13214 no grupo hidrológico e que incluí-lo levaria a RMB de 16 para 21 eventos: 🗳️ decisão da equipe (registro nº 21).
+- COBRADE do grupo hidrológico: inundação `12100`, enxurrada `12200`, alagamento `12300` (o formato exato do código no CSV é conferido antes de fixar). "Chuvas intensas" (`13214`) não entra, porque H1 e H2 falam de alagamento, inundação e enxurrada. Na implementação se viu que o Atlas classifica 13214 no grupo hidrológico e que incluí-lo levaria a RMB de 16 para 21 eventos; a equipe decidiu manter só os 3 tipos (2026-12-04, registro nº 21).
 - Todos os `Status` entram (registro, não reconhecimento federal); a coluna `status` é mantida para filtrar depois se a equipe quiser.
 - Data: `Data_Evento`, ou `Data_Registro` se faltar, com `origem_data`.
 - `pre_2013` marca eventos anteriores a 2013 (heterogeneidade da fonte), sem excluí-los.
@@ -74,7 +74,7 @@ Nada a migrar: só arquivos novos. Rollback = remover os novos `data/silver/*.pa
 
 ## Open Questions
 
-- 🗳️ SIH: confirmar `IDENT == 1` + deduplicação por `N_AIH` (D4).
-- 🗳️ SIH: margem de 6 meses (registro nº 8) — a silver mede quanto dela é usado.
+- ~~SIH: `IDENT == 1` + deduplicação por `N_AIH`~~ — aprovado pela equipe em 2026-12-04 (registro nº 20).
+- ~~SIH: margem de 6 meses~~ — aprovada em 2026-12-04 (registro nº 8).
 - Formato do `Cod_Cobrade` no CSV e significado dos valores de `NDUPLIC_N` e `Status`: conferidos na implementação, com hipótese registrada antes (registro nº 19 e 21).
-- 🗳️ Atlas: incluir "chuvas intensas" (13214) entre os eventos (registro nº 21).
+- ~~Atlas: incluir "chuvas intensas" (13214)~~ — não entra, decisão da equipe em 2026-12-04 (registro nº 21).

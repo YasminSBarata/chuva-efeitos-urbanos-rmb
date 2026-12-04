@@ -244,7 +244,7 @@ Chaves: `cod_ibge` (7 dígitos) e `ano_mes` (`AAAA-MM`). Na população, `ano` n
 - [x] Pergunta de pesquisa (justificativa do tema a escrever)
 - [x] Hipóteses de pesquisa (versão inicial; revisão em discussão)
 - [x] Camada bronze (coleta reexecutável)
-- [x] Camada silver (limpeza e padronização; decisões 🗳️ do SIH e do Atlas aguardando a equipe)
+- [x] Camada silver (limpeza, padronização e marcação de atípicos)
 - [ ] Validação CHIRPS × INMET
 - [ ] Camada gold e dicionário de dados
 - [ ] Mapa hipótese → tabela gold
