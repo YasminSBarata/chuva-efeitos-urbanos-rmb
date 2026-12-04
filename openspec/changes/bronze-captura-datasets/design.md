@@ -98,5 +98,5 @@ Não há nada para migrar. Rollback: apagar `data/bronze/<dataset>/` e as linhas
 
 ## Open Questions
 
-- Nome exato e formato do arquivo do Atlas (XLSX ou CSV) e se ele cobre o Brasil inteiro ou só o Pará: respondido pela task de investigação, sem mudar as specs.
+- **Respondido (task 6.1):** download **automático** por URL direta, listada em `https://atlasdigital.mdr.gov.br/paginas/downloads.xhtml`: `/arquivos/2026/BD_Atlas_1991_2025_v1.1_2026.08.06_Consolidado.csv` (base do Brasil inteiro, 1991–2025; há também XLSX). Sem passo manual; `docs/coleta_atlas.md` não é necessário.
 - Se o leitor de `.dbc` do PySUS funciona no Windows sem compilação extra: verificar na task de ambiente; se falhar, `pyreaddbc` direto.

@@ -3,42 +3,42 @@
 
 ## 1. Preparação
 
-- [ ] 1.1 Conferir os 7 códigos de `MUNICIPIOS_RMB` na API de localidades do IBGE (`https://servicodados.ibge.gov.br/api/v1/localidades/municipios/{codigo}`), remover o `TODO` de `src/pipeline/config.py` e registrar a conferência no registro de decisões. Verificação: os 7 nomes retornados pela API batem com `config.py`.
-- [ ] 1.2 Adicionar ao `config.py` as constantes de coleta (URLs base do INMET, do FTP do DATASUS e do Atlas; `SIH_MESES_MARGEM = 6`) e `pytest` ao `requirements.txt`. Verificação: `.venv` instalado com `pip install -r requirements.txt` sem erro e `python -c "from src.pipeline import config"` funciona.
-- [ ] 1.3 Confirmar que o leitor de `.dbc` do PySUS funciona neste Windows lendo um `.dbc` pequeno baixado para o scratchpad (não para `data/`). Verificação: imprime só o número de linhas e colunas. Se falhar, testar `pyreaddbc` direto e anotar no `design.md` (Open Questions).
+- [x] 1.1 Conferir os 7 códigos de `MUNICIPIOS_RMB` na API de localidades do IBGE (`https://servicodados.ibge.gov.br/api/v1/localidades/municipios/{codigo}`), remover o `TODO` de `src/pipeline/config.py` e registrar a conferência no registro de decisões. Verificação: os 7 nomes retornados pela API batem com `config.py`.
+- [x] 1.2 Adicionar ao `config.py` as constantes de coleta (URLs base do INMET, do FTP do DATASUS e do Atlas; `SIH_MESES_MARGEM = 6`) e `pytest` ao `requirements.txt`. Verificação: `.venv` instalado com `pip install -r requirements.txt` sem erro e `python -c "from src.pipeline import config"` funciona.
+- [x] 1.3 Confirmar que o leitor de `.dbc` do PySUS funciona neste Windows lendo um `.dbc` pequeno baixado para o scratchpad (não para `data/`). Verificação: imprime só o número de linhas e colunas. Se falhar, testar `pyreaddbc` direto e anotar no `design.md` (Open Questions).
 
 ## 2. Núcleo comum (manifesto)
 
 > ⚠️ `src/pipeline/manifest.py` **já existe** (veio do develop com o CHIRPS). Não criar `bronze/manifesto.py`: estender o módulo existente e seguir o padrão de `src/pipeline/bronze/chirps.py`.
 
 - [ ] 2.1 Estender `src/pipeline/manifest.py` (D7 do design): `baixar_ftp()` com o mesmo esquema `.part` e erro em hash divergente sem sobrescrever (salvo `--force`), sem quebrar `bronze/chirps.py`. Verificação: task 2.2 e `python -m src.pipeline.bronze.chirps` continua pulando todos os 204 arquivos.
-- [ ] 2.2 Criar `tests/test_manifest.py` (sem rede) cobrindo: hash, `.part` não vira arquivo final em caso de erro, substituição de linha sem duplicar, pular arquivo já coletado, erro em hash divergente. Verificação: `python -m pytest tests/` passa.
-- [ ] 2.3 Criar `src/pipeline/bronze/__main__.py`: argumentos opcionais com as fontes (`chirps malha inmet sinan sih atlas`) e `--force`; chama a coleta de cada fonte, imprime relatório final (baixados, pulados, avisos, erros) e sai com código ≠ 0 se houver erro. Verificação: `python -m src.pipeline.bronze --help` mostra as opções.
+- [x] 2.2 Criar `tests/test_manifest.py` (sem rede) cobrindo: hash, `.part` não vira arquivo final em caso de erro, substituição de linha sem duplicar, pular arquivo já coletado, erro em hash divergente. Verificação: `python -m pytest tests/` passa.
+- [x] 2.3 Criar `src/pipeline/bronze/__main__.py`: argumentos opcionais com as fontes (`chirps malha inmet sinan sih atlas`) e `--force`; chama a coleta de cada fonte, imprime relatório final (baixados, pulados, avisos, erros) e sai com código ≠ 0 se houver erro. Verificação: `python -m src.pipeline.bronze --help` mostra as opções.
 
 ## 3. SINAN Leptospirose
 
-- [ ] 3.1 Escrever no registro de decisões a hipótese operacional antes de coletar (ex.: "acreditamos que existe um `LEPTBR{aa}.dbc` por ano de 2008 a 2024 em FINAIS, exceto talvez 2024, que pode estar em PRELIM"). Verificação: linha presente com Resultado em branco.
-- [ ] 3.2 Criar `src/pipeline/bronze/sinan.py` com `ftplib`: final primeiro, preliminar se faltar (D5), aviso para ano preliminar, volume lido do `.dbc`. Verificação: `python -m src.pipeline.bronze sinan` termina com código 0 e o manifesto tem 17 linhas `dataset=sinan`.
-- [ ] 3.3 Rodar de novo o mesmo comando. Verificação: nenhum download, manifesto sem diff (`git diff data/bronze/manifest.csv` vazio em relação à execução anterior).
-- [ ] 3.4 Preencher Resultado e Decisão da linha 3.1 (quais anos vieram de PRELIM). Verificação: linha completa.
+- [x] 3.1 Escrever no registro de decisões a hipótese operacional antes de coletar (ex.: "acreditamos que existe um `LEPTBR{aa}.dbc` por ano de 2008 a 2024 em FINAIS, exceto talvez 2024, que pode estar em PRELIM"). Verificação: linha presente com Resultado em branco.
+- [x] 3.2 Criar `src/pipeline/bronze/sinan.py` com `ftplib`: final primeiro, preliminar se faltar (D5), aviso para ano preliminar, volume lido do `.dbc`. Verificação: `python -m src.pipeline.bronze sinan` termina com código 0 e o manifesto tem 17 linhas `dataset=sinan`.
+- [x] 3.3 Rodar de novo o mesmo comando. Verificação: nenhum download, manifesto sem diff (`git diff data/bronze/manifest.csv` vazio em relação à execução anterior).
+- [x] 3.4 Preencher Resultado e Decisão da linha 3.1 (quais anos vieram de PRELIM). Verificação: linha completa.
 
 ## 4. SIH AIH Reduzida
 
-- [ ] 4.1 🗳️ Escrever no registro de decisões a hipótese da margem de 6 meses (D4 do design) e marcar a decisão como "aguardando equipe". Verificação: linha presente.
+- [x] 4.1 🗳️ Escrever no registro de decisões a hipótese da margem de 6 meses (D4 do design) e marcar a decisão como "aguardando equipe". Verificação: linha presente.
 - [ ] 4.2 Criar `src/pipeline/bronze/sih.py` usando `manifest.baixar_ftp()`: meses de 2008-01 até `ANO_FIM`-12 + `SIH_MESES_MARGEM`; falta dentro do período = erro, falta na margem = aviso. Verificação: `python -m src.pipeline.bronze sih` termina com código 0 e o manifesto tem 204 linhas `dataset=sih` do período + as da margem já publicadas.
 - [ ] 4.3 Rodar de novo. Verificação: nenhum download, manifesto sem diff.
 
 ## 5. INMET
 
-- [ ] 5.1 🗳️ Escrever no registro de decisões a escolha de guardar o ZIP anual inteiro (D3) com a alternativa descartada, e a hipótese "acreditamos que A201 e A202 aparecem em todos os ZIPs de 2008 a 2024". Verificação: linha presente.
+- [x] 5.1 🗳️ Escrever no registro de decisões a escolha de guardar o ZIP anual inteiro (D3) com a alternativa descartada, e a hipótese "acreditamos que A201 e A202 aparecem em todos os ZIPs de 2008 a 2024". Verificação: linha presente.
 - [ ] 5.2 Criar `src/pipeline/bronze/inmet.py` com `requests`: um ZIP por ano, checagem das estações de `ESTACOES_INMET` dentro do ZIP (aviso por ano sem estação), volume = linhas de dados de A201+A202 sem as 8 linhas de metadados. Verificação: `python -m src.pipeline.bronze inmet` termina com código 0 e o manifesto tem 17 linhas `dataset=inmet`.
 - [ ] 5.3 Rodar de novo. Verificação: nenhum download, manifesto sem diff.
 - [ ] 5.4 Preencher o Resultado da hipótese de 5.1 (anos sem A201 ou A202, se houver). Verificação: linha completa.
 
 ## 6. Atlas Digital de Desastres
 
-- [ ] 6.1 Investigar como baixar a base do Atlas (D6): procurar URL direta (aba de rede, botão de exportação, dados abertos do MIDR/S2iD). Anotar o achado em `design.md` (Open Questions → decisão). Verificação: `design.md` diz se o download é automático ou manual e qual URL/arquivo.
-- [ ] 6.2 🗳️ Se o download for manual: escrever `docs/coleta_atlas.md` (passo a passo, filtros, nome do arquivo) e registrar a decisão no registro de decisões como "aguardando equipe". Se for automático: pular esta task. Verificação: documento ou justificativa do pulo.
+- [x] 6.1 Investigar como baixar a base do Atlas (D6): procurar URL direta (aba de rede, botão de exportação, dados abertos do MIDR/S2iD). Anotar o achado em `design.md` (Open Questions → decisão). Verificação: `design.md` diz se o download é automático ou manual e qual URL/arquivo.
+- [x] 6.2 (pulada: download automático) 🗳️ Se o download for manual: escrever `docs/coleta_atlas.md` (passo a passo, filtros, nome do arquivo) e registrar a decisão no registro de decisões como "aguardando equipe". Se for automático: pular esta task. Verificação: documento ou justificativa do pulo.
 - [ ] 6.3 Criar `src/pipeline/bronze/atlas.py`: download automático, ou conferência do arquivo manual com o hash do manifesto (arquivo ausente → mostra o caminho da instrução e erro; hash diferente → erro sem atualizar o manifesto). Verificação: `python -m src.pipeline.bronze atlas` termina com código 0 e o manifesto tem a linha `dataset=atlas`; com o arquivo removido, termina com código ≠ 0 e aponta a instrução.
 
 ## 7. Documentação
