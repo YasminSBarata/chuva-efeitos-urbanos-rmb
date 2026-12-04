@@ -257,6 +257,7 @@ Grava em `data/gold/` cada tabela em Parquet, o `dicionario_dados.csv` (tabela, 
 | `h1_alagamento_leptospirose` | 1.632 (8 × 204) | faixa de chuva pelos percentis do mesmo mês do calendário; eventos do Atlas por mês; taxa de leptospirose por 100 mil hab. em t e t+1 | nº 13, 25–28 |
 | `h3_chuva_extrema` | 2.040 (1.632 CHIRPS + 408 INMET) | faixa de chuva pelo mesmo mês do calendário; mês inválido do INMET sem faixa; período da H3 | nº 13, 29–31, 33 |
 | `h3_resumo` | 22 | meses avaliados, extremos e proporção por unidade e período | nº 31, 33 |
+| `validacao_chirps_inmet` | 408 (2 estações × 204) | CHIRPS do município ao lado da chuva medida na estação | nº 35, 36 |
 
 **Como conferir:** a gold de H1 imprime a junção (18 eventos em 15 meses, 0 chaves sem par), a contagem por faixa (4/9/2/2 meses em cada município × mês do calendário) e o tamanho dos grupos de H1 (meses com desastre: 1 / 6 / 4 / 4 por faixa). A gold não compara as taxas: isso é a análise seguinte.
 
@@ -270,11 +271,11 @@ Grava em `data/gold/` cada tabela em Parquet, o `dicionario_dados.csv` (tabela, 
 - [x] Hipóteses de pesquisa (versão inicial; revisão em discussão)
 - [x] Camada bronze (coleta reexecutável)
 - [x] Camada silver (limpeza, padronização e marcação de atípicos)
-- [ ] Validação CHIRPS × INMET
+- [x] Validação CHIRPS × INMET (ver ressalvas no registro nº 35 e 36)
 - [ ] Camada gold e dicionário de dados (H1 e H3 prontas; H2 a fazer)
 - [ ] Mapa hipótese → tabela gold (H1 e H3 prontas)
 - [ ] Registro de decisões (em dia até a silver)
-- [ ] Notebook/dashboard de apresentação
+- [ ] Notebook/dashboard de apresentação (H3 pronta em [notebooks/gold_h3.ipynb](notebooks/gold_h3.ipynb); bibliografia em [docs/bibliografia_h3.md](docs/bibliografia_h3.md))
 - [ ] Fluxogramas
 
 ## Equipe

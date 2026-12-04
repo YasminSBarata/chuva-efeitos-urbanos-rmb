@@ -152,7 +152,8 @@ Cada item abaixo que envolver uma decisão vira **uma linha no registro de decis
   - [x] **H3:** `h3_chuva_extrema` e `h3_resumo`, faixa de chuva do CHIRPS e do INMET por período (registro nº 29–31 e 33). 🗳️ A202 e base dos percentis.
 - [x] **Faixas de chuva** (abaixo do normal, normal, acima, extremo) calculadas em relação ao mesmo mês dos outros anos: percentis P25/P75/P90 (registro nº 13), em `src/pipeline/gold/faixas.py`.
 - [ ] **Defasagens** (chuva do mês anterior etc.), se as hipóteses pedirem.
-- [ ] **Tabela de validação** CHIRPS × INMET (Belém e Castanhal), separada das tabelas das hipóteses.
+- [x] **Tabela de validação** CHIRPS × INMET (`validacao_chirps_inmet`, registro nº 35 e 36).
+- [x] **Notebook da H3:** [gold_h3.ipynb](../notebooks/gold_h3.ipynb).
 - [ ] **Dicionário de dados:** para cada coluna, nome, tipo, unidade, descrição e origem. Gerado em `data/gold/dicionario_dados.csv` (H1 pronta; a unidade hoje vai dentro da descrição).
 - [ ] **Mapa hipótese → tabela:** qual tabela e quais colunas atendem a cada hipótese, e **qual análise viria em seguida** (sem executar). Gerado em `data/gold/mapa_hipoteses.csv` e no README (H1 pronta).
 - [ ] **Notebook da gold** (entregável 3) com as tabelas, o dicionário e o mapa.
