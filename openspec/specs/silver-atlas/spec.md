@@ -1,12 +1,12 @@
 # silver-atlas Specification
 
 ## Purpose
-Extrair da base nacional do Atlas Digital de Desastres os eventos de desastre hidrológico nos 7 municípios da RMB, com data e danos humanos.
+Extrair da base nacional do Atlas Digital de Desastres os eventos de desastre hidrológico nos 8 municípios da RMB, com data e danos humanos.
 
 ## Requirements
 
 ### Requirement: Eventos hidrológicos da RMB
-A silver SHALL manter só os registros dos 7 municípios (código IBGE de 7 dígitos) cujo código COBRADE é de inundação, enxurrada ou alagamento, com a lista de códigos fixada na configuração.
+A silver SHALL manter só os registros dos 8 municípios (código IBGE de 7 dígitos) cujo código COBRADE é de inundação, enxurrada ou alagamento, com a lista de códigos fixada na configuração.
 
 #### Scenario: Estiagem descartada
 - **WHEN** um registro da RMB é de estiagem

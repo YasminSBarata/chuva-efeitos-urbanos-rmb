@@ -130,7 +130,7 @@ Cada item abaixo que envolver uma decisão vira **uma linha no registro de decis
 - [x] **INMET:** converter horário de UTC para UTC−3, tratar ausentes (-9999 ou vazio), somar a chuva mensal. Mês válido com ≥ 90% das horas (registro nº 15 e 18).
 - [x] **SINAN:** filtrar casos confirmados (`CLASSI_FIN`), município de residência (`ID_MN_RESI`) e mês dos primeiros sintomas (`DT_SIN_PRI`) (registro nº 19).
 - [x] **SIH:** filtrar CID A00–A09 e A27, município de residência (`MUNIC_RES`), agregar pela data de internação (`DT_INTER`) e não pelo mês do arquivo. Só AIH principal, sem `N_AIH` repetido (registro nº 20, decidido em 2026-12-04).
-- [x] **Atlas:** filtrar os COBRADE de alagamento, inundação e enxurrada (registro nº 21, decidido em 2026-12-04). Pré-2013: a marca `pre_2013` existe, mas nenhum dos 16 eventos da RMB é anterior a 2013.
+- [x] **Atlas:** filtrar os COBRADE de alagamento, inundação e enxurrada (registro nº 21, decidido em 2026-12-04). Pré-2013: a marca `pre_2013` existe, mas nenhum dos 18 eventos da RMB é anterior a 2013.
 - [x] **Todos:** código IBGE de 7 dígitos (o DATASUS usa 6), coluna `ano_mes`, nomes em snake_case e em português, arquivos em Parquet.
 - [x] **Valores atípicos:** marcados, sem remover (registro nº 22).
 - [x] **Validações de qualidade** (cada silver para com erro se falhar), por exemplo:
@@ -149,7 +149,7 @@ Cada item abaixo que envolver uma decisão vira **uma linha no registro de decis
 - **Uma tabela gold por hipótese** (decisão da equipe em 2026-12-04), em vez de uma tabela principal com tudo junto: cada tabela tem só as colunas e o grão de que a sua hipótese precisa (H2, por exemplo, tem grão de evento). O código comum (faixas de chuva, dicionário, mapa) fica compartilhado em `src/pipeline/gold/`.
   - [x] **H1:** `h1_alagamento_leptospirose`, município × mês, 8 × 204 = 1.632 linhas (registro nº 25–28).
   - [ ] **H2:** tabela de eventos de desastre com `desastre_grave`, `desastre_recorrente` e `meses_elevados` de leptospirose e diarreia (nº 16).
-  - [ ] **H3:** faixa de chuva do CHIRPS e do INMET por período (2008–2016 / 2017–2024).
+  - [x] **H3:** `h3_chuva_extrema` e `h3_resumo`, faixa de chuva do CHIRPS e do INMET por período (registro nº 29–31 e 33). 🗳️ A202 e base dos percentis.
 - [x] **Faixas de chuva** (abaixo do normal, normal, acima, extremo) calculadas em relação ao mesmo mês dos outros anos: percentis P25/P75/P90 (registro nº 13), em `src/pipeline/gold/faixas.py`.
 - [ ] **Defasagens** (chuva do mês anterior etc.), se as hipóteses pedirem.
 - [ ] **Tabela de validação** CHIRPS × INMET (Belém e Castanhal), separada das tabelas das hipóteses.

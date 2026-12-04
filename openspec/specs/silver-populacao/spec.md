@@ -6,7 +6,7 @@ Montar a população anual de cada município da RMB de 2008 a 2024, denominador
 ## Requirements
 
 ### Requirement: Série anual completa com origem
-A silver SHALL produzir uma linha por município × ano de 2008 a 2024 (7 × 17 = 119), usando as estimativas do IBGE como publicadas, o Censo em 2010 e 2022, e a interpolação linear entre 2022 e 2024 para 2023; cada linha SHALL dizer a origem do valor (estimativa, censo ou interpolação).
+A silver SHALL produzir uma linha por município × ano de 2008 a 2024 (8 × 17 = 136), usando as estimativas do IBGE como publicadas, o Censo em 2010 e 2022, e a interpolação linear entre 2022 e 2024 para 2023; cada linha SHALL dizer a origem do valor (estimativa, censo ou interpolação).
 
 #### Scenario: Ano sem publicação
 - **WHEN** a silver monta o ano de 2023
@@ -21,4 +21,4 @@ O pipeline SHALL parar com erro se faltar algum município × ano, se algum valo
 
 #### Scenario: Série completa
 - **WHEN** a silver da população termina sem erro
-- **THEN** `data/silver/populacao_anual.parquet` tem 119 linhas, todas com população > 0
+- **THEN** `data/silver/populacao_anual.parquet` tem 136 linhas, todas com população > 0

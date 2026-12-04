@@ -101,7 +101,7 @@ def main() -> None:
     validar(saida)
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     saida.to_parquet(SAIDA, index=False)
-    print(f"SIH silver: {len(saida)} linhas × {saida.shape[1]} colunas → {SAIDA}")
+    print(f"SIH silver: {len(saida)} linhas × {saida.shape[1]} colunas -> {SAIDA}")
     for k, v in relatorio.items():
         print(f"  {k}: {v}")
     print(f"  internações: diarreia {int(saida['internacoes_diarreia'].sum())}, "

@@ -86,7 +86,7 @@ def main() -> None:
     validar(saida)
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     saida.to_parquet(SAIDA, index=False)
-    print(f"Atlas silver: {len(saida)} eventos × {saida.shape[1]} colunas → {SAIDA}")
+    print(f"Atlas silver: {len(saida)} eventos × {saida.shape[1]} colunas -> {SAIDA}")
     for k, v in relatorio.items():
         print(f"  {k}: {v}")
     print(f"  por tipo: {saida['tipo'].value_counts().to_dict()}")

@@ -140,7 +140,7 @@ def main() -> None:
     validar(df, relatorio)
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(SAIDA, index=False)
-    print(f"Gold H1: {len(df)} linhas × {df.shape[1]} colunas → {SAIDA}")
+    print(f"Gold H1: {len(df)} linhas × {df.shape[1]} colunas -> {SAIDA}")
     print(f"  junção: {relatorio}")
 
     # Verificação do nº 13: meses por faixa em cada município × mês do calendário

@@ -129,7 +129,7 @@ def main() -> None:
     validar(df)
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(SAIDA, index=False)
-    print(f"CHIRPS silver: {len(df)} linhas × {df.shape[1]} colunas → {SAIDA}")
+    print(f"CHIRPS silver: {len(df)} linhas × {df.shape[1]} colunas -> {SAIDA}")
     print(f"  meses com chuva atípica (mesmo mês do calendário): {int(df['chuva_atipica'].sum())}")
 
 

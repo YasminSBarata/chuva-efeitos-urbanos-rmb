@@ -1,5 +1,6 @@
 import pandas as pd
 
+from src.pipeline.gold import h3
 from src.pipeline.gold.faixas import FAIXAS, faixa, limites
 
 
@@ -18,3 +19,12 @@ def test_limites_inclusivos_e_ausente():
     # P25 e P75 entram em "normal"; P90 entra em "acima do normal"; ausente fica vazio
     assert f.tolist()[:3] == ["normal", "normal", "acima do normal"]
     assert pd.isna(f.iloc[3])
+
+
+def test_h3_mes_invalido_fica_sem_faixa_e_fora_do_calculo():
+    df = pd.DataFrame({"unidade": "A", "mes": 1, "chuva_mm": [*map(float, range(17)), 9999.0]})
+    df["mes_valido"] = df["chuva_mm"] < 9999
+    r = h3.classificar(df)
+    assert pd.isna(r["chuva_faixa"].iloc[17]) and r["n_base"].iloc[0] == 17
+    assert r["chuva_faixa"].iloc[:17].value_counts()[FAIXAS].tolist() == [4, 9, 2, 2]
+    assert h3.classificar(df, min_base=99)["chuva_faixa"].isna().all()

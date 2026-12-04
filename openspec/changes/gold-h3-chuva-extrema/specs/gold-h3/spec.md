@@ -5,7 +5,7 @@ Entregar a tabela que atende à H3 (frequência de meses de chuva extrema em 200
 ## ADDED Requirements
 
 ### Requirement: Período da H3
-As tabelas de faixas SHALL ter a coluna `periodo`, com os valores `2008-2016` e `2017-2024` derivados do ano de corte definido em `config.py` (`H3_ANO_CORTE`).
+A tabela mensal SHALL ter a coluna `periodo`, com os valores `2008-2016` e `2017-2024` derivados do ano de corte definido em `config.py` (`H3_ANO_CORTE`).
 
 #### Scenario: Mudança do corte
 - **WHEN** a equipe muda `H3_ANO_CORTE` em `config.py`
@@ -30,14 +30,14 @@ A gold da H3 SHALL NOT calcular testes estatísticos, valores-p ou modelos. Só 
 - **THEN** encontra só contagens e proporções, sem estatística de teste
 
 ### Requirement: Dicionário e mapa hipótese → tabela
-Cada coluna das tabelas `chuva_faixas`, `inmet_faixas` e `h3_resumo` SHALL estar documentada com nome, tipo, unidade, descrição e origem. Um mapa SHALL ligar a H3 às tabelas e colunas que a atendem, e SHALL dizer qual análise viria em seguida e quais limitações a acompanham.
+Cada coluna das tabelas `h3_chuva_extrema` e `h3_resumo` SHALL estar documentada com nome, tipo, unidade, descrição e origem. Um mapa SHALL ligar a H3 às tabelas e colunas que a atendem, e SHALL dizer qual análise viria em seguida e quais limitações a acompanham.
 
 #### Scenario: Mapa da H3
 - **WHEN** alguém procura o que atende à H3
-- **THEN** o mapa aponta `h3_resumo` (`prop_extremo` por `fonte`, `unidade` e `periodo`) e as tabelas de faixas, descreve a análise seguinte e cita as limitações: 17 anos, A202 com 38% dos meses inválidos e INMET só em Belém e Castanhal
+- **THEN** o mapa aponta `h3_resumo` (`prop_extremo` por `fonte`, `unidade` e `periodo`) e a tabela mensal, descreve a análise seguinte e cita as limitações: 17 anos, A202 com 38% dos meses inválidos e INMET só em Belém e Castanhal
 
 ### Requirement: Comando reexecutável
-A gold da H3 SHALL rodar da raiz com `python -m src.pipeline.gold` (todas as partes) ou `python -m src.pipeline.gold h3`, ler só a silver e chegar às mesmas tabelas em execuções repetidas.
+A gold da H3 SHALL rodar da raiz com `python -m src.pipeline.gold` (todas as partes) ou `python -m src.pipeline.gold h3 h3_resumo`, ler só a silver e chegar às mesmas tabelas em execuções repetidas.
 
 #### Scenario: Segunda execução
 - **WHEN** a gold roda duas vezes sem mudança na silver

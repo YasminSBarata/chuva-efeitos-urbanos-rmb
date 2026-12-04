@@ -65,3 +65,7 @@ Os prints usam só ASCII ou texto em português simples, sem "→". A silver fal
 ## Open Questions
 
 - Valor mínimo de `n_base` para a A202 (D3) e justificativa do corte (D4): decisões da equipe. O código já os lê de `config.py`, então a resposta não muda a estrutura.
+
+## Revisão (adaptação à gold da H1)
+
+As tabelas `chuva_faixas` e `inmet_faixas` viraram uma só, `h3_chuva_extrema` (fonte × unidade × mês), com `h3_resumo` auxiliar. Faixas e rótulos vêm de `gold/faixas.py`; dicionário e mapa são os CSVs gerados pelo comando comum, no lugar de `docs/dicionario_gold.md` (registro nº 33). Os períodos vêm do texto da hipótese.

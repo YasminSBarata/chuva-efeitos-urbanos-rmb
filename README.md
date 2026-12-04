@@ -125,8 +125,6 @@ Dados brutos exatamente como vieram da fonte, com URL, data de coleta e hash reg
 
 ### Silver
 
-> ⚠️ Barcarena entrou no recorte (registro nº 23). As contagens de linhas e remoções abaixo foram medidas com **7 municípios**; a silver precisa ser rodada de novo.
-
 Dados limpos, tipados e padronizados, com chaves harmonizadas entre os datasets e validações de qualidade.
 
 *(fluxograma a inserir)*
@@ -139,7 +137,7 @@ Tabelas analíticas que integram os datasets, com dicionário de dados e a indic
 |---|---|---|---|---|
 | H1 | `h1_alagamento_leptospirose` | município × mês (1.632) | CHIRPS + Atlas + SINAN + população | Dentro de cada `chuva_faixa` ("acima do normal" e "extremo"), comparar `lepto_taxa_100mil` e `lepto_taxa_100mil_t1` entre meses com e sem `tem_desastre_hidro`. Inconclusiva se um grupo tiver menos de 5 meses com desastre (hoje: 4 e 4; registro nº 28) |
 | H2 | *(a fazer)* | | | |
-| H3 | *(a fazer)* | | | |
+| H3 | `h3_chuva_extrema` (e o resumo `h3_resumo`) | fonte × unidade × mês (2.040) | CHIRPS + INMET | Comparar a proporção de meses "extremo" entre 2008–2016 e 2017–2024, por fonte (teste de duas proporções), e a tendência anual (Mann-Kendall). Limitações: 17 anos; percentis do período inteiro; A202 com 77 de 204 meses inválidos; INMET só em Belém e Castanhal |
 
 *(fluxograma a inserir)*
 
@@ -233,16 +231,16 @@ Também dá para rodar só algumas fontes: `python -m src.pipeline.silver sinan 
 
 | Fonte | Saída | Linhas | Grão | Tempo | O que a silver faz | Registro |
 |---|---|---|---|---|---|---|
-| CHIRPS | `chirps_mensal.parquet` | 1.428 | município × mês | ~7 s | média de chuva ponderada pela fração de cada pixel no município | nº 3–5 |
+| CHIRPS | `chirps_mensal.parquet` | 1.632 | município × mês | ~7 s | média de chuva ponderada pela fração de cada pixel no município | nº 3–5 |
 | INMET | `inmet_mensal.parquet` | 408 | estação × mês | ~2 s | hora UTC → UTC−3; -9999/vazio = ausente; `mes_valido` com ≥ 90% das horas | nº 15, 18 |
-| SINAN | `sinan_mensal.parquet` | 1.428 | município × mês | ~1 s | residentes da RMB, confirmados, sem duplicidade, mês dos primeiros sintomas | nº 19 |
-| SIH | `sih_mensal.parquet` | 1.428 | município × mês | ~33 s | residentes da RMB, CID principal A00–A09 e A27, AIH principal única, mês da internação | nº 8, 20 |
-| Atlas | `atlas_eventos.parquet` | 16 | evento | < 1 s | RMB, COBRADE 12100/12200/12300, data do evento, danos humanos | nº 21 |
-| População | `populacao_anual.parquet` | 119 | município × ano | < 1 s | estimativas e Censos como publicados; 2023 interpolado | nº 14, 17 |
+| SINAN | `sinan_mensal.parquet` | 1.632 | município × mês | ~1 s | residentes da RMB, confirmados, sem duplicidade, mês dos primeiros sintomas | nº 19 |
+| SIH | `sih_mensal.parquet` | 1.632 | município × mês | ~33 s | residentes da RMB, CID principal A00–A09 e A27, AIH principal única, mês da internação | nº 8, 20 |
+| Atlas | `atlas_eventos.parquet` | 18 | evento | < 1 s | RMB, COBRADE 12100/12200/12300, data do evento, danos humanos | nº 21 |
+| População | `populacao_anual.parquet` | 136 | município × ano | < 1 s | estimativas e Censos como publicados; 2023 interpolado | nº 14, 17 |
 
 Chaves: `cod_ibge` (7 dígitos) e `ano_mes` (`AAAA-MM`). Na população, `ano` no lugar de `ano_mes`. Os códigos de 6 dígitos do DATASUS viram 7 dígitos na silver. Meses sem caso ou sem internação entram com 0. Valores atípicos (regra de Tukey com 3·IQR) são **marcados** em colunas `*_atipic*` e nunca removidos (registro nº 22).
 
-**Como conferir:** cada fonte imprime as linhas removidas em cada filtro. Esses números estão no [registro de decisões](docs/registro_decisoes.md) e devem se repetir. Os testes das funções de limpeza rodam com `.venv/bin/python -m pytest tests/`.
+**Como conferir:** cada fonte imprime as linhas removidas em cada filtro. Com os 8 municípios, os números estão no [registro de decisões](docs/registro_decisoes.md), nº 32, e devem se repetir (os dos nº 5 e 14–22 foram medidos com 7). Os testes das funções de limpeza rodam com `.venv/bin/python -m pytest tests/`.
 
 ### Gold
 
@@ -257,6 +255,8 @@ Grava em `data/gold/` cada tabela em Parquet, o `dicionario_dados.csv` (tabela, 
 | Tabela | Linhas | O que a gold faz | Registro |
 |---|---|---|---|
 | `h1_alagamento_leptospirose` | 1.632 (8 × 204) | faixa de chuva pelos percentis do mesmo mês do calendário; eventos do Atlas por mês; taxa de leptospirose por 100 mil hab. em t e t+1 | nº 13, 25–28 |
+| `h3_chuva_extrema` | 2.040 (1.632 CHIRPS + 408 INMET) | faixa de chuva pelo mesmo mês do calendário; mês inválido do INMET sem faixa; período da H3 | nº 13, 29–31, 33 |
+| `h3_resumo` | 22 | meses avaliados, extremos e proporção por unidade e período | nº 31, 33 |
 
 **Como conferir:** a gold de H1 imprime a junção (18 eventos em 15 meses, 0 chaves sem par), a contagem por faixa (4/9/2/2 meses em cada município × mês do calendário) e o tamanho dos grupos de H1 (meses com desastre: 1 / 6 / 4 / 4 por faixa). A gold não compara as taxas: isso é a análise seguinte.
 
@@ -271,8 +271,8 @@ Grava em `data/gold/` cada tabela em Parquet, o `dicionario_dados.csv` (tabela, 
 - [x] Camada bronze (coleta reexecutável)
 - [x] Camada silver (limpeza, padronização e marcação de atípicos)
 - [ ] Validação CHIRPS × INMET
-- [ ] Camada gold e dicionário de dados (H1 pronta; H2 e H3 a fazer)
-- [ ] Mapa hipótese → tabela gold (H1 pronta)
+- [ ] Camada gold e dicionário de dados (H1 e H3 prontas; H2 a fazer)
+- [ ] Mapa hipótese → tabela gold (H1 e H3 prontas)
 - [ ] Registro de decisões (em dia até a silver)
 - [ ] Notebook/dashboard de apresentação
 - [ ] Fluxogramas
