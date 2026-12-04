@@ -16,6 +16,7 @@ import pandas as pd
 
 from ..config import ANO_FIM, ANO_INICIO, BRONZE, CID_DIARREIA, CID_LEPTOSPIROSE, SILVER, SIH_IDENT_CONTAR
 from .dbc import ler_dbc
+from .qualidade import marcar_atipicos
 from .sinan import DE_6_PARA_7, grade_municipio_mes
 from ..config import MUNICIPIOS_RMB
 
@@ -91,7 +92,10 @@ def main() -> None:
     saida["ano"], saida["mes"] = saida["ano_mes"].str[:4].astype(int), saida["ano_mes"].str[5:].astype(int)
     saida = saida.astype({"cod_ibge": "int32", "municipio": "string", "ano_mes": "string", "ano": "int16", "mes": "int8",
                           "internacoes_diarreia": "int32", "internacoes_leptospirose": "int32"})
-    saida = saida[["cod_ibge", "municipio", "ano_mes", "ano", "mes", "internacoes_diarreia", "internacoes_leptospirose"]]
+    for grupo in ("diarreia", "leptospirose"):  # nº 22
+        saida[f"{grupo}_atipica"] = marcar_atipicos(saida[f"internacoes_{grupo}"], [saida["cod_ibge"], saida["ano"]])
+    saida = saida[["cod_ibge", "municipio", "ano_mes", "ano", "mes", "internacoes_diarreia", "internacoes_leptospirose",
+                   "diarreia_atipica", "leptospirose_atipica"]]
     saida = saida.sort_values(["cod_ibge", "ano_mes"]).reset_index(drop=True)
 
     validar(saida)
@@ -102,6 +106,8 @@ def main() -> None:
         print(f"  {k}: {v}")
     print(f"  internações: diarreia {int(saida['internacoes_diarreia'].sum())}, "
           f"leptospirose {int(saida['internacoes_leptospirose'].sum())}")
+    print(f"  meses atípicos (mesmo ano): diarreia {int(saida['diarreia_atipica'].sum())}, "
+          f"leptospirose {int(saida['leptospirose_atipica'].sum())}")
 
 
 if __name__ == "__main__":

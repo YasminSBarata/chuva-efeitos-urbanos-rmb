@@ -110,7 +110,7 @@ Responder por escrito no documento de pesquisa:
   - [x] CHIRPS: GeoTIFFs mensais de 2008 a 2024.
   - [x] INMET: só os CSVs de A201 e A202, lidos do ZIP anual por HTTP Range (registro nº 9 e 12).
   - [x] SINAN: `LEPTBR{ano}.dbc` direto do FTP do DATASUS (registro nº 7).
-  - [x] SIH: `RDPA{aamm}.dbc` direto do FTP do DATASUS, com margem de 6 meses (registro nº 8, 🗳️ aguardando equipe).
+  - [x] SIH: `RDPA{aamm}.dbc` direto do FTP do DATASUS, com margem de 6 meses (registro nº 8, aprovada pela equipe em 2026-12-04).
   - [x] Atlas: CSV completo por URL direta, sem passo manual (registro nº 10). 🗳️ Se o site não permitir download automático, decidir como deixar isso reexecutável (por exemplo, instrução manual documentada e conferência do hash do arquivo).
   - [x] População: IBGE/SIDRA via API (registro nº 11).
   - [x] Malha municipal: polígonos via geobr, necessários para o CHIRPS.
@@ -120,24 +120,25 @@ Responder por escrito no documento de pesquisa:
 
 ---
 
-## Fase 4: silver ⚪
+## Fase 4: silver 🟢
 
 > **Enunciado:** "Dados limpos, tipados e padronizados, com chaves harmonizadas entre os dois datasets e validações de qualidade." Decisões da equipe: "O que conta como duplicata, erro ou valor atípico; o que fazer com valores ausentes; quais colunas manter."
 
 Cada item abaixo que envolver uma decisão vira **uma linha no registro de decisões, com a hipótese escrita antes de executar**.
 
-- [ ] **CHIRPS:** estatística zonal por município (média ponderada pela fração de cada pixel dentro do município) e chuva mensal em mm.
-- [ ] **INMET:** converter horário de UTC para UTC−3, tratar ausentes (-9999 ou vazio), somar a chuva mensal. 🗳️ Decidir quantas horas faltando invalidam um mês.
-- [ ] **SINAN:** filtrar casos confirmados (`CLASSI_FIN`), município de residência (`ID_MN_RESI`) e mês dos primeiros sintomas (`DT_SIN_PRI`).
-- [ ] **SIH:** filtrar CID A00–A09 e A27, município de residência (`MUNIC_RES`), agregar pela data de internação (`DT_INTER`) e não pelo mês do arquivo. 🗳️ Decidir como tratar AIHs duplicadas ou de longa permanência.
-- [ ] **Atlas:** filtrar os COBRADE de alagamento, inundação e enxurrada. 🗳️ Decidir como lidar com a diferença nos registros anteriores a 2013.
-- [ ] **Todos:** código IBGE de 7 dígitos (o DATASUS usa 6), coluna `ano_mes`, nomes em snake_case e em português, arquivos em Parquet.
-- [ ] **Validações de qualidade**, por exemplo:
+- [x] **CHIRPS:** estatística zonal por município (média ponderada pela fração de cada pixel dentro do município) e chuva mensal em mm.
+- [x] **INMET:** converter horário de UTC para UTC−3, tratar ausentes (-9999 ou vazio), somar a chuva mensal. Mês válido com ≥ 90% das horas (registro nº 15 e 18).
+- [x] **SINAN:** filtrar casos confirmados (`CLASSI_FIN`), município de residência (`ID_MN_RESI`) e mês dos primeiros sintomas (`DT_SIN_PRI`) (registro nº 19).
+- [x] **SIH:** filtrar CID A00–A09 e A27, município de residência (`MUNIC_RES`), agregar pela data de internação (`DT_INTER`) e não pelo mês do arquivo. Só AIH principal, sem `N_AIH` repetido (registro nº 20, decidido em 2026-12-04).
+- [x] **Atlas:** filtrar os COBRADE de alagamento, inundação e enxurrada (registro nº 21, decidido em 2026-12-04). Pré-2013: a marca `pre_2013` existe, mas nenhum dos 16 eventos da RMB é anterior a 2013.
+- [x] **Todos:** código IBGE de 7 dígitos (o DATASUS usa 6), coluna `ano_mes`, nomes em snake_case e em português, arquivos em Parquet.
+- [x] **Valores atípicos:** marcados, sem remover (registro nº 22).
+- [x] **Validações de qualidade** (cada silver para com erro se falhar), por exemplo:
   - só os 7 municípios e só o período de 2008 a 2024;
   - nenhuma chuva negativa;
   - nenhuma data fora do período;
   - nenhuma chave `cod_ibge` + `ano_mes` duplicada depois da agregação;
-  - conferência das contagens contra o TabNet do DATASUS.
+  - [ ] conferência das contagens contra o TabNet do DATASUS (ainda não feita).
 
 ---
 

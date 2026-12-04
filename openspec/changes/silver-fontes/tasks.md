@@ -42,5 +42,6 @@
 
 - [x] 7.1 Criar `src/pipeline/silver/__main__.py` (chirps, inmet, sinan, sih, atlas, populacao). Verificação: `python -m src.pipeline.silver` termina com código 0 e gera os 6 Parquets; rodar duas vezes gera tabelas iguais (`DataFrame.equals`).
 - [x] 7.2 README: "Como reexecutar → Silver" (comando, tempo, saídas) e status. Verificação: seguir só o README leva da bronze à silver.
+- [x] 7.2b Valores atípicos (D8b): hipótese no registro (nº 22), `silver/qualidade.py`, colunas de marca em CHIRPS, INMET, SINAN e SIH, testes, resultado no registro. Verificação: nenhum valor muda, só colunas novas; testes passam.
 - [x] 7.3 `python -m pytest tests/` e `openspec validate silver-fontes --strict` passam. Verificação: saída sem falhas.
-- [ ] 7.4 Conferir com `docs/enunciado.md` (Silver: "limpos, tipados, padronizados, chaves harmonizadas, validações de qualidade") e relatar o que está de acordo e o que falta (decisões 🗳️ abertas). Verificação: relatório entregue.
+- [x] 7.4 Conferir com `docs/enunciado.md` (Silver: "limpos, tipados, padronizados, chaves harmonizadas, validações de qualidade") e relatar o que está de acordo e o que falta (decisões 🗳️ abertas). Verificação: relatório entregue.

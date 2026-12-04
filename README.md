@@ -231,7 +231,7 @@ Também dá para rodar só algumas fontes: `python -m src.pipeline.silver sinan 
 | Atlas | `atlas_eventos.parquet` | 16 | evento | < 1 s | RMB, COBRADE 12100/12200/12300, data do evento, danos humanos | nº 21 |
 | População | `populacao_anual.parquet` | 119 | município × ano | < 1 s | estimativas e Censos como publicados; 2023 interpolado | nº 14, 17 |
 
-Chaves: `cod_ibge` (7 dígitos) e `ano_mes` (`AAAA-MM`). Na população, `ano` no lugar de `ano_mes`. Os códigos de 6 dígitos do DATASUS viram 7 dígitos na silver. Meses sem caso ou sem internação entram com 0.
+Chaves: `cod_ibge` (7 dígitos) e `ano_mes` (`AAAA-MM`). Na população, `ano` no lugar de `ano_mes`. Os códigos de 6 dígitos do DATASUS viram 7 dígitos na silver. Meses sem caso ou sem internação entram com 0. Valores atípicos (regra de Tukey com 3·IQR) são **marcados** em colunas `*_atipic*` e nunca removidos (registro nº 22).
 
 **Como conferir:** cada fonte imprime as linhas removidas em cada filtro. Esses números estão no [registro de decisões](docs/registro_decisoes.md) e devem se repetir. Os testes das funções de limpeza rodam com `.venv/bin/python -m pytest tests/`.
 
@@ -244,7 +244,7 @@ Chaves: `cod_ibge` (7 dígitos) e `ano_mes` (`AAAA-MM`). Na população, `ano` n
 - [x] Pergunta de pesquisa (justificativa do tema a escrever)
 - [x] Hipóteses de pesquisa (versão inicial; revisão em discussão)
 - [x] Camada bronze (coleta reexecutável)
-- [x] Camada silver (limpeza e padronização; decisões 🗳️ do SIH e do Atlas aguardando a equipe)
+- [x] Camada silver (limpeza, padronização e marcação de atípicos)
 - [ ] Validação CHIRPS × INMET
 - [ ] Camada gold e dicionário de dados
 - [ ] Mapa hipótese → tabela gold
