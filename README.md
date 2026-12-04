@@ -100,6 +100,7 @@ Resumo das decisões tomadas até agora. A justificativa completa de cada datase
 - **CHIRPS como fonte principal de chuva e INMET como validação.** O INMET mede a chuva diretamente, mas só tem estação em Belém e Castanhal. O CHIRPS estima a chuva para todos os municípios, sem lacunas. Por isso usamos o CHIRPS nas análises e comparamos com o INMET nos municípios que têm estação, para verificar se a estimativa é confiável.
 - **Período 2008–2024.** É o intervalo em que todos os datasets têm dados: o SIH começa em 2008, e SINAN e Atlas estão consolidados até 2024.
 - **Grão município × mês na gold.** É a granularidade comum a todas as fontes depois da agregação.
+- **Uma tabela gold por hipótese** (2026-12-04). Cada tabela tem só as colunas e o grão de que a sua hipótese precisa, em vez de uma tabela única com tudo junto. Fica mais fácil ver o que atende a cada hipótese, e H2 pode ter grão de evento. As faixas de chuva, o dicionário e o mapa hipótese → tabela são gerados por código comum.
 - **Chuva em faixas** (abaixo do normal, normal, acima do normal, extremo), calculadas em relação ao mesmo mês dos outros anos, para não confundir "mês extremo" com "estação chuvosa".
 - **Taxas por 100 mil habitantes** nos dados de saúde, para comparar municípios de populações muito diferentes.
 - **Padronização do código de município.** O DATASUS usa 6 dígitos e o IBGE usa 7. A padronização é feita na silver.
@@ -133,6 +134,12 @@ Dados limpos, tipados e padronizados, com chaves harmonizadas entre os datasets 
 ### Gold
 
 Tabelas analíticas que integram os datasets, com dicionário de dados e a indicação de qual tabela atende a cada hipótese.
+
+| Hipótese | Tabela gold | Grão | Fontes integradas | Análise que viria em seguida (fora do escopo) |
+|---|---|---|---|---|
+| H1 | `h1_alagamento_leptospirose` | município × mês (1.632) | CHIRPS + Atlas + SINAN + população | Dentro de cada `chuva_faixa` ("acima do normal" e "extremo"), comparar `lepto_taxa_100mil` e `lepto_taxa_100mil_t1` entre meses com e sem `tem_desastre_hidro`. Inconclusiva se um grupo tiver menos de 5 meses com desastre (hoje: 4 e 4; registro nº 28) |
+| H2 | *(a fazer)* | | | |
+| H3 | *(a fazer)* | | | |
 
 *(fluxograma a inserir)*
 
@@ -237,6 +244,22 @@ Chaves: `cod_ibge` (7 dígitos) e `ano_mes` (`AAAA-MM`). Na população, `ano` n
 
 **Como conferir:** cada fonte imprime as linhas removidas em cada filtro. Esses números estão no [registro de decisões](docs/registro_decisoes.md) e devem se repetir. Os testes das funções de limpeza rodam com `.venv/bin/python -m pytest tests/`.
 
+### Gold
+
+**Pré-requisito:** a silver completa em `data/silver/`. A gold não acessa a internet.
+
+```bash
+.venv/bin/python -m src.pipeline.gold
+```
+
+Grava em `data/gold/` cada tabela em Parquet, o `dicionario_dados.csv` (tabela, coluna, tipo, descrição, origem) e o `mapa_hipoteses.csv` (hipótese → tabela → análise seguinte). Cada tabela para com erro se a validação falhar. Rodar de novo gera o mesmo arquivo (mesmo sha256).
+
+| Tabela | Linhas | O que a gold faz | Registro |
+|---|---|---|---|
+| `h1_alagamento_leptospirose` | 1.632 (8 × 204) | faixa de chuva pelos percentis do mesmo mês do calendário; eventos do Atlas por mês; taxa de leptospirose por 100 mil hab. em t e t+1 | nº 13, 25–28 |
+
+**Como conferir:** a gold de H1 imprime a junção (18 eventos em 15 meses, 0 chaves sem par), a contagem por faixa (4/9/2/2 meses em cada município × mês do calendário) e o tamanho dos grupos de H1 (meses com desastre: 1 / 6 / 4 / 4 por faixa). A gold não compara as taxas: isso é a análise seguinte.
+
 ---
 
 ## Status
@@ -248,8 +271,8 @@ Chaves: `cod_ibge` (7 dígitos) e `ano_mes` (`AAAA-MM`). Na população, `ano` n
 - [x] Camada bronze (coleta reexecutável)
 - [x] Camada silver (limpeza, padronização e marcação de atípicos)
 - [ ] Validação CHIRPS × INMET
-- [ ] Camada gold e dicionário de dados
-- [ ] Mapa hipótese → tabela gold
+- [ ] Camada gold e dicionário de dados (H1 pronta; H2 e H3 a fazer)
+- [ ] Mapa hipótese → tabela gold (H1 pronta)
 - [ ] Registro de decisões (em dia até a silver)
 - [ ] Notebook/dashboard de apresentação
 - [ ] Fluxogramas

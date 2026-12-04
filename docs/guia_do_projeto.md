@@ -146,12 +146,15 @@ Cada item abaixo que envolver uma decisão vira **uma linha no registro de decis
 
 > **Enunciado:** "Tabelas analíticas que integram os dois datasets, com dicionário de dados, e a indicação de qual tabela atende a cada hipótese." E também: "A gold deve deixar claro qual análise viria em seguida para cada hipótese, sem executá-la."
 
-- [ ] **Tabela principal** município × mês: 8 × 204 = **1.632 linhas**, com chuva, faixa de chuva, casos, internações, taxas por 100 mil e eventos de desastre.
-- [ ] **Faixas de chuva** (abaixo do normal, normal, acima, extremo) calculadas em relação ao mesmo mês dos outros anos. 🗳️ Definir os limites das faixas (por exemplo, percentis) e justificar.
+- **Uma tabela gold por hipótese** (decisão da equipe em 2026-12-04), em vez de uma tabela principal com tudo junto: cada tabela tem só as colunas e o grão de que a sua hipótese precisa (H2, por exemplo, tem grão de evento). O código comum (faixas de chuva, dicionário, mapa) fica compartilhado em `src/pipeline/gold/`.
+  - [x] **H1:** `h1_alagamento_leptospirose`, município × mês, 8 × 204 = 1.632 linhas (registro nº 25–28).
+  - [ ] **H2:** tabela de eventos de desastre com `desastre_grave`, `desastre_recorrente` e `meses_elevados` de leptospirose e diarreia (nº 16).
+  - [ ] **H3:** faixa de chuva do CHIRPS e do INMET por período (2008–2016 / 2017–2024).
+- [x] **Faixas de chuva** (abaixo do normal, normal, acima, extremo) calculadas em relação ao mesmo mês dos outros anos: percentis P25/P75/P90 (registro nº 13), em `src/pipeline/gold/faixas.py`.
 - [ ] **Defasagens** (chuva do mês anterior etc.), se as hipóteses pedirem.
-- [ ] **Tabela de validação** CHIRPS × INMET (Belém e Castanhal), separada da principal.
-- [ ] **Dicionário de dados:** para cada coluna, nome, tipo, unidade, descrição e origem.
-- [ ] **Mapa hipótese → tabela:** qual tabela e quais colunas atendem a cada hipótese, e **qual análise viria em seguida** (sem executar).
+- [ ] **Tabela de validação** CHIRPS × INMET (Belém e Castanhal), separada das tabelas das hipóteses.
+- [ ] **Dicionário de dados:** para cada coluna, nome, tipo, unidade, descrição e origem. Gerado em `data/gold/dicionario_dados.csv` (H1 pronta; a unidade hoje vai dentro da descrição).
+- [ ] **Mapa hipótese → tabela:** qual tabela e quais colunas atendem a cada hipótese, e **qual análise viria em seguida** (sem executar). Gerado em `data/gold/mapa_hipoteses.csv` e no README (H1 pronta).
 - [ ] **Notebook da gold** (entregável 3) com as tabelas, o dicionário e o mapa.
 
 > Testes estatísticos e modelos estão **fora do escopo**. A gold só aponta qual análise viria depois.
