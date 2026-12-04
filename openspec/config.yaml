@@ -1,0 +1,35 @@
+schema: spec-driven
+
+context: |
+  Language: pt-BR
+  All artifacts must be written in pt-BR.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Projeto: trabalho de Ciência de Dados (Tema 2: Clima e águas). Chuva e efeitos
+  urbanos (leptospirose, diarreia, alagamentos) nos 7 municípios da RMB, 2008–2024,
+  grão município × mês. O pipeline termina na gold (bronze → silver → gold).
+  A régua do projeto é docs/enunciado.md; o roteiro de fases é docs/guia_do_projeto.md;
+  CLAUDE.md tem as decisões já tomadas e as convenções.
+  Recorte, códigos IBGE e caminhos ficam SÓ em src/pipeline/config.py.
+  Python 3.12, .venv/, dependências em requirements.txt.
+  Bronze nunca altera o arquivo baixado; cada arquivo vira uma linha em
+  data/bronze/manifest.csv (dataset,arquivo,url,data_coleta,formato,sha256,linhas,colunas).
+  data/ não é versionado, exceto data/bronze/manifest.csv e os .gitkeep.
+  Toda ação que envolva decisão sobre os dados vira uma linha em
+  docs/registro_decisoes.md, com a hipótese operacional escrita ANTES de executar
+  e o resultado DEPOIS (hipóteses erradas ficam no registro).
+  Git: branch de trabalho a partir de develop; commits estilo gitmoji
+  (ex.: ":sparkles: feat: ...").
+
+rules:
+  tasks:
+    - Cada task diz como verificar que terminou (comando, arquivo gerado ou teste).
+    - Tasks marcadas com 🗳️ dependem de decisão da equipe; o agente registra a proposta e para, sem decidir sozinho.
+
+operations:
+  apply:
+    guidance:
+      - Responder e documentar em pt-BR.
+      - Ao terminar cada grupo de tasks, conferir com docs/enunciado.md e dizer o que está de acordo e o que falta.
+      - Não abrir nem resumir o conteúdo dos dados (valores de chuva, casos, internações) além de contar linhas e colunas; a equipe ainda não escreveu as hipóteses de pesquisa.
+      - Não fazer commit nem push sem pedido explícito do usuário.

@@ -20,3 +20,9 @@ pysus/
 # Editor / SO
 .vscode/
 .DS_Store
+
+# Jetbrains
+.idea/
+
+# Painel: dados gerados a partir da gold
+painel/dados.js
